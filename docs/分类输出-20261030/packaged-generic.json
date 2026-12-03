@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "existing_softmax_model_compatibility",
+      "retraining_required": false,
+      "classes": 10,
+      "samples": 200
+    },
+    {
+      "labels": [
+        10,
+        20
+      ],
+      "adapter": "softmax",
+      "samples": 16,
+      "preview_read_only": true,
+      "idempotent": true,
+      "unlabelled_model_classes": true,
+      "real_cpu_worker": true
+    },
+    {
+      "labels": [
+        "cat",
+        "dog"
+      ],
+      "adapter": "softmax",
+      "samples": 16,
+      "preview_read_only": true,
+      "idempotent": true,
+      "unlabelled_model_classes": true,
+      "real_cpu_worker": true
+    }
+  ],
+  "version": "0.3.4",
+  "created_projects": [
+    {
+      "id": "2b773c1e403543698360f017c46cd5ae",
+      "name": "桌面验收 cpu d1706a28 通用分类与无标签推理",
+      "template": "blank"
+    },
+    {
+      "id": "3f3853443e8b40d69c670eb5403e56bb",
+      "name": "桌面验收 cpu d1706a28 通用分类与无标签推理",
+      "template": "blank"
+    }
+  ],
+  "created_modules": [],
+  "service_exit": 0,
+  "forced_cleanup": false
+}

@@ -1,0 +1,178 @@
++ /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/bin/python -m PyInstaller --noconfirm --distpath /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/backend --workpath /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/pyinstaller-work /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/packaging/backend.spec
+26 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+27 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.9
+27 INFO: Python: 3.13.5 (conda)
+31 INFO: Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O
+32 INFO: Python environment: /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv
+34 INFO: Module search paths (PYTHONPATH):
+['/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio',
+ '/opt/anaconda3/lib/python313.zip',
+ '/opt/anaconda3/lib/python3.13',
+ '/opt/anaconda3/lib/python3.13/lib-dynload',
+ '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages',
+ '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/backend']
+22 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+131 INFO: Appending 'datas' from .spec
+133 INFO: checking Analysis
+161 INFO: Building because excludes changed
+161 INFO: Looking for Python shared library...
+162 INFO: Using Python shared library: /opt/anaconda3/lib/libpython3.13.dylib
+162 INFO: Running Analysis Analysis-00.toc
+162 INFO: Target bytecode optimization level: 1
+162 INFO: Initializing module dependency graph...
+162 INFO: Initializing module graph hook caches...
+165 INFO: Analyzing modules for base_library.zip ...
+20 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+20 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+20 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+513 INFO: Processing standard module hook 'hook-encodings.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+19 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+629 INFO: Processing standard module hook 'hook-math.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+716 INFO: Processing standard module hook 'hook-heapq.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+1171 INFO: Processing standard module hook 'hook-pickle.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+1673 INFO: Caching module dependency graph...
+1686 INFO: Analyzing /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/backend/neural_studio/desktop_entry.py
+1704 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+1774 INFO: Processing standard module hook 'hook-xml.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+1888 INFO: Processing standard module hook 'hook-_ctypes.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+1907 INFO: Processing standard module hook 'hook-platform.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+1920 INFO: Processing standard module hook 'hook-uvicorn.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+19 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+2319 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/pre_safe_import_module'
+2319 INFO: SetuptoolsInfo: initializing cached setuptools info...
+43 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+3626 INFO: Processing standard module hook 'hook-difflib.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+3652 INFO: Processing standard module hook 'hook-webbrowser.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+3846 INFO: Processing standard module hook 'hook-anyio.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+20 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+4161 INFO: Processing standard module hook 'hook-pydantic.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+20 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/pydantic/experimental/__init__.py:7: PydanticExperimentalWarning: This module is experimental, its contents are subject to change and deprecation.
+  warnings.warn(
+4531 INFO: Processing standard module hook 'hook-zoneinfo.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+4540 INFO: Processing standard module hook 'hook-sysconfig.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+4545 INFO: Processing standard module hook 'hook-_osx_support.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+4979 INFO: Processing standard module hook 'hook-opentelemetry.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+5115 INFO: Processing standard module hook 'hook-numpy.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/packaging/hooks'
+6157 INFO: Processing standard module hook 'hook-sklearn.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+6233 INFO: Processing standard module hook 'hook-sklearn.utils.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+6409 INFO: Processing standard module hook 'hook-scipy.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+20 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+6691 INFO: Processing standard module hook 'hook-torch.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+20 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+487 WARNING: Failed to collect submodules for 'torch.utils.tensorboard' because importing 'torch.utils.tensorboard' raised: ModuleNotFoundError: No module named 'tensorboard'
+W1030 13:48:55.514000 33467 .build-venv/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/utils/hooks/__init__.py:665: DeprecationWarning: `torch.distributed._sharding_spec` will be deprecated, use `torch.distributed._shard.sharding_spec` instead
+  __import__(name)
+/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/utils/hooks/__init__.py:665: DeprecationWarning: `torch.distributed._sharded_tensor` will be deprecated, use `torch.distributed._shard.sharded_tensor` instead
+  __import__(name)
+/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/utils/hooks/__init__.py:665: DeprecationWarning: `torch.distributed._shard.checkpoint` will be deprecated, use `torch.distributed.checkpoint` instead
+  __import__(name)
+10274 INFO: Processing standard module hook 'hook-py.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+10393 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/pre_safe_import_module'
+10452 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/pre_safe_import_module'
+10452 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+10455 INFO: Processing standard module hook 'hook-setuptools.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+10457 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/pre_safe_import_module'
+10556 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/pre_safe_import_module'
+10556 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+10560 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+10561 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/pre_safe_import_module'
+10561 INFO: Setuptools: 'importlib_resources' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.importlib_resources'!
+10570 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/pre_safe_import_module'
+10570 INFO: Setuptools: 'zipp' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.zipp'!
+10596 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/pre_safe_import_module'
+10596 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+10680 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/pre_safe_import_module'
+10680 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+10765 INFO: Processing pre-safe-import-module hook 'hook-importlib_metadata.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/pre_safe_import_module'
+10765 INFO: Setuptools: 'importlib_metadata' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.importlib_metadata'!
+10775 INFO: Processing standard module hook 'hook-setuptools._vendor.importlib_metadata.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+10805 INFO: Processing pre-safe-import-module hook 'hook-ordered_set.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/pre_safe_import_module'
+10806 INFO: Setuptools: 'ordered_set' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.ordered_set'!
+11044 INFO: Processing standard module hook 'hook-pkg_resources.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+20 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+11112 INFO: Processing pre-safe-import-module hook 'hook-platformdirs.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/pre_safe_import_module'
+11113 INFO: Setuptools: 'platformdirs' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.platformdirs'!
+11147 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/pre_safe_import_module'
+11147 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+14727 INFO: Processing standard module hook 'hook-scipy.linalg.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+14778 INFO: Processing standard module hook 'hook-scipy.special._ufuncs.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+14851 INFO: Processing standard module hook 'hook-scipy.special._ellip_harm_2.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+15216 INFO: Processing standard module hook 'hook-scipy.spatial._ckdtree.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+15378 INFO: Processing standard module hook 'hook-scipy.spatial.transform.rotation.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+15776 INFO: Processing standard module hook 'hook-scipy.stats._stats.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+15882 INFO: Processing standard module hook 'hook-scipy.sparse.csgraph.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+16966 INFO: Processing standard module hook 'hook-PIL.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+17006 INFO: Processing standard module hook 'hook-PIL.Image.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+20 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+17242 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+18082 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+19698 INFO: Processing pre-safe-import-module hook 'hook-win32com.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/pre_safe_import_module'
+20007 INFO: Processing standard module hook 'hook-sqlite3.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+20 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+23373 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+25800 INFO: Processing standard module hook 'hook-fsspec.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+20 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+27185 INFO: Processing standard module hook 'hook-jinja2.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+29551 INFO: Processing standard module hook 'hook-scipy.io.matlab.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+30448 INFO: Processing standard module hook 'hook-sklearn.metrics.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+20 WARNING: Assuming this is not an Anaconda environment or an additional venv/pipenv/... environment manager is being used on top, because the conda-meta folder /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/conda-meta does not exist.
+31422 INFO: Processing standard module hook 'hook-sklearn.metrics.cluster.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+31500 INFO: Processing standard module hook 'hook-sklearn.cluster.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+31540 INFO: Processing standard module hook 'hook-sklearn.metrics.pairwise.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+31661 INFO: Processing standard module hook 'hook-sklearn.neighbors.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+31704 INFO: Processing standard module hook 'hook-sklearn.linear_model.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+32392 INFO: Analyzing hidden import 'uvicorn.loops.asyncio'
+32393 INFO: Analyzing hidden import 'uvicorn.lifespan.on'
+32395 INFO: Processing module hooks (post-graph stage)...
+32396 INFO: Processing standard module hook 'hook-sklearn.tree.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+33170 INFO: Processing pre-safe-import-module hook 'hook-tensorflow.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/_pyinstaller_hooks_contrib/pre_safe_import_module'
+35774 WARNING: Hidden import "scipy.special._cdflib" not found!
+35894 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks'
+35934 INFO: Performing binary vs. data reclassification (376 entries)
+35963 INFO: Looking for ctypes DLLs
+36047 WARNING: Ignoring /usr/lib64/libgomp.so.1 imported from /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/torch/_inductor/codecache.py - only basenames are supported with ctypes imports!
+36049 WARNING: Library libcuda.so.1 required via ctypes not found
+36050 WARNING: Library libamdhip64.so required via ctypes not found
+36050 WARNING: Library libhiprtc.so required via ctypes not found
+36057 WARNING: Library libnvidia-ml.so.1 required via ctypes not found
+36062 WARNING: Library libc.so.6 required via ctypes not found
+36138 INFO: Analyzing run-time hooks ...
+36146 INFO: Including run-time hook 'pyi_rth_inspect.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/rthooks'
+36147 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/rthooks'
+36148 INFO: Including run-time hook 'pyi_rth_pkgres.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/rthooks'
+36150 INFO: Including run-time hook 'pyi_rth_setuptools.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/rthooks'
+36150 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from '/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/hooks/rthooks'
+36172 INFO: Creating base_library.zip...
+36256 INFO: Looking for dynamic libraries
+36601 INFO: Warnings written to /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/pyinstaller-work/backend/warn-backend.txt
+36695 INFO: Graph cross-reference written to /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/pyinstaller-work/backend/xref-backend.html
+36886 INFO: checking PYZ
+36909 INFO: Building because /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/backend/neural_studio/__init__.py changed
+36909 INFO: Building PYZ (ZlibArchive) /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/pyinstaller-work/backend/PYZ-00.pyz
+44363 INFO: Building PYZ (ZlibArchive) /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/pyinstaller-work/backend/PYZ-00.pyz completed successfully.
+44399 INFO: EXE target arch: arm64
+44399 INFO: Code signing identity: None
+44399 INFO: checking PKG
+44400 INFO: Building because /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/pyinstaller-work/backend/PYZ-00.pyz changed
+44400 INFO: Building PKG (CArchive) neural-studio-backend.pkg
+44413 INFO: Building PKG (CArchive) neural-studio-backend.pkg completed successfully.
+44413 INFO: Bootloader /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages/PyInstaller/bootloader/Darwin-64bit/run
+44413 INFO: checking EXE
+44416 INFO: Rebuilding EXE-00.toc because pkg is more recent
+44416 INFO: Building EXE from EXE-00.toc
+44417 INFO: Copying bootloader EXE to /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/pyinstaller-work/backend/neural-studio-backend
+44419 INFO: Converting EXE to target arch (arm64)
+44439 INFO: Removing signature(s) from EXE
+44455 INFO: Modifying Mach-O image UUID(s) in EXE
+44472 INFO: Appending PKG archive to EXE
+44479 INFO: Fixing EXE headers for code signing
+44481 INFO: Rewriting the executable's macOS SDK version (26.2.0) to match the SDK version of the Python library (11.1.0) in order to avoid inconsistent behavior and potential UI issues in the frozen application.
+44481 INFO: Re-signing the EXE
+44524 INFO: Building EXE from EXE-00.toc completed successfully.
+44534 INFO: checking COLLECT
+44545 INFO: Removing dir /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/backend/neural-studio-backend
+44672 INFO: Building COLLECT COLLECT-00.toc
+45855 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+45876 INFO: Build complete! The results are available in: /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/backend

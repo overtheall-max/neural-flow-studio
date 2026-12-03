@@ -1,0 +1,202 @@
+{
+  "checked_at": "2026-10-30T10:10:06.318769+00:00",
+  "scope": "Public FastAPI TestClient; real isolated CPU training/inference; explicitly identified historical JSONL fixtures for dedup boundary; no GUI, installed App, system or user-data interaction",
+  "unique_test_count": 28,
+  "passed": 28,
+  "runs": [
+    {
+      "file": "independent-pytest.xml",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 11.721
+    },
+    {
+      "file": "independent-extra.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 6.103
+    },
+    {
+      "file": "independent-final-boundaries.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 0.381
+    }
+  ],
+  "results": {
+    "tests.test_generic_classification::test_auto_uses_full_training_domain_and_preserves_label_types[labels0]": {
+      "pass": true,
+      "seconds": 0.043,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_auto_uses_full_training_domain_and_preserves_label_types[labels1]": {
+      "pass": true,
+      "seconds": 0.023,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_auto_uses_full_training_domain_and_preserves_label_types[labels2]": {
+      "pass": true,
+      "seconds": 0.022,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_auto_uses_full_training_domain_and_preserves_label_types[labels3]": {
+      "pass": true,
+      "seconds": 0.02,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_each_classifier_branch_uses_its_own_training_domain": {
+      "pass": true,
+      "seconds": 0.018,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_saved_model_domain_survives_unlabelled_run_and_history_is_immutable[labels0]": {
+      "pass": true,
+      "seconds": 2.343,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_saved_model_domain_survives_unlabelled_run_and_history_is_immutable[labels1]": {
+      "pass": true,
+      "seconds": 2.36,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_output_adapter_is_moved_once_and_retains_real_model_predictions[argmax]": {
+      "pass": true,
+      "seconds": 2.426,
+      "latest_evidence": "independent-extra.xml"
+    },
+    "tests.test_generic_classification::test_output_adapter_is_moved_once_and_retains_real_model_predictions[softmax]": {
+      "pass": true,
+      "seconds": 2.323,
+      "latest_evidence": "independent-extra.xml"
+    },
+    "tests.test_generic_classification::test_manual_reorder_delete_add_preserves_connections_by_label_identity": {
+      "pass": true,
+      "seconds": 0.023,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_manual_numeric_and_numeric_looking_strings_remain_distinct": {
+      "pass": true,
+      "seconds": 0.019,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_untrained_run_does_not_guess_classes_from_run_labels": {
+      "pass": true,
+      "seconds": 0.016,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_more_than_route_limit_is_reported_without_truncation_or_disk_mutation": {
+      "pass": true,
+      "seconds": 0.016,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_weighted_capsule_exposes_its_class_domain_in_an_unlabelled_new_project": {
+      "pass": true,
+      "seconds": 1.672,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_custom_algorithm_boundary_does_not_guess_or_execute_code_for_preview": {
+      "pass": true,
+      "seconds": 0.036,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_threshold_cannot_silently_reuse_original_model_classes[inline]": {
+      "pass": true,
+      "seconds": 0.016,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_threshold_cannot_silently_reuse_original_model_classes[standalone]": {
+      "pass": true,
+      "seconds": 0.065,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_route_mode_switch_removes_ports_that_do_not_exist_in_the_new_mode": {
+      "pass": true,
+      "seconds": 0.041,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_synchronization_does_not_recreate_a_deliberately_removed_class_connection": {
+      "pass": true,
+      "seconds": 0.046,
+      "latest_evidence": "independent-pytest.xml"
+    },
+    "tests.test_generic_classification::test_whole_generated_route_deletion_is_respected_until_explicit_restore": {
+      "pass": true,
+      "seconds": 0.024,
+      "latest_evidence": "independent-extra.xml"
+    },
+    "tests.test_generic_classification::test_combined_input_domain_matches_actual_aligned_training_target": {
+      "pass": true,
+      "seconds": 1.019,
+      "latest_evidence": "independent-extra.xml"
+    },
+    "tests.test_generic_classification::test_new_route_catalog_is_automatic_while_missing_legacy_fields_keep_their_meaning": {
+      "pass": true,
+      "seconds": 0.014,
+      "latest_evidence": "independent-extra.xml"
+    },
+    "tests.test_generic_classification::test_editor_class_source_preserves_upstream_model_signature_but_class_values_do_not": {
+      "pass": true,
+      "seconds": 0.008,
+      "latest_evidence": "independent-final-boundaries.xml"
+    },
+    "tests.test_generic_classification::test_persisted_summary_dedup_requires_current_flow_and_adapter_semantics[same-flow-2]": {
+      "pass": true,
+      "seconds": 0.028,
+      "latest_evidence": "independent-final-boundaries.xml"
+    },
+    "tests.test_generic_classification::test_persisted_summary_dedup_requires_current_flow_and_adapter_semantics[route-rewired-3]": {
+      "pass": true,
+      "seconds": 0.014,
+      "latest_evidence": "independent-final-boundaries.xml"
+    },
+    "tests.test_generic_classification::test_persisted_summary_dedup_requires_current_flow_and_adapter_semantics[leaf-rewired-3]": {
+      "pass": true,
+      "seconds": 0.015,
+      "latest_evidence": "independent-final-boundaries.xml"
+    },
+    "tests.test_generic_classification::test_persisted_summary_dedup_requires_current_flow_and_adapter_semantics[leaf-adapted-3]": {
+      "pass": true,
+      "seconds": 0.014,
+      "latest_evidence": "independent-final-boundaries.xml"
+    },
+    "tests.test_generic_classification::test_persisted_summary_dedup_requires_current_flow_and_adapter_semantics[summary-adapted-3]": {
+      "pass": true,
+      "seconds": 0.016,
+      "latest_evidence": "independent-final-boundaries.xml"
+    }
+  },
+  "review_fixes": [
+    {
+      "finding": "Saved-model metadata read used str where Path was required; real run returned AttributeError/500",
+      "status": "fixed_by_backend_desktop; reproduced first pass and retested with real saved-model inference",
+      "evidence": "independent-first-pass.xml"
+    },
+    {
+      "finding": "Binary/per-class mode switch retained source ports absent in new mode",
+      "status": "fixed_by_backend_desktop; both directions exercised by independent test"
+    },
+    {
+      "finding": "Initial visible train mode differed from classification run mode in saved-model project",
+      "status": "frontend initializes and restores both modes consistently; source reviewed, GUI not operated"
+    },
+    {
+      "finding": "Summary de-duplication must verify the leaf still connects to its original route and both adapters preserve identical semantics",
+      "status": "fixed_by_backend_desktop; five persisted-history API fixture cases passed",
+      "evidence": "independent-final-boundaries.xml"
+    }
+  ],
+  "source_sha256": {
+    "tests/test_generic_classification.py": "85c20498f0ca79cfee1f1aeb7505e286492d67c76c488965e0824200669b942b",
+    "backend/neural_studio/classification.py": "073f5324a884f73d0431c8bcfcfd991cf0f5d3214d8c290a69c83a0fce9d0866",
+    "backend/neural_studio/api.py": "974e01ecd4918f60abfb5a16bf48a977b8d242d4db4251a7e675fb18fed025c0",
+    "backend/neural_studio/runs.py": "c55f191ac08fd4d83f39b83f97483e90a09c23ed389ad88e6cac5937663f5561",
+    "backend/neural_studio/catalog.py": "3ad4eae0802a814ebc462af3f8c6b21bd2af6babdfa5c9c66a806b6dc4bdcc36",
+    "backend/neural_studio/graph.py": "88fa540dab447c88231a06738de964fda77f48e41acd5f1e22bfb8c0d493f933",
+    "frontend/src/classification.ts": "dc1453b1dceb44e1d483e13c96114588a1af555c0ef9dafb0f3fd492b3de7e81",
+    "frontend/src/Inspector.tsx": "57a9b2f70e4660dd5813d508cf7a3c0f5516c14f2aeff6cd52826fad8134b63a",
+    "frontend/src/Workspace.tsx": "b6534ff9c52eaf53ef7aa00c0a78f87a98884ca7b758aec92db8c51f56968e21"
+  }
+}

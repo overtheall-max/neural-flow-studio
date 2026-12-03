@@ -1,0 +1,83 @@
+{
+  "python": "/opt/anaconda3/bin/python",
+  "version": "3.13.5",
+  "arch": "arm64",
+  "prefix": "/opt/anaconda3",
+  "imports": {
+    "torch": {
+      "version": "2.10.0.dev20251105",
+      "file": "/opt/anaconda3/lib/python3.13/site-packages/torch/__init__.py",
+      "status": "ok"
+    },
+    "numpy": {
+      "version": "2.1.3",
+      "file": "/opt/anaconda3/lib/python3.13/site-packages/numpy/__init__.py",
+      "status": "ok"
+    },
+    "pillow": {
+      "version": "10.4.0",
+      "file": "/opt/anaconda3/lib/python3.13/site-packages/PIL/__init__.py",
+      "status": "ok"
+    },
+    "scikit-learn": {
+      "version": "1.6.1",
+      "file": "/opt/anaconda3/lib/python3.13/site-packages/sklearn/__init__.py",
+      "status": "ok"
+    },
+    "fastapi": {
+      "status": "error",
+      "error": "No module named 'fastapi'"
+    },
+    "uvicorn": {
+      "version": "0.38.0",
+      "file": "/opt/anaconda3/lib/python3.13/site-packages/uvicorn/__init__.py",
+      "status": "ok"
+    },
+    "python-multipart": {
+      "status": "error",
+      "error": "No module named 'multipart'"
+    },
+    "pytest": {
+      "version": "8.3.4",
+      "file": "/opt/anaconda3/lib/python3.13/site-packages/pytest/__init__.py",
+      "status": "ok"
+    },
+    "httpx": {
+      "version": "0.28.1",
+      "file": "/opt/anaconda3/lib/python3.13/site-packages/httpx/__init__.py",
+      "status": "ok"
+    },
+    "pyinstaller": {
+      "status": "error",
+      "error": "No module named 'PyInstaller'"
+    }
+  },
+  "cpu_probe": {
+    "status": "passed",
+    "loss": 2.217649459838867,
+    "checks": [
+      "tensor",
+      "forward",
+      "backward",
+      "Adam step",
+      "save",
+      "reload",
+      "prediction consistency"
+    ]
+  },
+  "mps": {
+    "is_built": true,
+    "is_available": false,
+    "context": "restricted sandbox; no MPS execution attempted"
+  },
+  "digits": {
+    "status": "passed",
+    "shape": [
+      1797,
+      64
+    ],
+    "target_shape": [
+      1797
+    ]
+  }
+}

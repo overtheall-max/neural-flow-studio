@@ -1,0 +1,8 @@
+STATUS=DEPLOYED_LOCAL
+VERSION=0.3.4
+OBJECTIVE=通用分类输出修复完成，已直接更新正式 App
+AUTHORITY=用户明确“改”，沿用直接部署授权
+INSTALLED=/Applications/Neural Flow Studio.app
+REPORT=docs/分类输出-20261030/交付报告.md
+VERIFIED=正式旧项目16节点已保存；模型15文件/历史5文件校验未变；XV主题保留
+NEXT=等待用户实际使用反馈

@@ -1,0 +1,22 @@
+{
+  "scope": "Only audited Conda environments and duplicate Miniconda; retain Anaconda base and all non-Conda environments/tools",
+  "removed": [
+    "/opt/anaconda3/envs/video",
+    "/opt/anaconda3/envs/pdfmd",
+    "/opt/anaconda3/envs/tslt",
+    "/opt/anaconda3/envs/pandoc",
+    "/opt/miniconda3/envs/yolo",
+    "/opt/miniconda3/envs/yolov13",
+    "/opt/miniconda3/envs/yolov13-py311",
+    "/opt/miniconda3/envs/py311yolov13",
+    "/opt/miniconda3/envs/？？？"
+  ],
+  "errors": [],
+  "miniconda_runtime_removed": true,
+  "empty_directory_remaining": "/opt/miniconda3",
+  "empty_directory_note": "Conda所有内容已移除；/opt父目录归root所有，无交互sudo不可用，空目录不含环境或运行库。",
+  "remaining_registered": [
+    "/opt/anaconda3"
+  ],
+  "completed": true
+}

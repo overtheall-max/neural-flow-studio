@@ -1,0 +1,181 @@
+{
+  "started_at": "2026-10-30T10:02:03.037897+08:00",
+  "interface": "en0",
+  "network_configuration_changed": false,
+  "scope": "Temporary Wi-Fi power Off, installed App cold start/training, restore On",
+  "before": {
+    "args": [
+      "/usr/sbin/networksetup",
+      "-getairportpower",
+      "en0"
+    ],
+    "returncode": 0,
+    "stdout": "Wi-Fi Power (en0): On",
+    "stderr": "",
+    "time": "2026-10-30T10:02:03.056341+08:00"
+  },
+  "online_probe": {
+    "returncode": 0,
+    "http_status": "200",
+    "stderr": "",
+    "time": "2026-10-30T10:02:04.095285+08:00"
+  },
+  "interfaces_before": {
+    "args": [
+      "/usr/sbin/scutil",
+      "--nwi"
+    ],
+    "returncode": 0,
+    "stdout": "Network information\n\nIPv4 network interface information\n   utun8 : flags      : 0x7 (IPv4,IPv6,DNS)\n           address    : 198.18.0.1\n           VPN server : 127.0.0.1\n           reach      : 0x00000003 (Reachable,Transient Connection)\n     en0 : flags      : 0x7 (IPv4,IPv6,DNS)\n           address    : 10.157.108.188\n           reach      : 0x00000002 (Reachable)\n feth2161 : flags      : 0x1 (IPv4)\n           address    : 10.106.242.190\n           reach      : 0x00000002 (Reachable)\n\n   REACH : flags 0x00000003 (Reachable,Transient Connection)\n\nIPv6 network interface information\n   utun8 : flags      : 0x7 (IPv4,IPv6,DNS)\n           address    : fd00:1234:ffff::10\n           VPN server : 127.0.0.1\n           reach      : 0x00000003 (Reachable,Transient Connection)\n     en0 : flags      : 0x7 (IPv4,IPv6,DNS)\n           address    : 2001:250:21b:8008:10c9:e38a:f502:9d29\n           reach      : 0x00000002 (Reachable)\n\n   REACH : flags 0x00000003 (Reachable,Transient Connection)\n\nNetwork interfaces: utun8 en0 feth2161",
+    "stderr": "",
+    "time": "2026-10-30T10:02:04.103172+08:00"
+  },
+  "guard_pid": 42649,
+  "restore_preflight": {
+    "pid": 42649,
+    "parent": 42635,
+    "started_at": "2026-10-30T10:02:04.134903+08:00",
+    "restore_preflight": [
+      {
+        "args": [
+          "/usr/sbin/networksetup",
+          "-setairportpower",
+          "en0",
+          "on"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "time": "2026-10-30T10:02:04.170272+08:00"
+      },
+      {
+        "args": [
+          "/usr/sbin/networksetup",
+          "-getairportpower",
+          "en0"
+        ],
+        "returncode": 0,
+        "stdout": "Wi-Fi Power (en0): On",
+        "stderr": "",
+        "time": "2026-10-30T10:02:04.187871+08:00"
+      }
+    ],
+    "ready": true
+  },
+  "wifi_off": {
+    "args": [
+      "/usr/sbin/networksetup",
+      "-setairportpower",
+      "en0",
+      "off"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "time": "2026-10-30T10:02:04.593378+08:00"
+  },
+  "off_state_before_gui": {
+    "args": [
+      "/usr/sbin/networksetup",
+      "-getairportpower",
+      "en0"
+    ],
+    "returncode": 0,
+    "stdout": "Wi-Fi Power (en0): Off",
+    "stderr": "",
+    "time": "2026-10-30T10:02:04.620585+08:00"
+  },
+  "offline_probe_before_gui": {
+    "returncode": 28,
+    "http_status": "000",
+    "stderr": "curl: (28) SSL connection timeout",
+    "time": "2026-10-30T10:02:06.637893+08:00"
+  },
+  "gui_started_at": "2026-10-30T10:02:06.638063+08:00",
+  "gui_returncode": 0,
+  "gui_completed_at": "2026-10-30T10:02:13.875513+08:00",
+  "off_state_after_gui": {
+    "args": [
+      "/usr/sbin/networksetup",
+      "-getairportpower",
+      "en0"
+    ],
+    "returncode": 0,
+    "stdout": "Wi-Fi Power (en0): Off",
+    "stderr": "",
+    "time": "2026-10-30T10:02:13.895689+08:00"
+  },
+  "offline_probe_after_gui": {
+    "returncode": 35,
+    "http_status": "000",
+    "stderr": "curl: (35) LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to example.com:443",
+    "time": "2026-10-30T10:02:13.920933+08:00"
+  },
+  "status": "passed",
+  "restore_attempts": [
+    {
+      "args": [
+        "/usr/sbin/networksetup",
+        "-setairportpower",
+        "en0",
+        "on"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "time": "2026-10-30T10:02:13.995386+08:00"
+    },
+    {
+      "args": [
+        "/usr/sbin/networksetup",
+        "-getairportpower",
+        "en0"
+      ],
+      "returncode": 0,
+      "stdout": "Wi-Fi Power (en0): On",
+      "stderr": "",
+      "time": "2026-10-30T10:02:14.015333+08:00"
+    }
+  ],
+  "restored_at": "2026-10-30T10:02:14.015368+08:00",
+  "restored_online_probe": {
+    "returncode": 0,
+    "http_status": "200",
+    "stderr": "",
+    "time": "2026-10-30T10:02:18.483479+08:00"
+  },
+  "network_restored": true,
+  "guard_final": {
+    "pid": 42649,
+    "parent": 42635,
+    "started_at": "2026-10-30T10:02:04.134903+08:00",
+    "restore_preflight": [
+      {
+        "args": [
+          "/usr/sbin/networksetup",
+          "-setairportpower",
+          "en0",
+          "on"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "time": "2026-10-30T10:02:04.170272+08:00"
+      },
+      {
+        "args": [
+          "/usr/sbin/networksetup",
+          "-getairportpower",
+          "en0"
+        ],
+        "returncode": 0,
+        "stdout": "Wi-Fi Power (en0): On",
+        "stderr": "",
+        "time": "2026-10-30T10:02:04.187871+08:00"
+      }
+    ],
+    "ready": true,
+    "released_after_parent_restore": true
+  },
+  "completed_at": "2026-10-30T10:02:18.524030+08:00"
+}

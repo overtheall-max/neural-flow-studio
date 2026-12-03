@@ -1,0 +1,12 @@
+✔ ready handshake identifies the spawned backend and exact loopback endpoint (0.726625ms)
+✔ runtime removes Python and loader injection without modifying the host environment (0.143708ms)
+✔ real child process handshakes and exits through the private control pipe with Unicode paths (101.718458ms)
+✔ a missing executable produces an actionable start failure (0.835333ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 173.234166

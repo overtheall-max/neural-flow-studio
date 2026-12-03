@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/opt/anaconda3/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_engine.py",
+    "--basetemp=/tmp/neural-flow-engine-test-data",
+    "--junitxml=/tmp/neural-flow-engine-test-results.xml"
+  ],
+  "environment_overrides": {
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/backend",
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 3.058,
+  "stdout": "...........................                                              [100%]\n--------- generated xml file: /tmp/neural-flow-engine-test-results.xml ---------\n27 passed in 2.75s\n",
+  "stderr": ""
+}

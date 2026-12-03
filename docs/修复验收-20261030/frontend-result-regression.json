@@ -1,0 +1,11 @@
+{
+  "scope": "real isolated React components with mocked API; no real historical import, model execution or module registration",
+  "passed": true,
+  "checks": [
+    "adapted numeric output unscored count and reason distinct from no-label",
+    "missing backup output warns and shows unknown summary, not zero samples",
+    "partial missing output with empty incorrect filter retains known summary",
+    "history files page warns unavailable outputs",
+    "custom code input port editor permits 64 and stops there"
+  ]
+}

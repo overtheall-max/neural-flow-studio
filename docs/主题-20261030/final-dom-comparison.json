@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "pixelTolerance": 0.5,
+  "results": [
+    {
+      "baseline": "docs/主题-20261030/dom-original.json",
+      "comparison": "docs/主题-20261030/dom-nightlords.json",
+      "themes": [
+        "original",
+        "nightlords"
+      ],
+      "pass": true,
+      "differences": []
+    },
+    {
+      "baseline": "docs/主题-20261030/dom-original.json",
+      "comparison": "docs/主题-20261030/dom-thousandsons.json",
+      "themes": [
+        "original",
+        "thousandsons"
+      ],
+      "pass": true,
+      "differences": []
+    }
+  ]
+}

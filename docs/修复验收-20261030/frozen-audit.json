@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "scope": "packaged backend HTTP and real CPU worker",
+  "checks": [
+    {
+      "name": "adapter_preserves_labels",
+      "labels": [
+        10,
+        20
+      ],
+      "passed": true,
+      "samples": 32
+    },
+    {
+      "name": "adapter_preserves_labels",
+      "labels": [
+        "cat",
+        "dog"
+      ],
+      "passed": true,
+      "samples": 32
+    },
+    {
+      "name": "digit_image_folders_route_to_numeric_template",
+      "passed": true,
+      "samples": 8
+    },
+    {
+      "name": "invalid_batch_rejected_before_execution",
+      "passed": true,
+      "http": 422
+    },
+    {
+      "name": "external_historical_results_survive_backup",
+      "passed": true,
+      "samples": 2
+    },
+    {
+      "name": "seventeen_class_publication",
+      "passed": true,
+      "ports": 17
+    }
+  ],
+  "executable_sha256": "e71c28ce07a9c02f97442c5f82764052d129900b1e0e667222a974161843e4ef",
+  "created_projects": [
+    {
+      "id": "0b6e46bbc3ab4c1dbd586500824e879d",
+      "name": "桌面验收 cpu ab161cc0 类别映射回归",
+      "template": "blank"
+    },
+    {
+      "id": "c10d736bca984e5ca6aa000e270c1313",
+      "name": "桌面验收 cpu ab161cc0 类别映射回归",
+      "template": "blank"
+    },
+    {
+      "id": "1d293d398e4942b9a280390070c5312b",
+      "name": "桌面验收 cpu ab161cc0 真实数字图片目录",
+      "template": "digits"
+    },
+    {
+      "id": "1fb2429346634c319e76a0027ef379ff",
+      "name": "桌面验收 cpu ab161cc0 外部结果备份",
+      "template": "blank"
+    },
+    {
+      "id": "c5fabc3a28bd48d3a54ee8c412257343",
+      "name": "桌面验收 cpu ab161cc0 十七类封装",
+      "template": "blank"
+    }
+  ],
+  "created_modules": [],
+  "service_exit": 0,
+  "forced_cleanup": false
+}

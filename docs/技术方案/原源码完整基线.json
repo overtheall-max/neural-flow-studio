@@ -1,0 +1,16 @@
+{
+  "source": "unmodified original ZIP",
+  "command": [
+    "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/tmp/neural-flow-original-baseline/test-data"
+  ],
+  "exit_code": 0,
+  "stdout": "......................................................                   [100%]\n54 passed in 25.18s\n",
+  "stderr": ""
+}

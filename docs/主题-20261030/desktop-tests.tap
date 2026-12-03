@@ -1,0 +1,19 @@
+✔ ready handshake identifies the spawned backend and exact loopback endpoint (0.985709ms)
+✔ runtime removes Python and loader injection without modifying the host environment (0.173584ms)
+✔ real child process handshakes and exits through the private control pipe with Unicode paths (110.216ms)
+✔ a missing executable produces an actionable start failure (0.778666ms)
+✔ theme preference persists independently of project data and backend origins (5.316167ms)
+✔ only the three identifiers are accepted; paths and objects cannot select icon files (1.224125ms)
+✔ invalid native configuration falls back without changing the original file (0.877541ms)
+✔ failed persistence keeps the active theme and previous file, with no stale temporary file (0.8435ms)
+✔ preload exposes identifier-only theme messages and removes subscriptions (0.92575ms)
+✔ status page follows the native theme without changing service state or action controls (2.539917ms)
+✔ native menu, Dock, window and trusted IPC stay synchronized across service restart and app relaunch (5.346875ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.777959

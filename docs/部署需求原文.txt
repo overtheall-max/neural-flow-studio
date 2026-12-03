@@ -1,0 +1,321 @@
+Neural Flow Studio — 给本机 Codex 的桌面 App 改造与部署说明
+更新日期：2026-10-29
+适用源码包：neural_flow_studio_v0_2.zip
+
+【任务与优先级】
+
+请基于已有 Neural Flow Studio 实现桌面化，并在这台电脑上完成构建、安装和实际验收。
+用户希望最终得到可以双击启动、有独立前端窗口的 App，日常使用不需要 Terminal、激活 Python 环境、启动 Vite 或手动打开网址。
+用户说明本机已经安装 PyTorch。先检测并优先利用已有环境，不能先按云端约束重装，再声称已经复用。
+
+本说明覆盖旧 CODEX_DEPLOY.md 中“先运行 start.py --setup”“最终交付网页地址和终端启动方法”的部署路线。
+现有算法、模型、输入输出、追踪和项目隔离能力继续保留；源码中的开发启动方式可以保留，但不是最终用户入口。
+
+平台以用户使用的 Mac 为优先；本机 Codex 必须先确认实际操作系统、芯片架构、Python 进程架构与 macOS 版本。
+若实际电脑并非 macOS，按实测平台交付相应桌面应用；不得把 macOS 流程伪装成已经在其它系统验收。
+
+这份文件是实施任务书，不是已经构建好的 .app。上一个压缩包完成的是本机网页工作台；下述桌面外壳、冻结后端和 macOS 安装验收，需要本机 Codex 实际完成。
+
+
+一、最终交付目标
+
+1. 得到真实的 Neural Flow Studio.app，可安装在 /Applications；没有该目录写入权限时，使用当前用户的 ~/Applications 并报告实际位置。
+2. 用户从 Finder 或 Dock 双击打开独立窗口，首先看到现有项目首页。
+3. App 自动启动自己的本地后端，后端就绪后显示前端；不打开 Terminal，也不依赖 Safari/Chrome 窗口。
+4. 正常启动、训练、保存、导入导出、查看轨迹和退出都在 App 内完成。
+5. 正式交付优先做成自包含 App：前端、Python 后端、Python 运行时、PyTorch 及必要依赖随 App 提供。运行时不依赖原源码目录或原 Python 环境的存续。
+6. 首次构建可联网获取缺失的构建工具；构建完成后的正常启动及已有本地数据训练，不自动联网安装依赖。
+7. 项目数据位于稳定的用户数据目录；移动、替换或升级 App 不覆盖用户项目。
+8. 退出时管理本 App 启动的服务与训练进程，释放端口，保留已保存结果和真实中断状态。
+9. 交付 .app；同时制作便于安装/保存的 .dmg 或保留签名及链接结构的发布归档。不能只交一条命令、浏览器快捷方式或 .command 脚本作为完成。
+
+“复用已有 PyTorch”与“自包含 App”分别约束构建和运行：
+- 构建时：优先使用本机已存在且兼容的 PyTorch，不无故升级、降级或重复下载。
+- 运行时：自包含 App 需要携带所需运行库的副本，所以成品会比源码包大。复制进成品不等于修改用户原环境。
+- 绑定外部 Python 解释器的桌面版可用于中间调试，但仍依赖那个环境，不能标为自包含验收通过。
+- 若某项运行库确实无法自包含，先提供已可用的桌面版，明确列出剩余依赖和实际阻碍；不得隐去外部依赖、宣称目标已经全部完成。
+
+
+二、当前源码的已知事实
+
+以下是对 v0.2 源码的检查结果，应在本机再次核对；不是对尚未检查的本机环境作假定。
+
+1. frontend/dist 已有生产界面，frontend/src 是 React/React Flow 源码。
+2. backend/neural_studio/api.py 的 create_app() 提供 HTTP API 和前端静态资源；前端请求使用 /api 相对地址。
+3. api.py 目前以 __file__.parents[2] 定位 ROOT，默认数据目录是 ROOT/.studio；静态资源默认是 ROOT/frontend/dist。
+4. api.py 文件末尾存在 app = create_app()。导入此模块会构造 RunManager，后者检查历史活动状态并将遗留运行标为中断。
+5. runs.py 的 RunState._work() 用 sys.executable -m neural_studio.worker --request ... 启动实际计算进程。
+6. worker.py 的 main() 当前没有 argv 参数，并直接调用 argparse.parse_args()；stdout 是逐行 JSON 事件通道。
+7. RunManager.close() 当前请求取消，等待后 terminate；桌面退出还需补充超时后的强制清理和进程回收。
+8. start.py --setup 会新建源码目录 .venv，并应用 constraints-tested.txt；其中 torch 固定为 2.15.0。这个入口不会自动复用本机任意已有 PyTorch。
+9. pyproject.toml 当前声明 Python >=3.12；上版完整约束是 Linux CPU 验收环境。不能把这些精确版本未经检查直接套到用户 Mac。
+10. 上版在 Linux x86_64 / Python 3.12 / CPU 上通过 54 项行为测试。该结果不等于 macOS、MPS 或冻结 App 已通过验收。
+
+本次桌面化不扩大算法支持范围：仍保留现有单数据入口、多特征/图片输入、受支持顺序层、原生 .nfmodule 及当前封装边界。不要顺便替换或删除已有真实训练和追踪功能。
+
+
+三、先检查已有 PyTorch，再决定构建环境
+
+步骤 A：定位本机实际环境。
+
+检查用户已选用的解释器、项目环境和必要的 conda/venv 环境，记录真正能 import torch 的 Python 绝对路径。先用现有已知配置和环境列表，不无范围扫描整个磁盘。
+
+需要记录：
+- 操作系统版本、CPU 架构；Python 进程是 arm64 还是 x86_64，是否通过 Rosetta 运行。
+- Python 的 sys.executable、版本、sys.prefix。
+- torch 的版本和实际导入路径。
+- NumPy、Pillow、scikit-learn、FastAPI、uvicorn、python-multipart 的版本与导入结果。
+- CPU 上真实张量计算、前向、反向和 optimizer.step() 是否正常。
+- 若准备启用 Apple GPU：torch.backends.mps.is_built()、is_available()，以及真实训练/保存/重载测试。
+
+这类检查只需要路径、版本和能力结果，不需要读取或输出任何账号凭据。
+
+步骤 B：按检查结果处理兼容性。
+
+优先使用兼容且完整的现有环境。缺少构建工具时，只补构建所需内容；不要为了与 Linux 测试环境完全相同而改动 PyTorch。
+
+如依赖有冲突，建立应用专用构建环境并记录实际版本，避免破坏现有项目。复用下载缓存和本机已存在的兼容构建材料；确需新装某个库时，记录具体缺失或不兼容原因。
+
+如果现有 PyTorch 位于 Python 3.10/3.11，不能把其二进制 site-packages 复制到 Python 3.12。可以评估源代码是否实际支持原解释器，再以明确的兼容修改与测试结果决定；不能只改 requires-python 就宣布兼容。
+
+不要把任意 venv 整目录直接复制进 .app 并当作可移植运行时；虚拟环境可能包含解释器及绝对路径依赖。使用下述正式打包流程。[4][6]
+
+步骤 C：先通过源码层的本机验收。
+
+使用选定解释器验证现有后端测试和一次真实示例训练。保留实际测试日志及版本记录，再进入冻结打包。测试指标要来自本次执行；不要抄写上次云端的耗时或准确率作为本机结果。
+
+
+四、推荐实施路线：Electron 窗口 + 现有前端 + 自包含 Python 后端
+
+这是针对现有代码结构的实施建议，不是声称该项目已经具备桌面能力。
+
+采用 Electron 管理独立窗口、菜单、进程生命周期和文件对话框，继续使用现有 React 前端。Electron 主进程启动一个本地后端程序，窗口加载其同源地址。Electron 的 BrowserWindow 和应用打包支持这种桌面窗口形式。[1][2]
+
+Python 后端优先用 PyInstaller 的 onedir 模式打成包含运行时和依赖的可执行目录，再放入 .app 的 Resources。保留整个 onedir 目录，包括内部库和数据文件；不能只复制最外层一个可执行文件。[4]
+
+选择 onedir 是为了方便检查 PyTorch 等动态库和资源的收集结果，并减少反复解压大型依赖的启动开销。先让 onedir 的实际训练通过；无需为了文件表面上更少而改用 onefile。[4]
+
+构建和测试在用户实际 Mac 上完成，使用相匹配的架构。不要用 Linux 生成的 Python 二进制作为 macOS 成品。[4]
+
+Electron 打包工具可使用 electron-builder；若项目实际情况更适合官方推荐的 Electron Forge，也可使用，但要给出对应的可重复构建配置。依赖版本按本机选择并锁定，不在说明中假设所有“最新版”自动兼容。[1]
+
+建议新增的实现文件与职责：
+
+- desktop/main.cjs 或等价主进程文件：单实例、窗口、启动/退出、菜单、日志、原生保存对话框。
+- desktop/preload.cjs：仅在需要时暴露少量明确的桌面能力，避免开放任意命令执行。
+- desktop/package.json 和锁文件：Electron 与桌面打包依赖、构建命令。
+- desktop/打包配置：应用名称、图标、目标架构、资源映射和发布目录。
+- backend/neural_studio/desktop_entry.py：冻结程序的 --serve / --worker 分发入口。
+- packaging/backend.spec：后端 PyInstaller onedir 配置、必要资源/元数据/动态库。
+- scripts/本机构建脚本：按顺序构建前端、后端、桌面包。
+- tests/桌面行为验收：入口分发、资源路径、启动失败、退出回收及成品训练。
+
+上述名称是待实现建议。应落地真实文件和可执行命令，不留下只有名称或伪代码的空壳。
+
+
+五、必须处理的源码级接点
+
+5.1 资源目录与用户数据目录分开。
+
+为 create_app() 增加明确的前端资源目录参数或配置入口，保留源码开发默认值。生产资源路径从 .app 的实际 Resources 推导，不从 cwd、Downloads 目录或开发电脑绝对路径推导。
+
+正式包可采用以下资源关系：
+- Resources/frontend/dist：生产 HTML、JS、CSS。
+- Resources/backend-runtime：完整的 onedir 后端及依赖。
+- Electron 主进程使用 process.resourcesPath 定位这些内容。
+
+通过打包工具的资源复制配置把后端目录和 dist 放在 ASAR 外部。普通 Python/原生后端不应依赖读取 Electron 的 app.asar 虚拟文件系统。[3]
+
+用户数据由 App 设置 STUDIO_HOME 或显式传入 home。建议为 app.getPath('userData') 下的 studio 子目录；macOS 对应用户的 Application Support 目录。配置和 Chromium 缓存与大量项目数据分目录；提供“打开项目数据目录”菜单。若用户选择其它数据根目录，应保存选择并验证可写。[2]
+
+日志用稳定的用户日志目录，提供“查看日志”入口。源码、临时构建目录、.app 内部和 DMG 挂载目录不作为项目写入位置。
+
+5.2 冻结后端的 worker 分发必须改造。
+
+PyInstaller 冻结后，sys.executable 指向打包的可执行程序，不再是普通 python 命令。[5]
+
+因此，runs.py 不能在冻结状态下继续执行：
+    sys.executable -m neural_studio.worker --request ...
+
+新增 dispatcher，区分两种路径：
+- 源码运行：保留 python -m neural_studio.worker --request ...。
+- 冻结运行：调用同一个后端可执行文件 --worker --request ...。
+- 桌面主进程：调用后端可执行文件 --serve，并传入实际数据/资源配置。
+
+具体要求：
+1) worker.main() 改为 main(argv=None)，使用 parser.parse_args(argv)。
+2) dispatcher 识别 --worker 后去掉这个标记，把剩余的 --request 参数传给 worker.main()。否则现有 argparse 会报 unrecognized argument。
+3) dispatcher 必须先判断模式，再按分支延迟导入。worker 分支不得先导入 api.py。
+4) 消除或隔离 api.py 末尾 app=create_app() 的导入副作用。推荐把 ASGI 全局实例移到单独的开发入口，或改用 factory；同步更新旧开发命令，保证每个服务进程只初始化一次 RunManager。
+5) serve 分支先确定 STUDIO_HOME 和前端资源目录，再创建应用。
+6) 训练 worker 的 stdout 继续只传原 JSONL 事件；启动日志、调试打印和错误堆栈写 stderr。不要污染事件流。
+7) 保留合适的 __main__ 入口和冻结所需 multiprocessing.freeze_support()；不得在模块导入时启动窗口或复制进程。
+8) 冻结入口把 worker.main() 的返回码通过 SystemExit 传回父进程；对包含空格和中文的应用/数据路径使用参数数组并实际验收。
+
+后端是由 Electron 管理的普通 sidecar 可执行程序，应保留可用的 stdout/stderr。不要为了“不显示 Terminal”盲目把后端打成 --windowed/--noconsole 而破坏事件管道；独立窗口由 Electron 提供，后端通过子进程管道运行，并在 Mac 实测不会召唤 Terminal。serve 的就绪握手与 worker 的事件 JSONL 是不同通道语义，分别实现。
+
+这里的延迟导入是正确性要求：RunManager 初始化会恢复/标记遗留任务。如果每次启动 worker 都构造一个新的服务管理器，会把正在执行的任务误判为中断。
+
+5.3 收集真正需要的后端依赖与资源。
+
+在选定的本机构建环境中生成 onedir 包。核实 torch、numpy、Pillow、scikit-learn、FastAPI、uvicorn、multipart 及其必要元数据和原生库。
+
+还要检查：
+- sklearn 的 digits 示例所需包内数据文件，在成品中能被加载。
+- torch 的真实前向、反向、Adam 更新和保存重载，在冻结进程中能执行。
+- 当前采用的 ASGI HTTP、事件循环和日志依赖能被收集。
+- 图编译生成的 Python 代码，仍由当前执行器正确执行。
+- 隐式导入或依赖源码文件的库，通过当前 PyInstaller hooks/spec 明确解决。
+
+只通过 import torch 不算完成。不要把所有打包警告一概忽略，也不要靠关闭真实训练来掩盖缺库问题。
+
+Electron 与后端二进制架构保持一致；如发现现有 Python 处于 Rosetta/x86_64，先据实选择并测试架构，不能把 arm64 窗口与不匹配原生库任意混用。无需为只在一台电脑使用而未经验证打 universal 包。
+
+
+六、App 启动、退出和异常处理
+
+6.1 自动启动。
+
+App 启动后先取得单实例锁；再次打开时聚焦已有窗口，不能再启动一个操作相同数据目录的后端。当前存储与恢复逻辑不支持多个独立服务同时管理同一数据根目录。[2]
+
+Electron 从包内绝对路径启动后端，使用参数数组和 shell:false；日常启动不依赖 PATH、.zshrc、conda activate、source activate 或任何 Terminal 会话。
+
+后端仅监听 127.0.0.1。通过操作系统分配端口或可靠的绑定重试选择端口，不能把“先找到空端口、关闭再重绑”当作无竞态保证；更不能误连恰好占用 8765 的其它服务。
+
+建立属于本次 App 实例的启动握手：后端真正就绪后，返回实际端口、实例标识与版本。主进程确认是自己启动的实例，再让窗口加载页面。普通 /api/health 的通用 ok 不足以认领任意已有服务。
+
+打开主界面前显示中文启动状态；超时或后端崩溃时显示重试、查看日志、退出等操作。不要让用户只看到空白窗口或必须去 Terminal 找错误。
+
+窗口直接加载本机后端提供的首页，继续保持同源 /api；不把原 dist 直接改成 file:// 页面后放任 API 路径失效。
+
+6.2 退出。
+
+实现明确的关闭与退出行为，并在界面上让用户知道是否仍有训练进行。未保存画布应先通过已有保存逻辑处理；保存失败时说明原因，避免无声丢失。
+
+正式退出顺序：
+1) 停止提交新任务。
+2) 对本 App 的活动训练发取消请求，等待安全点、事件和元数据刷新。
+3) 触发后端正常关闭，使 FastAPI lifespan / RunManager.close() 执行。
+4) 在有界超时之后，仅清理本 App 实际启动且仍存活的进程/进程组，并完成 wait/reap。
+5) 释放端口，再完成退出。
+
+补足现有 close() 在 terminate 后仍不退出的情况。禁止用 pkill python、killall Python 等宽范围命令处理本应用进程。
+
+考虑 Electron 主进程异常退出：可使用父进程持有的控制管道/心跳，让后端在父端消失后关闭；训练子进程也要被纳入归属和清理。重开时如实标记未完成运行，不把中断说成训练成功，也不承诺未实现的优化器断点续训。
+
+6.3 桌面基本行为。
+
+提供应用名称与图标、正常窗口缩放、复制粘贴、退出菜单、关于/版本、打开数据目录和查看日志。只有实际有用的少量桌面设置需要进入产品界面。
+
+保留原前端 CSV/NPZ/图片导入功能；项目、模块及结果导出在 Electron 内使用可工作的保存流程，必要时接入原生“另存为”。仅在浏览器中点过下载，不算桌面下载通过。
+
+渲染进程保持 contextIsolation，关闭不必要的 Node 权限；原生能力通过有限接口提供。主窗口只加载本次本机服务与应用资源；外链行为明确处理。这里使用 Electron 官方支持的窗口能力，不需要把本机文件读写权限全部暴露给画布页面。[1]
+
+
+七、已有项目迁移与环境保护
+
+发现旧源码目录 .studio 时，先确认其中是否已有真实用户项目。采用复制/导入方式迁移到稳定数据根目录，核对项目数量、数据、权重、模块和可打开性，保留原数据以便回退。
+
+如果目标数据目录已有项目，不直接用整个旧目录覆盖。使用现有 .nfproject 导入机制或经过明确校验的合并流程，保持项目身份与文件隔离。
+
+不要删除或搬走用户已有 PyTorch 环境来测试“独立性”。应用自包含验收应使用清理后的启动环境、成品运行诊断与依赖路径检查，或额外干净账号/测试环境；避免破坏用户其它项目。
+
+不要把个人数据、模型、密钥、构建电脑的绝对环境路径或测试运行记录装入公共应用资源。把原生依赖与相应许可说明按实际打包内容保留。
+
+
+八、构建、安装与签名
+
+建议实现一个可重复执行的本机构建入口，完成以下顺序：
+1) 确认所选环境与架构，保存本机依赖记录。
+2) 如前端有修改，按锁文件安装构建依赖并生成 dist。
+3) 构建 Python onedir 后端。
+4) 直接运行冻结后端的 serve 和 worker 模式，验收真实训练与事件。
+5) 将后端目录和前端 dist 放入 Electron 包的资源位置。
+6) 构建当前架构的 .app，并实际检查其资源及执行权限。
+7) 在用户应用目录安装，不覆盖一个已有且未备份的同名应用。
+8) 从 Finder 打开正式成品，完成下一节验收。
+9) 输出 .dmg 或适合 macOS App 的发布归档，并说明实际签名/公证状态。
+
+首次构建可由 Codex 使用命令行；用户日常操作没有命令行前置步骤。
+
+本地构建运行与向其它电脑正式分发，是不同的签名/公证场景。按现有本机条件验证 App 是否能打开；如未配置正式 Developer ID 与公证，不得把成品描述成已完成这些手续。正式分发需遵循当前 Apple/Electron 文档。[7]
+
+不自动注册或购买开发者账号，不收集账号密码，不以全局关闭 Gatekeeper 或 SIP 作为部署方案。遇到具体签名阻碍，报告实际错误、已完成成品和最小需要用户处理的系统步骤；其它可完成工作继续完成。
+
+
+九、必须在正式 App 上通过的验收
+
+对每项记录“通过 / 未通过 / 未执行”和证据；不能把源码版通过直接填到成品栏。
+
+A. 启动与独立性
+1) 关闭此前的开发服务器和 Terminal 启动进程，从 Finder 双击 .app，出现项目首页。
+2) 不弹 Terminal，不要求激活环境，不依赖 Vite。
+3) 成品已安装到应用目录，工作目录任意；源码目录不参与运行。
+4) 在移除开发环境相关 PATH/PYTHONPATH/PYTHONHOME 等注入的测试启动中，成品使用其包内运行时；诊断显示 torch 和其它依赖来自包内。
+5) 用动态库/资源路径检查排除对原 venv、conda、Homebrew 非系统依赖路径的意外引用；不通过删除用户原环境做破坏性证明。
+6) 安装完成后断网，仍能打开并对已有本地示例数据训练；不临时下载运行依赖。
+7) 同一 App 再次打开只聚焦现有实例；端口占用时能处理，不误连别的服务。
+
+B. 实际功能
+8) 新建空白项目、打开旧项目、保存后重开。
+9) 未绑定训练/验证数据时，输入节点变红并说明原因。
+10) 真实数字分类训练，指标、每样本路径、预测与时间来自本次计算。
+11) 保存权重后运行，结果与当前兼容状态相符。
+12) 暂停、继续、单步批次、取消，与动画回放分别有效。
+13) 记录开关按确认边界生效；历史与未记录区间如实显示。
+14) 数值回归、图片读取或 CNN 至少完成相关真实功能检查，确保冻结包没有遗漏依赖。
+15) .nfmodule 与 .nfproject 的导入、原生保存/下载和跨项目隔离正常。
+
+C. 退出、数据与硬件
+16) 正常退出后，该 App 的服务和训练进程结束、端口释放；再次打开数据仍在。
+17) 模拟后端启动失败、运行中异常和应用中断，得到可理解的 GUI 状态与真实运行状态。
+18) 更新或移动 App 不覆盖项目数据。
+19) CPU 完成基线训练、保存与重载。
+20) 如宣称支持 MPS，在正式打包 App 中额外完成实际 MPS 前向/反向、训练、保存和重载；仅 is_available() 为 true 不算完整功能验收。未通过时保留已验证的 CPU 路径，并明确记录限制。[8]
+
+D. 工程验证
+21) 运行现有后端测试，并对本次新增的冻结 worker 分发、资源路径、启动握手和退出清理增加必要行为验证。
+22) 记录本机实际测试数量、实际结果和错误；保留源码测试与成品测试的区别。
+
+
+十、Codex 最后必须交给用户的内容
+
+1) 可实际打开的 .app 的绝对位置，以及 .dmg/发布归档位置。
+2) 已安装位置、在 Finder/Dock 的使用方式、退出方式。
+3) 用户项目目录和日志目录；如何备份和迁移。
+4) App 是否自包含、实际 Python/PyTorch 版本、目标架构、已验证的 CPU/MPS 状态。
+5) 复用了哪套原有 PyTorch，补装了什么，是否改动原环境；如果未能复用，具体原因是什么。
+6) 源码测试和正式 App 测试的真实结果，尚未完成的部分与阻碍。
+7) 可重复构建脚本、桌面打包配置及新的本机部署说明。
+
+本任务完成的标准是用户能从桌面直接使用已验收的 App。不要把“已经写好方案”“开发服务器已启动”或“给了启动命令”作为最终完成状态。
+
+
+官方参考资料（查询日期：2026-10-29）
+
+[1] Electron：BrowserWindow；应用打包。
+https://www.electronjs.org/docs/latest/api/browser-window
+https://www.electronjs.org/docs/latest/tutorial/application-distribution
+
+[2] Electron：app.getPath 与 requestSingleInstanceLock。
+https://www.electronjs.org/docs/latest/api/app
+
+[3] electron-builder：应用资源、extraResources 与 ASAR。
+https://www.electron.build/docs/contents/
+
+[4] PyInstaller：依赖收集、平台边界、onedir / onefile。
+https://pyinstaller.org/en/stable/operating-mode.html
+
+[5] PyInstaller：冻结后的 sys.executable 与资源路径。
+https://pyinstaller.org/en/stable/runtime-information.html
+
+[6] Python：venv 的隔离及可移植性说明。
+https://docs.python.org/3/library/venv.html
+
+[7] Electron Forge：macOS 签名与公证。
+https://www.electronforge.io/guides/code-signing/code-signing-macos
+
+[8] PyTorch：MPS 后端能力检查与使用。
+https://docs.pytorch.org/docs/2.15/notes/mps.html
+
+上述资料支持框架能力和打包约束；本项目具体采用的版本、兼容性和实际结果，仍以本机 Codex 的代码检查及运行验收为准。

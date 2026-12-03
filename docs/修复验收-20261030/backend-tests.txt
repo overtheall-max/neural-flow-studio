@@ -1,0 +1,76 @@
+..........................................FF............................ [ 61%]
+..............................................                           [100%]
+=================================== FAILURES ===================================
+____ test_ready_handshake_http_data_lock_and_parent_pipe_shutdown[command] _____
+
+tmp_path = PosixPath('/private/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/pytest-of-burningwithmydream/pytest-39/test_ready_handshake_http_data0')
+shutdown = 'command'
+
+    @pytest.mark.parametrize("shutdown", ["command", "eof"])
+    def test_ready_handshake_http_data_lock_and_parent_pipe_shutdown(tmp_path, shutdown):
+        home = tmp_path / "用户 数据"
+        command = [sys.executable, "-B", "-m", "neural_studio.desktop_entry", "--serve", "--home", str(home),
+                   "--frontend", str(ROOT / "frontend" / "dist"), "--instance", "instance-中文-123"]
+        process = subprocess.Popen(command, env=child_environment(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE, text=True, encoding="utf-8")
+        try:
+            with selectors.DefaultSelector() as selector:
+                selector.register(process.stdout, selectors.EVENT_READ)
+                assert selector.select(20), "server did not provide a ready handshake"
+            ready_line = process.stdout.readline()
+>           assert ready_line, process.stderr.read()
+E           AssertionError: Traceback (most recent call last):
+E               File "<frozen runpy>", line 198, in _run_module_as_main
+E               File "<frozen runpy>", line 88, in _run_code
+E               File "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/backend/neural_studio/desktop_entry.py", line 155, in <module>
+E                 raise SystemExit(main())
+E                                  ~~~~^^
+E               File "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/backend/neural_studio/desktop_entry.py", line 147, in main
+E                 return serve(args[1:])
+E               File "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/backend/neural_studio/desktop_entry.py", line 75, in serve
+E                 bound.bind(("127.0.0.1", 0))
+E                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+E             PermissionError: [Errno 1] Operation not permitted
+E             
+E           assert ''
+
+tests/test_desktop_backend.py:141: AssertionError
+______ test_ready_handshake_http_data_lock_and_parent_pipe_shutdown[eof] _______
+
+tmp_path = PosixPath('/private/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/pytest-of-burningwithmydream/pytest-39/test_ready_handshake_http_data1')
+shutdown = 'eof'
+
+    @pytest.mark.parametrize("shutdown", ["command", "eof"])
+    def test_ready_handshake_http_data_lock_and_parent_pipe_shutdown(tmp_path, shutdown):
+        home = tmp_path / "用户 数据"
+        command = [sys.executable, "-B", "-m", "neural_studio.desktop_entry", "--serve", "--home", str(home),
+                   "--frontend", str(ROOT / "frontend" / "dist"), "--instance", "instance-中文-123"]
+        process = subprocess.Popen(command, env=child_environment(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE, text=True, encoding="utf-8")
+        try:
+            with selectors.DefaultSelector() as selector:
+                selector.register(process.stdout, selectors.EVENT_READ)
+                assert selector.select(20), "server did not provide a ready handshake"
+            ready_line = process.stdout.readline()
+>           assert ready_line, process.stderr.read()
+E           AssertionError: Traceback (most recent call last):
+E               File "<frozen runpy>", line 198, in _run_module_as_main
+E               File "<frozen runpy>", line 88, in _run_code
+E               File "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/backend/neural_studio/desktop_entry.py", line 155, in <module>
+E                 raise SystemExit(main())
+E                                  ~~~~^^
+E               File "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/backend/neural_studio/desktop_entry.py", line 147, in main
+E                 return serve(args[1:])
+E               File "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/backend/neural_studio/desktop_entry.py", line 75, in serve
+E                 bound.bind(("127.0.0.1", 0))
+E                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+E             PermissionError: [Errno 1] Operation not permitted
+E             
+E           assert ''
+
+tests/test_desktop_backend.py:141: AssertionError
+- generated xml file: /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/docs/修复验收-20261030/backend-tests.xml -
+=========================== short test summary info ============================
+FAILED tests/test_desktop_backend.py::test_ready_handshake_http_data_lock_and_parent_pipe_shutdown[command]
+FAILED tests/test_desktop_backend.py::test_ready_handshake_http_data_lock_and_parent_pipe_shutdown[eof]
+2 failed, 116 passed in 48.70s

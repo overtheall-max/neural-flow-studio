@@ -1,0 +1,6 @@
++ /usr/bin/codesign --verify --deep --strict /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/release/mac-arm64/Neural Flow Studio.app
++ npm exec -- electron-builder --mac dmg --arm64 --prepackaged /Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/release/mac-arm64/Neural Flow Studio.app --publish never
+  • electron-builder  version=26.18.0 os=27.0.0
+  • loaded configuration  file=package.json ("build" field)
+  • building        target=DMG arch=arm64 file=/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/release/Neural-Flow-Studio-0.3.2-arm64.dmg
+  • building block map  blockMapFile=/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/release/Neural-Flow-Studio-0.3.2-arm64.dmg.blockmap

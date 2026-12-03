@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-10-30T05:25:30.883Z",
+  "scope": "Actual source sidecar, BackendProcess supervisor and training workers; no Electron GUI",
+  "checks": [
+    {
+      "shutdown": "command",
+      "pid": 31080,
+      "elapsed_ms": 871,
+      "worker_processed_samples": 256,
+      "group_released": true,
+      "port_released": true,
+      "persisted_status": "cancelled",
+      "recovered_status": "cancelled",
+      "history_count": 1,
+      "logs": [
+        "启动后端 pid=31080 instance=5e7bd11b-dba2-48a7-bd6c-91d1ea4b60bb",
+        "INFO: Started server process [31080]",
+        "INFO: Waiting for application startup.\nINFO: Application startup complete.",
+        "INFO: Shutting down",
+        "INFO: Waiting for application shutdown.",
+        "INFO: Application shutdown complete.",
+        "INFO: Finished server process [31080]",
+        "后端结束 code=0 signal=null"
+      ]
+    },
+    {
+      "shutdown": "eof",
+      "pid": 31083,
+      "elapsed_ms": 918,
+      "worker_processed_samples": 466,
+      "group_released": true,
+      "port_released": true,
+      "persisted_status": "cancelled",
+      "recovered_status": "cancelled",
+      "history_count": 1,
+      "logs": [
+        "启动后端 pid=31083 instance=8f406629-1849-4003-9b55-f5d358ea4113",
+        "INFO: Started server process [31083]",
+        "INFO: Waiting for application startup.",
+        "INFO: Application startup complete.",
+        "INFO: Shutting down",
+        "INFO: Waiting for application shutdown.",
+        "INFO: Application shutdown complete.",
+        "INFO: Finished server process [31083]",
+        "后端结束 code=0 signal=null"
+      ]
+    }
+  ]
+}

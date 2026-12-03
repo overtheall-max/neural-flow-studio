@@ -1,0 +1,80 @@
+{
+  "name": "neural-flow-studio-desktop",
+  "productName": "Neural Flow Studio",
+  "version": "0.3.4",
+  "description": "本机神经网络画布、真实训练与样本轨迹工作台",
+  "author": "Neural Flow Studio",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "pack": "electron-builder --mac --arm64 --dir --publish never",
+    "dist": "electron-builder --mac dmg --arm64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "44.10.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "studio.neuralflow.desktop",
+    "productName": "Neural Flow Studio",
+    "directories": {
+      "output": "../release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "backend-process.cjs",
+      "theme-manager.cjs",
+      "status.html",
+      "status.js",
+      "status.css",
+      "assets/icon.png",
+      "assets/themes/*.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../build/backend/neural-studio-backend",
+        "to": "backend-runtime",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../frontend/dist",
+        "to": "frontend/dist",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "mac": {
+      "category": "public.app-category.education",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.icns",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "NSHumanReadableCopyright": "Neural Flow Studio"
+      }
+    },
+    "dmg": {
+      "title": "Neural Flow Studio",
+      "sign": false
+    },
+    "artifactName": "Neural-Flow-Studio-${version}-${arch}.${ext}"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "before_version": "0.3.3",
+  "projects_before": {
+    "projects/b45b4392180a4a25a02f0007f1fc0200/project.json": "3eb3b9c1970ba10198a81ccb7400a5fb68de22c55336a8415b0a37726f63fe96",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/project.json": "5308652696963b37326fa3d596403eb9a06534c918a599e9dd12ed6effe011b2"
+  },
+  "history_before": {
+    "projects/b45b4392180a4a25a02f0007f1fc0200/runs/ba9783d583e24fb1897e04b087e6eb28/run.json": "f746cfcd85d000e9ed61de82d36d572517c54a91e2d4d7973252a560b642caca",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/628788e7412042da83264fb2aabf44b0/run.json": "3dbfc016a4cd15fb2f925f00a6602f79834e4d48b6bdf254da3b66cfe231b241",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/67c8969a76064ecbb07b102139e8ea3f/run.json": "92564f2f9957507a02f91015458bd07ba95a4f01e145b488cd3b8eed75eb9d89",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/a3ad190c78274a30b2bbe548df43ca16/run.json": "a1f59fb25c264ad5ac432639603f2b91a30514c508e9654fe0faad5c079df232",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/da57e1708bdb4fc5b7f320cbd310300c/run.json": "fb74467cc09df45a7d166929485615937784d7476ce6458472cfe7a3517c8a29"
+  },
+  "models_before": {
+    "projects/b45b4392180a4a25a02f0007f1fc0200/runs/ba9783d583e24fb1897e04b087e6eb28/model/768207cf3cf6d5aa.npz": "dd7c71b987859357a3cc0c8cb174b878c161aaced78345db7c68033d52b77b34",
+    "projects/b45b4392180a4a25a02f0007f1fc0200/runs/ba9783d583e24fb1897e04b087e6eb28/model/3009be769fb8f956.npz": "15c3c53398b7967d7b07ab8b693db73376019b2f5283338a9fac593c87bf84c5",
+    "projects/b45b4392180a4a25a02f0007f1fc0200/runs/ba9783d583e24fb1897e04b087e6eb28/model/3009be769fb8f956.json": "65ca09022884d9ddf80742992c8a0eb5bb29d9b6a4bb270704c3b16fdbdeb8e9",
+    "projects/b45b4392180a4a25a02f0007f1fc0200/runs/ba9783d583e24fb1897e04b087e6eb28/model/index.json": "b04f8b96e49881dc67e214f6d4be6634c4f99282307e2825d46c29c295b33cb2",
+    "projects/b45b4392180a4a25a02f0007f1fc0200/runs/ba9783d583e24fb1897e04b087e6eb28/model/768207cf3cf6d5aa.json": "c88f0b7b49824c1baa669caafd49e80b69fcb624361478d2fd6eb8d49222864a",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/67c8969a76064ecbb07b102139e8ea3f/model/768207cf3cf6d5aa.npz": "dd7c71b987859357a3cc0c8cb174b878c161aaced78345db7c68033d52b77b34",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/67c8969a76064ecbb07b102139e8ea3f/model/3009be769fb8f956.npz": "15c3c53398b7967d7b07ab8b693db73376019b2f5283338a9fac593c87bf84c5",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/67c8969a76064ecbb07b102139e8ea3f/model/3009be769fb8f956.json": "65ca09022884d9ddf80742992c8a0eb5bb29d9b6a4bb270704c3b16fdbdeb8e9",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/67c8969a76064ecbb07b102139e8ea3f/model/index.json": "f6b8c595ba7868b75619be1d55e6c1e0f8c1a61b3c82778565cf177d16be1ccb",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/67c8969a76064ecbb07b102139e8ea3f/model/768207cf3cf6d5aa.json": "c88f0b7b49824c1baa669caafd49e80b69fcb624361478d2fd6eb8d49222864a",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/da57e1708bdb4fc5b7f320cbd310300c/model/768207cf3cf6d5aa.npz": "dd7c71b987859357a3cc0c8cb174b878c161aaced78345db7c68033d52b77b34",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/da57e1708bdb4fc5b7f320cbd310300c/model/3009be769fb8f956.npz": "ddb9bcf99684eb5a9b1d423c9af3c524e6da58c304a06092b779310ba5ec2424",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/da57e1708bdb4fc5b7f320cbd310300c/model/3009be769fb8f956.json": "65ca09022884d9ddf80742992c8a0eb5bb29d9b6a4bb270704c3b16fdbdeb8e9",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/da57e1708bdb4fc5b7f320cbd310300c/model/index.json": "f94272b128173b144feb88e78f4d61dabbfc228e122d7e5c3b2818ad336d04e8",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/runs/da57e1708bdb4fc5b7f320cbd310300c/model/768207cf3cf6d5aa.json": "c88f0b7b49824c1baa669caafd49e80b69fcb624361478d2fd6eb8d49222864a"
+  },
+  "status": "deployed_native_verified",
+  "after_version": "0.3.4",
+  "projects_unchanged_by_install": true,
+  "history_unchanged_after_native_save": true,
+  "models_unchanged_after_native_save": true,
+  "native_project_saved": true,
+  "native_node_count": 16,
+  "native_menu_digit_action_absent": true,
+  "active_model_unchanged": true,
+  "other_project_unchanged": true,
+  "native_theme": "thousandsons",
+  "native_screenshot": "04-installed-0.3.4.png"
+}

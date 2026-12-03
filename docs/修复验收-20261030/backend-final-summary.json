@@ -1,0 +1,479 @@
+{
+  "status": "passed",
+  "unique_backend_cases": 118,
+  "method": "full run plus permission-scoped socket retries and final affected lifecycle retests; not a fresh single all-green invocation",
+  "cases": {
+    "tests.test_audit_classification_fixes::test_saved_classifier_adapters_and_routes_preserve_real_labels[labels0]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_audit_classification_fixes::test_saved_classifier_adapters_and_routes_preserve_real_labels[labels1]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_audit_classification_fixes::test_score_format_is_explicit_and_branch_metadata_does_not_survive_combination": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_audit_classification_fixes::test_digit_template_accepts_folder_labels_without_changing_identity[False]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_audit_classification_fixes::test_digit_template_accepts_folder_labels_without_changing_identity[True]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_audit_classification_fixes::test_digit_matching_is_opt_in_and_does_not_merge_distinct_class_names": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_audit_classification_fixes::test_two_accepted_step_requests_run_two_actual_batches": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_audit_classification_fixes::test_resume_discards_pending_step_quota_and_final_check_does_not_consume": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_audit_lifecycle_fixes::test_cancelled_results_are_indexed_before_terminal_status_and_survive_restart": {
+      "status": "passed",
+      "evidence": "lifecycle-fixes.xml"
+    },
+    "tests.test_audit_lifecycle_fixes::test_legacy_cancelled_result_is_recovered_without_promoting_model": {
+      "status": "passed",
+      "evidence": "lifecycle-fixes.xml"
+    },
+    "tests.test_audit_lifecycle_fixes::test_batch_size_rejected_consistently_before_worker_start": {
+      "status": "passed",
+      "evidence": "lifecycle-fixes.xml"
+    },
+    "tests.test_audit_lifecycle_fixes::test_crash_trace_recovery_pages_every_durable_event_and_preserves_unrecorded_gap[886-3144]": {
+      "status": "passed",
+      "evidence": "lifecycle-fixes.xml"
+    },
+    "tests.test_audit_lifecycle_fixes::test_crash_trace_recovery_pages_every_durable_event_and_preserves_unrecorded_gap[4000-4000]": {
+      "status": "passed",
+      "evidence": "lifecycle-fixes.xml"
+    },
+    "tests.test_audit_lifecycle_fixes::test_many_class_capsule_trains_exports_imports_and_runs_all_ports[17]": {
+      "status": "passed",
+      "evidence": "lifecycle-fixes.xml"
+    },
+    "tests.test_audit_lifecycle_fixes::test_many_class_capsule_trains_exports_imports_and_runs_all_ports[64]": {
+      "status": "passed",
+      "evidence": "lifecycle-fixes.xml"
+    },
+    "tests.test_audit_lifecycle_fixes::test_module_boundary_limit_reports_quantity_without_claiming_bad_names": {
+      "status": "passed",
+      "evidence": "lifecycle-fixes.xml"
+    },
+    "tests.test_audit_lifecycle_fixes::test_external_output_backup_is_self_contained_and_source_is_unchanged[jsonl]": {
+      "status": "passed",
+      "evidence": "lifecycle-fixes.xml"
+    },
+    "tests.test_audit_lifecycle_fixes::test_external_output_backup_is_self_contained_and_source_is_unchanged[csv]": {
+      "status": "passed",
+      "evidence": "lifecycle-fixes.xml"
+    },
+    "tests.test_audit_lifecycle_fixes::test_legacy_backup_marks_absent_external_history_and_never_reads_source_path": {
+      "status": "passed",
+      "evidence": "lifecycle-fixes.xml"
+    },
+    "tests.test_audit_lifecycle_fixes::test_export_never_copies_another_projects_external_results": {
+      "status": "passed",
+      "evidence": "lifecycle-fixes.xml"
+    },
+    "tests.test_classification_outputs::test_per_class_output_partitions_and_counts_real_truth_including_empty_outputs[True]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_classification_outputs::test_per_class_output_partitions_and_counts_real_truth_including_empty_outputs[False]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_classification_outputs::test_per_class_rejects_unknown_prediction_and_duplicate_configuration": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_classification_outputs::test_digits_new_template_and_old_saved_model_expansion_are_compatible": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_custom_modules::test_actual_user_algorithm_values_and_input_branch_isolation": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_custom_modules::test_algorithm_contract_failures_are_explicit[def transform(inputs, config):\\n    return {\"out\": inputs[\"in\"][:1]}-\\u6837\\u672c\\u6570]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_custom_modules::test_algorithm_contract_failures_are_explicit[def transform(inputs, config):\\n    return {\"other\": inputs[\"in\"]}-\\u8f93\\u51fa\\u5b57\\u5178]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_custom_modules::test_algorithm_contract_failures_are_explicit[def transform(inputs, config):\\n    return {\"out\": inputs[\"in\"] * float(\"inf\")}-\\u6709\\u9650]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_custom_modules::test_algorithm_contract_failures_are_explicit[def transform(inputs, config):\\n    raise RuntimeError(\"\\u7528\\u6237\\u7684\\u7b97\\u6cd5\\u9519\\u8bef\")-\\u7528\\u6237\\u7684\\u7b97\\u6cd5\\u9519\\u8bef]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_custom_modules::test_registration_only_checks_source_and_import_requires_local_trust": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_custom_modules::test_custom_pytorch_class_learns_and_numeric_weights_reload": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_custom_modules::test_multiboundary_publish_preserves_real_structure_and_strips_project_paths": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_custom_modules::test_import_rejects_bad_code_without_execution": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_custom_modules_api::test_registered_multiport_code_runs_and_project_capsule_keeps_output_adapter": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_custom_modules_api::test_custom_model_worker_train_reload_and_portable_project": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_custom_modules_api::test_instance_config_changes_real_outputs_without_mutating_shared_resource": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_desktop_backend::test_api_import_never_creates_a_store_or_changes_existing_runs": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_desktop_backend::test_frontend_directory_and_desktop_status_are_explicit": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_desktop_backend::test_frozen_command_keeps_request_path_as_one_argument": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_desktop_backend::test_dispatcher_strips_worker_flag_and_propagates_exit_code_without_api_import": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_desktop_backend::test_worker_accepts_explicit_arguments_and_reports_bad_request_to_stderr": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_desktop_backend::test_shutdown_kills_and_reaps_a_worker_that_ignores_terminate": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_desktop_backend::test_ready_handshake_http_data_lock_and_parent_pipe_shutdown[command]": {
+      "status": "passed",
+      "evidence": "desktop-socket-tests.xml"
+    },
+    "tests.test_desktop_backend::test_ready_handshake_http_data_lock_and_parent_pipe_shutdown[eof]": {
+      "status": "passed",
+      "evidence": "desktop-socket-tests.xml"
+    },
+    "tests.test_engine::test_real_classification_training_improves_and_reaches_outputs": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_saved_model_predictions_match_training_validation": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_unlabelled_inference_never_claims_correctness": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_frozen_network_requires_weights_and_preserves_loaded_parameters": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_actual_class_routes_partition_samples_without_mixing_rows": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_capsule_stats_measure_whole_call_without_double_counting_broadcast": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_standardization_only_fits_training_data": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_regression_learns_numeric_target_and_respects_no_model_save": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_cnn_has_real_forward_backward_and_bad_shapes_report_node": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_pause_step_and_cancel_are_compute_safe_points": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_malformed_user_graph_returns_locatable_errors[<lambda>0]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_malformed_user_graph_returns_locatable_errors[<lambda>1]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_malformed_user_graph_returns_locatable_errors[<lambda>2]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_malformed_user_graph_returns_locatable_errors[<lambda>3]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_malformed_user_graph_returns_locatable_errors[<lambda>4]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_malformed_user_graph_returns_locatable_errors[<lambda>5]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_malformed_user_graph_returns_locatable_errors[<lambda>6]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_malformed_user_graph_returns_locatable_errors[<lambda>7]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_malformed_user_graph_returns_locatable_errors[<lambda>8]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_graph_signature_and_literal_source_safety": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_selected_input_modes_apply_to_real_train_validation_test_and_run[scalar-raw_shape0-expected_shape0]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_selected_input_modes_apply_to_real_train_validation_test_and_run[vector-raw_shape1-expected_shape1]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_selected_input_modes_apply_to_real_train_validation_test_and_run[image-raw_shape2-expected_shape2]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_incompatible_input_mode_reports_source_node[scalar]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_incompatible_input_mode_reports_source_node[image]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_npz_header_cannot_claim_an_array_larger_than_archive_entry": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_engine::test_image_labels_none_and_dataset_shape_errors": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_integration::test_missing_data_highlights_input_and_blocks_execution": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_integration::test_real_training_events_and_saved_model": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_integration::test_capsule_reuse_matches_saved_model_and_uses_new_project_paths": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_integration::test_model_reuse_rejects_changed_architecture": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_integration::test_unlabelled_csv_runtime_does_not_invent_truth": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_multi_input::test_independent_sources_align_by_id_and_preserve_composite_identity[multiple]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_multi_input::test_independent_sources_align_by_id_and_preserve_composite_identity[combined]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_multi_input::test_distinct_input_nodes_join_and_no_silent_id_loss": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_multi_input::test_explicit_position_join_keeps_original_source_ids": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_multi_input::test_single_image_is_one_sample_and_output_adapter_is_real": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_multi_input::test_training_without_optional_validation_uses_joined_labels": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_project_paths::test_two_projects_use_same_external_root_without_sharing_write_paths": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_project_paths::test_other_project_and_management_paths_rejected_before_write": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_project_paths::test_project_import_rebinds_external_write_locations": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_project_copies_input_and_never_reuses_another_project_binding": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_paths_reject_external_or_ambiguous_writes[../escape]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_paths_reject_external_or_ambiguous_writes[/tmp/escape]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_paths_reject_external_or_ambiguous_writes[C:/escape]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_paths_reject_external_or_ambiguous_writes[a/../../b]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_paths_reject_external_or_ambiguous_writes[a\\\\b]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_paths_reject_external_or_ambiguous_writes[]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_paths_reject_external_or_ambiguous_writes[.]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_symlink_escaping_project_is_rejected": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_missing_addresses_and_malformed_advanced_bindings_return_node_errors": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_optimistic_revision_does_not_lose_concurrent_edits": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_flat_image_folder_keeps_truth_unknown_and_class_folders_keep_labels": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_archive_rejects_traversal_symlink_and_file_directory_collisions": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_backup_import_assigns_new_identity_and_project_relative_data": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_capsule_strips_project_paths_and_expands_under_unique_display_identity": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_capsule_backup_restores_dependencies_in_empty_studio_without_changing_signature": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_raw_freeze_requires_and_reuses_compatible_state": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_record_toggle_only_records_future_events_and_survives_restart": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_live_buffer_is_bounded_but_session_observations_are_complete": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_control_waits_for_worker_acknowledgement": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_filtered_event_cursor_advances_over_nonmatching_events_without_skipping_matches": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_api_accepts_local_custom_ports_and_rejects_foreign_origins": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_projects::test_observation_spool_pagination_crosses_index_blocks_without_loss": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_trace_semantics::test_capsule_port_aliases_preserve_real_broadcast_packet_identity": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_trace_semantics::test_invalid_multiple_ports_are_reported_not_executed": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_training_replay::test_replay_defaults_off_and_strict_boolean": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_training_replay::test_legacy_project_get_defaults_replay_off_without_rewriting": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_training_replay::test_disabled_replay_skips_trace_construction_without_changing_learning": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_training_replay::test_real_worker_cache_spool_recording_matrix_and_run_mode[False-False]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_training_replay::test_real_worker_cache_spool_recording_matrix_and_run_mode[False-True]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_training_replay::test_real_worker_cache_spool_recording_matrix_and_run_mode[True-False]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_training_replay::test_real_worker_cache_spool_recording_matrix_and_run_mode[True-True]": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    },
+    "tests.test_training_replay::test_recording_toggle_cannot_capture_unexpected_disabled_sample_event": {
+      "status": "passed",
+      "evidence": "backend-tests.xml"
+    }
+  }
+}

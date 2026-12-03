@@ -1,0 +1,118 @@
+{
+  "scope": "real React Workspace in isolated browser with mocked API; no production app/data used",
+  "evidence": [
+    {
+      "id": "FE-01",
+      "finding": "dirty draft lost when returning home from historical view",
+      "reproduced": true,
+      "homeReached": true,
+      "putRequests": 0,
+      "serverName": "已保存名称",
+      "expectedName": "打开历史前的未保存草稿"
+    },
+    {
+      "id": "FE-02",
+      "finding": "show all after full sample query retains only that sample",
+      "reproduced": true,
+      "transferCount": "1 次真实传输",
+      "filterValue": "",
+      "visibleSamples": [
+        "A",
+        "A"
+      ],
+      "expectedSamples": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      "sampleQueries": 1
+    },
+    {
+      "id": "FE-03",
+      "finding": "exit historical view drops active run tracking and enables new run",
+      "reproduced": true,
+      "activeRunStillRunning": true,
+      "visibleStatus": "等待执行",
+      "startEnabled": true,
+      "stopButtons": 0
+    },
+    {
+      "id": "FE-06",
+      "finding": "external file or plain text drop adds catalog item zero",
+      "reproduced": true,
+      "cases": [
+        {
+          "case": "external-file",
+          "before": 2,
+          "after": 3,
+          "nodeTypes": [
+            "input",
+            "output",
+            "input",
+            "input",
+            "output"
+          ]
+        },
+        {
+          "case": "plain-text",
+          "before": 2,
+          "after": 3,
+          "nodeTypes": [
+            "input",
+            "output",
+            "input",
+            "input",
+            "output"
+          ]
+        },
+        {
+          "case": "invalid-module",
+          "before": 2,
+          "after": 2,
+          "nodeTypes": [
+            "input",
+            "output",
+            "input",
+            "output"
+          ]
+        },
+        {
+          "case": "internal-library",
+          "before": 2,
+          "after": 3,
+          "nodeTypes": [
+            "input",
+            "output",
+            "output",
+            "input",
+            "output"
+          ]
+        }
+      ],
+      "scope": "synthetic DOM DragEvent on real Workspace; no physical drag and no real data import"
+    },
+    {
+      "id": "FE-07",
+      "finding": "save conflict instructs reopening but home transition retries stale revision and cannot leave",
+      "reproduced": true,
+      "putRequests": [
+        1,
+        1
+      ],
+      "homeReached": false,
+      "availableRecovery": "no explicit discard/reload conflict UI"
+    },
+    {
+      "id": "FE-08",
+      "finding": "history completion refresh advances optimistic revision without merging remote project edits",
+      "reproduced": true,
+      "loadedRevision": 1,
+      "remoteRevision": 2,
+      "saveExpectedRevision": 2,
+      "remoteNameBefore": "另一处保存的名称",
+      "serverNameAfter": "本地未保存草稿",
+      "conflictRejected": false
+    }
+  ]
+}

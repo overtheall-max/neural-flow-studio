@@ -1,0 +1,13 @@
+  • electron-builder  version=26.18.0 os=27.0.0
+  • loaded configuration  file=package.json ("build" field)
+  • skipped dependencies rebuild  reason=npmRebuild is set to false
+  • packaging       platform=darwin arch=arm64 electron=44.10.0 appOutDir=/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/release/mac-arm64
+  • using custom electronDist zip file  zipFile=/Users/burningwithmydream/Library/Caches/electron/20ca9b7d2c77c88fcf65996d2794eadbebea480f156053762f535bb14788826d/electron-v44.10.0-darwin-arm64.zip
+  • searching for node modules  pm=npm searchDir=/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/desktop
+  • no node modules found in collection, trying next search directory  pm=npm searchDir=/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/desktop
+  • searching for node modules  pm=traversal searchDir=/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/desktop
+  • using manual traversal of node_modules to build dependency tree
+  • no node modules found in collection, trying next search directory  pm=traversal searchDir=/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/desktop
+  • no node modules returned while searching directories  searchDirectories=[""]
+  • signing         file=/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/release/mac-arm64/Neural Flow Studio.app platform=darwin type=distribution identityName=- identityHash=none provisioningProfile=none
+  • skipped macOS notarization  reason=`notarize` options were unable to be generated

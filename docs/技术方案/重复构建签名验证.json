@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "command": "npm exec -- electron-builder --mac --arm64 --dir --publish never --config.directories.output=../build/qa/rebuild",
+  "identity": "-",
+  "codesign_verify_deep_strict": "passed",
+  "output_scope": "temporary QA build; installed App and DMG unchanged",
+  "temporary_output_removed": true
+}

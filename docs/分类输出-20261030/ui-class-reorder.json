@@ -1,0 +1,55 @@
+{
+  "pass": true,
+  "connections": [
+    {
+      "port": "class_9",
+      "label": 0,
+      "target_label": 0
+    },
+    {
+      "port": "class_8",
+      "label": 1,
+      "target_label": 1
+    },
+    {
+      "port": "class_7",
+      "label": 2,
+      "target_label": 2
+    },
+    {
+      "port": "class_6",
+      "label": 3,
+      "target_label": 3
+    },
+    {
+      "port": "class_5",
+      "label": 4,
+      "target_label": 4
+    },
+    {
+      "port": "class_4",
+      "label": 5,
+      "target_label": 5
+    },
+    {
+      "port": "class_3",
+      "label": 6,
+      "target_label": 6
+    },
+    {
+      "port": "class_2",
+      "label": 7,
+      "target_label": 7
+    },
+    {
+      "port": "class_1",
+      "label": 8,
+      "target_label": 8
+    },
+    {
+      "port": "class_0",
+      "label": 9,
+      "target_label": 9
+    }
+  ]
+}

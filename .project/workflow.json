@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "workflow_version": "1.6.0",
+  "types": [
+    "software-app"
+  ],
+  "graphify": true,
+  "managed": {
+    ".project/methods/technical-design.md": "3a1c9bce8e22e2079d77c344d537de86913fadc021d6dd9ac73af5141e8f5bcd",
+    ".project/methods/task-lifecycle.md": "657a763c6f34d7db921d64b1ce1bf506e8ab2804cc6c12179b9fdb53d2ec87f4",
+    ".project/methods/policies.md": "00b6d683628a016383ed6445a137c56c4cbf22515bdcb9cdda7a8c7df6006cae",
+    ".project/methods/entry.md": "7faa13b8240e5400b274bd03f2b718a397d3047c999673cf210350e78e240a2d",
+    ".project/methods/types.md": "9710bf7be9a0b4dd31f9e6c3c24d877eae0456d7bd4e292ecd3dcc2b99308472",
+    "AGENTS.md#project-workflow": "84618a7e90884f2463d1dadd4cd1b6b8381eba9bd68fe624323d1b1aa94a52a4",
+    ".graphifyignore#workflow": "db3319d50a0537540186538f78582d22487a8dfa2c70e260afb89e4c25fdd2ff",
+    ".graphifyrc#workflow": "b81b188c84beae857a5fba24bf96c10784f9b517b85496257dcd9e295604c935",
+    ".gitignore#graphify": "9549ce457707093ae4295b2f6bdfa98d691aa7ab1f167302f314ecca0864faa9",
+    ".project/graphify.md": "e2a36cdda77d5d3b03d4b146f75b1fecd3d916d36e38dbabe8b265be254b137d"
+  }
+}

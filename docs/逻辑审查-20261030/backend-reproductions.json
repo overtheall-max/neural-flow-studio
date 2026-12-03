@@ -1,0 +1,397 @@
+{
+  "temporary_home": "/private/tmp/nfs-backend-audit-f3mkmajr",
+  "production_modified": false,
+  "cases": [
+    {
+      "name": "multi_input_split_reuse_rejected",
+      "confirmed": false,
+      "covered": true,
+      "validation": {
+        "valid": false,
+        "errors": [
+          {
+            "node_id": "input",
+            "field": "validation_dataset",
+            "message": "训练数据和验证/测试数据不能绑定同一个数据集。"
+          }
+        ],
+        "warnings": [],
+        "order": [
+          "input",
+          "network",
+          "output"
+        ]
+      },
+      "actual": "Validation rejects reuse in every named source"
+    },
+    {
+      "name": "softmax_output_loses_nonzero_class_labels",
+      "confirmed": true,
+      "project_id": "b2fb1883367d46e2bdd3c50999b37ded",
+      "run_id": "8f589a53248b40d8b112af413cad9cac",
+      "network_metric": {
+        "phase": "train",
+        "epoch": 12,
+        "node_id": "network",
+        "samples": 32,
+        "labelled_samples": 32,
+        "loss": 0.0008639637380838394,
+        "accuracy": 1.0
+      },
+      "output_last_summary": {
+        "node_id": "output",
+        "task": "classification",
+        "class_label": null,
+        "path": "outputs/8f589a53248b40d8b112af413cad9cac/e0ee8bb50685e05f/train-epoch-12.jsonl",
+        "phase": "train",
+        "epoch": 12,
+        "count": 32,
+        "labelled_count": 32,
+        "correct_count": 0,
+        "incorrect_count": 32,
+        "unlabelled_count": 0,
+        "accuracy": 0.0
+      },
+      "sample_rows": [
+        {
+          "sample_id": "004b72b02b7341ca8c8a2b35d647fab8:id-31",
+          "phase": "train",
+          "epoch": 12,
+          "step": 1,
+          "prediction": 1,
+          "truth": 20,
+          "correct": false,
+          "latency_ms": 0.7179580061347224,
+          "values": null,
+          "origins": {
+            "input_node_id": "input",
+            "source_port": "out",
+            "sample_id": "004b72b02b7341ca8c8a2b35d647fab8:id-31",
+            "identity_semantics": "explicit"
+          },
+          "preview": {
+            "kind": "tensor",
+            "shape": [
+              1
+            ],
+            "min": 2.0,
+            "max": 2.0,
+            "values": [
+              2.0
+            ]
+          }
+        },
+        {
+          "sample_id": "004b72b02b7341ca8c8a2b35d647fab8:id-14",
+          "phase": "train",
+          "epoch": 12,
+          "step": 1,
+          "prediction": 1,
+          "truth": 20,
+          "correct": false,
+          "latency_ms": 0.724458004697226,
+          "values": null,
+          "origins": {
+            "input_node_id": "input",
+            "source_port": "out",
+            "sample_id": "004b72b02b7341ca8c8a2b35d647fab8:id-14",
+            "identity_semantics": "explicit"
+          },
+          "preview": {
+            "kind": "tensor",
+            "shape": [
+              1
+            ],
+            "min": 1.0,
+            "max": 1.0,
+            "values": [
+              1.0
+            ]
+          }
+        },
+        {
+          "sample_id": "004b72b02b7341ca8c8a2b35d647fab8:id-17",
+          "phase": "train",
+          "epoch": 12,
+          "step": 1,
+          "prediction": 0,
+          "truth": 10,
+          "correct": false,
+          "latency_ms": 0.7290830035344698,
+          "values": null,
+          "origins": {
+            "input_node_id": "input",
+            "source_port": "out",
+            "sample_id": "004b72b02b7341ca8c8a2b35d647fab8:id-17",
+            "identity_semantics": "explicit"
+          },
+          "preview": {
+            "kind": "tensor",
+            "shape": [
+              1
+            ],
+            "min": -1.0,
+            "max": -1.0,
+            "values": [
+              -1.0
+            ]
+          }
+        },
+        {
+          "sample_id": "004b72b02b7341ca8c8a2b35d647fab8:id-22",
+          "phase": "train",
+          "epoch": 12,
+          "step": 1,
+          "prediction": 1,
+          "truth": 20,
+          "correct": false,
+          "latency_ms": 0.7332920067710802,
+          "values": null,
+          "origins": {
+            "input_node_id": "input",
+            "source_port": "out",
+            "sample_id": "004b72b02b7341ca8c8a2b35d647fab8:id-22",
+            "identity_semantics": "explicit"
+          },
+          "preview": {
+            "kind": "tensor",
+            "shape": [
+              1
+            ],
+            "min": 1.0,
+            "max": 1.0,
+            "values": [
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "cancelled_outputs_not_available_in_results_api",
+      "confirmed": true,
+      "project_id": "8058db5b097349e1a2c5148b96d79d91",
+      "run_id": "e2f7578d4c79479095096ed2f8e7dac2",
+      "status": "cancelled",
+      "api_result": null,
+      "saved_output_rows": 160,
+      "api_classification": {
+        "summary": {
+          "phase": "train",
+          "epoch": 0,
+          "count": 0,
+          "labelled_count": 0,
+          "correct_count": 0,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "accuracy": null,
+          "node_id": null
+        },
+        "samples": [],
+        "matched_count": 0,
+        "next_offset": null,
+        "available_phases": [],
+        "available_epochs": [],
+        "status": "cancelled"
+      },
+      "control_status": 200
+    },
+    {
+      "name": "accepted_batch_size_exceeds_engine_limit",
+      "confirmed": true,
+      "project_id": "cabad2c446474314b8dbedf766385716",
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "order": [
+          "input",
+          "normalize",
+          "network",
+          "classify_output",
+          "output_0",
+          "output_1",
+          "output_2",
+          "output_3",
+          "output_4",
+          "output_5",
+          "output_6",
+          "output_7",
+          "output_8",
+          "output_9"
+        ]
+      },
+      "start_status": 201,
+      "run_status": "failed",
+      "error": "批次大小需要 1 到 1024 的整数。"
+    },
+    {
+      "name": "valid_seventeen_class_graph_cannot_be_published",
+      "confirmed": true,
+      "project_id": "acc733d72ddd41d98fc26bb865c9205b",
+      "graph_validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "order": [
+          "input",
+          "network",
+          "classify_output",
+          "output_0",
+          "output_1",
+          "output_2",
+          "output_3",
+          "output_4",
+          "output_5",
+          "output_6",
+          "output_7",
+          "output_8",
+          "output_9",
+          "output_10",
+          "output_11",
+          "output_12",
+          "output_13",
+          "output_14",
+          "output_15",
+          "output_16"
+        ]
+      },
+      "publish_status": 422,
+      "publish_error": {
+        "detail": "模块外部端口名称无效或输出端口重复。"
+      },
+      "output_count": 17
+    },
+    {
+      "name": "external_output_backup_has_unreadable_history",
+      "confirmed": true,
+      "project_id": "a368e16fd3b94b1b9c22ca3650d9ccd1",
+      "imported_project_id": "9006a5d665f34312b41fc94ba5573e30",
+      "original_results": {
+        "phase": "run",
+        "epoch": 0,
+        "count": 2,
+        "labelled_count": 2,
+        "correct_count": 2,
+        "incorrect_count": 0,
+        "unlabelled_count": 0,
+        "accuracy": 1.0,
+        "node_id": null
+      },
+      "imported_history_status": 422,
+      "imported_history_error": {
+        "detail": "此文件不是当前项目已登记的输出。"
+      },
+      "new_run_status": "completed",
+      "imported_output_dir": "outputs",
+      "scope": "Known external-output omission, but history remains listed without availability marker"
+    },
+    {
+      "name": "import_isolation_and_future_run",
+      "confirmed": false,
+      "covered": true,
+      "foreign_run_http_status": 404,
+      "new_run_status": "completed",
+      "restored_dataset_ids": [
+        "b072a4e30bd94bee9ded65360513ac28"
+      ]
+    },
+    {
+      "name": "string_labels_adapter_and_route",
+      "confirmed": true,
+      "project_id": "41bac3426c624fb281b0ff50b6c26304",
+      "variants": {
+        "identity": {
+          "status": "completed",
+          "run_id": "26c3948e433a42dbac4b6ed11c01a68b",
+          "predictions": [
+            "cat",
+            "dog"
+          ],
+          "truths": [
+            "cat",
+            "dog"
+          ],
+          "correct": 32,
+          "total": 32
+        },
+        "softmax": {
+          "status": "completed",
+          "run_id": "54b0452faffa49ac91cb783df5e6fb41",
+          "predictions": [
+            0,
+            1
+          ],
+          "truths": [
+            "cat",
+            "dog"
+          ],
+          "correct": 0,
+          "total": 32
+        },
+        "argmax": {
+          "status": "completed",
+          "run_id": "c888e41e040c4d7e93287f3de9e41250",
+          "predictions": [
+            0,
+            1
+          ],
+          "truths": [
+            "cat",
+            "dog"
+          ],
+          "correct": 0,
+          "total": 32
+        }
+      },
+      "route_run_id": "562ca524cb3b4c56bd31db68fb7cbe2a",
+      "route_status": "failed",
+      "route_error": "预测类别未列入分发配置；请补齐类别后重试，未匹配样本不会被静默丢弃。"
+    },
+    {
+      "name": "numeric_digit_folder_labels_do_not_match_template_routes",
+      "confirmed": true,
+      "project_id": "252dfaa4e646492da39e7bff4946dbf2",
+      "run_id": "21454b7f2d1347869e2235b8d98b30f9",
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "order": [
+          "input",
+          "normalize",
+          "network",
+          "classify_output",
+          "output_0",
+          "output_1",
+          "output_2",
+          "output_3",
+          "output_4",
+          "output_5",
+          "output_6",
+          "output_7",
+          "output_8",
+          "output_9"
+        ]
+      },
+      "dataset_labels": [
+        "0",
+        "1"
+      ],
+      "route_classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "status": "failed",
+      "error": "预测类别未列入分发配置；请补齐类别后重试，未匹配样本不会被静默丢弃。"
+    }
+  ]
+}

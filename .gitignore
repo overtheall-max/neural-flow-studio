@@ -1,0 +1,21 @@
+# project-workflow:graphify:begin
+graphify-out/
+# project-workflow:graphify:end
+
+.venv/
+.studio/
+node_modules/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+*.py[cod]
+*.tsbuildinfo
+*.log
+.env
+.build-venv/
+build/
+release/
+.DS_Store
+*.dmg
+*.app/
+

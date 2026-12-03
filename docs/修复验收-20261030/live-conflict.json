@@ -1,0 +1,6 @@
+{
+  "scope": "real isolated service; API simulates second client",
+  "before_revision": 3,
+  "remote_revision": 4,
+  "remote_name": "另一客户端的新版本"
+}

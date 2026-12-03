@@ -1,0 +1,586 @@
+{
+  "recorded_at": "2026-10-30T03:10:22.471858+00:00",
+  "scope": "source backend API and actual subprocess workers; not packaged App UI acceptance",
+  "test_commands": [
+    {
+      "command": "PYTHONPATH=backend .build-venv/bin/python -B -m pytest tests/test_custom_modules.py tests/test_custom_modules_api.py -q",
+      "result": "12 passed in 9.68s"
+    },
+    {
+      "command": "PYTHONPATH=backend .build-venv/bin/python -B -m pytest tests/test_custom_modules_api.py -q",
+      "result": "3 passed in 9.83s",
+      "reason": "added saved custom-model nfmodule import and actual inference, plus public-port trace assertions"
+    }
+  ],
+  "verified_behaviors": [
+    "non-template numerical Python algorithm execution",
+    "multiple algorithm input/output ports",
+    "input branch isolation and explicit invalid-output errors",
+    "registration never executes code",
+    "imported executable source requires local explicit trust",
+    "custom nn.Module residual class with boolean tensor buffer learns and safely reloads NPZ state",
+    "actual API-to-worker model train/save/reload",
+    "saved-model nfmodule export/import and inference in an independent project",
+    "nfproject export/import into a fresh application home and prediction equality",
+    "two independent project config overrides change real output without modifying shared code resource",
+    "project output adaptation survives capsule export",
+    "multi-boundary capsules and nested project packaging preserve outputs",
+    "every traversed public canvas edge is matched by sample_emitted/sample_entered packet identity and display ports"
+  ],
+  "actual_training": {
+    "source_evidence": "/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/pytest-of-burningwithmydream/pytest-23/test_custom_model_worker_train0/original/projects/aca2616cd9eb4c74957a0555b095d37b/runs/6dbeb954dc8643aea9902daf13bbf51f/run.json",
+    "run_id": "6dbeb954dc8643aea9902daf13bbf51f",
+    "status": "completed",
+    "result": {
+      "mode": "train",
+      "metrics": {
+        "train": {
+          "phase": "train",
+          "epoch": 12,
+          "node_id": "network::implementation",
+          "samples": 450,
+          "labelled_samples": 450,
+          "loss": 0.03838652529650265,
+          "mae": 0.14983414623472427,
+          "rmse": 0.1959247929736664
+        },
+        "validation": {
+          "phase": "validation",
+          "epoch": 12,
+          "node_id": "network::implementation",
+          "samples": 125,
+          "labelled_samples": 125,
+          "loss": 0.04125122818350792,
+          "mae": 0.1641229248046875,
+          "rmse": 0.20310398169126379
+        },
+        "test": {
+          "phase": "test",
+          "epoch": 12,
+          "node_id": "network::implementation",
+          "samples": 125,
+          "labelled_samples": 125,
+          "loss": 0.030503771275281907,
+          "mae": 0.1434091339111328,
+          "rmse": 0.17465328748193396
+        },
+        "history": [
+          {
+            "phase": "train",
+            "epoch": 1,
+            "node_id": "network::implementation",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 4.766346422831218,
+            "mae": 1.7594779343075222,
+            "rmse": 2.183196377523382
+          },
+          {
+            "phase": "validation",
+            "epoch": 1,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 4.719608280181885,
+            "mae": 1.832631591796875,
+            "rmse": 2.172465915566197
+          },
+          {
+            "phase": "train",
+            "epoch": 2,
+            "node_id": "network::implementation",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 3.550827770233154,
+            "mae": 1.5207011413574218,
+            "rmse": 1.8843640047550032
+          },
+          {
+            "phase": "validation",
+            "epoch": 2,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 3.410748804092407,
+            "mae": 1.5533971557617188,
+            "rmse": 1.8468212965436552
+          },
+          {
+            "phase": "train",
+            "epoch": 3,
+            "node_id": "network::implementation",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 2.5396278285980225,
+            "mae": 1.2780358091990154,
+            "rmse": 1.59362094298442
+          },
+          {
+            "phase": "validation",
+            "epoch": 3,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 2.342698525428772,
+            "mae": 1.2826923828125,
+            "rmse": 1.5305876078464011
+          },
+          {
+            "phase": "train",
+            "epoch": 4,
+            "node_id": "network::implementation",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 1.6706776025560166,
+            "mae": 1.0302174393335979,
+            "rmse": 1.2925469374849823
+          },
+          {
+            "phase": "validation",
+            "epoch": 4,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 1.4833746261596679,
+            "mae": 1.0082140197753906,
+            "rmse": 1.217938657221252
+          },
+          {
+            "phase": "train",
+            "epoch": 5,
+            "node_id": "network::implementation",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 0.9957354455524021,
+            "mae": 0.7874547126558092,
+            "rmse": 0.9978654488604699
+          },
+          {
+            "phase": "validation",
+            "epoch": 5,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 0.8439986357688903,
+            "mae": 0.7398846740722657,
+            "rmse": 0.9186939622047193
+          },
+          {
+            "phase": "train",
+            "epoch": 6,
+            "node_id": "network::implementation",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 0.554708226857086,
+            "mae": 0.5685904966129197,
+            "rmse": 0.7447873702319918
+          },
+          {
+            "phase": "validation",
+            "epoch": 6,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 0.4582041997909546,
+            "mae": 0.52435791015625,
+            "rmse": 0.676907839837014
+          },
+          {
+            "phase": "train",
+            "epoch": 7,
+            "node_id": "network::implementation",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 0.2934962169991599,
+            "mae": 0.39415245526366766,
+            "rmse": 0.5417529172574789
+          },
+          {
+            "phase": "validation",
+            "epoch": 7,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 0.24820442438125612,
+            "mae": 0.3720885009765625,
+            "rmse": 0.4982011786092801
+          },
+          {
+            "phase": "train",
+            "epoch": 8,
+            "node_id": "network::implementation",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 0.15914939449479182,
+            "mae": 0.2730850022368961,
+            "rmse": 0.39893532222138145
+          },
+          {
+            "phase": "validation",
+            "epoch": 8,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 0.13602480697631836,
+            "mae": 0.26312850952148437,
+            "rmse": 0.3688154052661319
+          },
+          {
+            "phase": "train",
+            "epoch": 9,
+            "node_id": "network::implementation",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 0.08840774493085013,
+            "mae": 0.19419052865770128,
+            "rmse": 0.29733440273558387
+          },
+          {
+            "phase": "validation",
+            "epoch": 9,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 0.08086018201708793,
+            "mae": 0.19492306518554686,
+            "rmse": 0.2843592511521654
+          },
+          {
+            "phase": "train",
+            "epoch": 10,
+            "node_id": "network::implementation",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 0.05644050990955697,
+            "mae": 0.15600177572833168,
+            "rmse": 0.23757211015893928
+          },
+          {
+            "phase": "validation",
+            "epoch": 10,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 0.055713877469301225,
+            "mae": 0.17512998962402343,
+            "rmse": 0.2360378713771228
+          },
+          {
+            "phase": "train",
+            "epoch": 11,
+            "node_id": "network::implementation",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 0.044294578358531,
+            "mae": 0.15105936699443392,
+            "rmse": 0.21046277379446368
+          },
+          {
+            "phase": "validation",
+            "epoch": 11,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 0.045576845079660415,
+            "mae": 0.16830911254882813,
+            "rmse": 0.21348733524039415
+          },
+          {
+            "phase": "train",
+            "epoch": 12,
+            "node_id": "network::implementation",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 0.03838652529650265,
+            "mae": 0.14983414623472427,
+            "rmse": 0.1959247929736664
+          },
+          {
+            "phase": "validation",
+            "epoch": 12,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 0.04125122818350792,
+            "mae": 0.1641229248046875,
+            "rmse": 0.20310398169126379
+          },
+          {
+            "phase": "test",
+            "epoch": 12,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 0.030503771275281907,
+            "mae": 0.1434091339111328,
+            "rmse": 0.17465328748193396
+          }
+        ]
+      },
+      "model_saved": true,
+      "model_dir": "runs/6dbeb954dc8643aea9902daf13bbf51f/model",
+      "outputs": [
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/train-epoch-1.jsonl",
+          "count": 450,
+          "phase": "train",
+          "epoch": 1
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/validation-epoch-1.jsonl",
+          "count": 125,
+          "phase": "validation",
+          "epoch": 1
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/train-epoch-2.jsonl",
+          "count": 450,
+          "phase": "train",
+          "epoch": 2
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/validation-epoch-2.jsonl",
+          "count": 125,
+          "phase": "validation",
+          "epoch": 2
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/train-epoch-3.jsonl",
+          "count": 450,
+          "phase": "train",
+          "epoch": 3
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/validation-epoch-3.jsonl",
+          "count": 125,
+          "phase": "validation",
+          "epoch": 3
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/train-epoch-4.jsonl",
+          "count": 450,
+          "phase": "train",
+          "epoch": 4
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/validation-epoch-4.jsonl",
+          "count": 125,
+          "phase": "validation",
+          "epoch": 4
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/train-epoch-5.jsonl",
+          "count": 450,
+          "phase": "train",
+          "epoch": 5
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/validation-epoch-5.jsonl",
+          "count": 125,
+          "phase": "validation",
+          "epoch": 5
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/train-epoch-6.jsonl",
+          "count": 450,
+          "phase": "train",
+          "epoch": 6
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/validation-epoch-6.jsonl",
+          "count": 125,
+          "phase": "validation",
+          "epoch": 6
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/train-epoch-7.jsonl",
+          "count": 450,
+          "phase": "train",
+          "epoch": 7
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/validation-epoch-7.jsonl",
+          "count": 125,
+          "phase": "validation",
+          "epoch": 7
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/train-epoch-8.jsonl",
+          "count": 450,
+          "phase": "train",
+          "epoch": 8
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/validation-epoch-8.jsonl",
+          "count": 125,
+          "phase": "validation",
+          "epoch": 8
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/train-epoch-9.jsonl",
+          "count": 450,
+          "phase": "train",
+          "epoch": 9
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/validation-epoch-9.jsonl",
+          "count": 125,
+          "phase": "validation",
+          "epoch": 9
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/train-epoch-10.jsonl",
+          "count": 450,
+          "phase": "train",
+          "epoch": 10
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/validation-epoch-10.jsonl",
+          "count": 125,
+          "phase": "validation",
+          "epoch": 10
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/train-epoch-11.jsonl",
+          "count": 450,
+          "phase": "train",
+          "epoch": 11
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/validation-epoch-11.jsonl",
+          "count": 125,
+          "phase": "validation",
+          "epoch": 11
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/train-epoch-12.jsonl",
+          "count": 450,
+          "phase": "train",
+          "epoch": 12
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/validation-epoch-12.jsonl",
+          "count": 125,
+          "phase": "validation",
+          "epoch": 12
+        },
+        {
+          "node_id": "output",
+          "path": "outputs/6dbeb954dc8643aea9902daf13bbf51f/e0ee8bb50685e05f/test-epoch-12.jsonl",
+          "count": 125,
+          "phase": "test",
+          "epoch": 12
+        }
+      ],
+      "sample_count": 450,
+      "node_stats": {
+        "input": {
+          "queue_depth": 0,
+          "active_samples": 0,
+          "processed_samples": 7025,
+          "mean_service_ms": 0.012315302974158959,
+          "p95_service_ms": 0.015818747124285423,
+          "last_service_ms": 0.011334006558172405,
+          "timing_scope": "batch",
+          "queue_semantics": "arrived_input_samples_not_consumed",
+          "execution_model": "synchronous_topological_batches",
+          "last_batch_size": 61,
+          "amortized_ms_per_sample": 0.0001858033861995476,
+          "p95_window_batches": 122
+        },
+        "normalize": {
+          "queue_depth": 0,
+          "active_samples": 0,
+          "processed_samples": 7025,
+          "mean_service_ms": 0.009711401214533042,
+          "p95_service_ms": 0.01337739668088033,
+          "last_service_ms": 0.009957999282050878,
+          "timing_scope": "batch",
+          "queue_semantics": "arrived_input_samples_not_consumed",
+          "execution_model": "synchronous_topological_batches",
+          "last_batch_size": 61,
+          "amortized_ms_per_sample": 0.00016324588986968652,
+          "p95_window_batches": 122
+        },
+        "output": {
+          "queue_depth": 0,
+          "active_samples": 0,
+          "processed_samples": 7025,
+          "mean_service_ms": 2.5424982378040784,
+          "p95_service_ms": 3.9708152031380446,
+          "last_service_ms": 2.282333000039216,
+          "timing_scope": "batch",
+          "queue_semantics": "arrived_input_samples_not_consumed",
+          "execution_model": "synchronous_topological_batches",
+          "last_batch_size": 61,
+          "amortized_ms_per_sample": 0.0374152950826101,
+          "p95_window_batches": 122
+        },
+        "network::implementation": {
+          "queue_depth": 0,
+          "active_samples": 0,
+          "processed_samples": 7025,
+          "mean_service_ms": 0.36783868831736954,
+          "p95_service_ms": 0.5063207994680852,
+          "last_service_ms": 0.13816700084134936,
+          "timing_scope": "batch",
+          "queue_semantics": "arrived_input_samples_not_consumed",
+          "execution_model": "synchronous_topological_batches",
+          "last_batch_size": 61,
+          "amortized_ms_per_sample": 0.0022650328006778584,
+          "p95_window_batches": 122
+        },
+        "network": {
+          "queue_depth": 0,
+          "active_samples": 0,
+          "processed_samples": 7025,
+          "mean_service_ms": 0.36783868831736954,
+          "p95_service_ms": 0.5063207994680852,
+          "last_service_ms": 0.13816700084134936,
+          "timing_scope": "sum_internal_batch_service",
+          "queue_semantics": "boundary_unique_packets",
+          "execution_model": "synchronous_topological_batches",
+          "last_batch_size": 61,
+          "amortized_ms_per_sample": 0.0022650328006778584,
+          "p95_window_batches": 122,
+          "processed_semantics": "boundary_outputs"
+        }
+      },
+      "elapsed_ms": 1949.91120800114,
+      "device": "cpu",
+      "preparation_calls": [],
+      "graph_signature": "d1ccb73ef5a687b27cc285be4b69be7fe90e435a76f7378a5e5138257c0bedae",
+      "event_count": 59034
+    }
+  },
+  "boundaries": [
+    "algorithm transform is stateless and must preserve sample order; count is checked, semantic order cannot be inferred from arbitrary code",
+    "trusted Python is not a security sandbox; only explicit source registration and reviewed imported modules execute",
+    "model takes one tensor; separate sources can be combined or adapted before it",
+    "packaged App/UI acceptance remains with main agent"
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "status": "passed",
+  "started_at": "2026-10-29T16:03:13.539262+00:00",
+  "installed_app": "/Applications/Neural Flow Studio.app",
+  "executable": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/neural-studio-backend",
+  "frontend": "/Applications/Neural Flow Studio.app/Contents/Resources/frontend/dist",
+  "network_restriction_scope": "only sandbox-exec process and descendants; system network unchanged",
+  "profile": "(version 1)\n(allow default)\n(deny network*)\n(allow network-bind (local ip \"localhost:*\"))\n(allow network-inbound (local ip \"localhost:*\"))\n(allow network-outbound (remote ip \"localhost:*\"))\n",
+  "details": [
+    {
+      "device": "cpu",
+      "path": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/docs/技术方案/正式App离线验收-CPU.json",
+      "returncode": 0,
+      "status": "passed",
+      "passed_checks": 13,
+      "elapsed_seconds": 22.302
+    },
+    {
+      "device": "mps",
+      "path": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/docs/技术方案/正式App离线验收-MPS.json",
+      "returncode": 0,
+      "status": "passed",
+      "passed_checks": 13,
+      "elapsed_seconds": 23.302
+    }
+  ],
+  "existing_gui_home_touched": false,
+  "clean_environment": {
+    "HOME": "/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/正式 App 离线环境 kx1i0liy",
+    "TMPDIR": "/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/正式 App 离线环境 kx1i0liy/tmp",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG": "en_US.UTF-8",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "executable_sha256": "97ced00c3fd1ec8a37ae048245415051232c09e4130db31c4618ef9f4def7864",
+  "sandbox_probe": {
+    "returncode": 0,
+    "stdout": "{\"loopback\": {\"host\": \"127.0.0.1\", \"port\": 59674, \"echo\": \"offline-loopback-proof\"}, \"external_ipv4_tcp\": {\"blocked\": true, \"errno\": 1, \"errno_name\": \"EPERM\", \"message\": \"[Errno 1] Operation not permitted\"}, \"external_ipv4_udp\": {\"blocked\": true, \"errno\": 1, \"errno_name\": \"EPERM\", \"message\": \"[Errno 1] Operation not permitted\"}, \"external_ipv6_tcp\": {\"blocked\": true, \"errno\": 1, \"errno_name\": \"EPERM\", \"message\": \"[Errno 1] Operation not permitted\"}, \"inherited_child\": {\"errno\": 1}}\n",
+    "stderr": "",
+    "evidence": {
+      "loopback": {
+        "host": "127.0.0.1",
+        "port": 59674,
+        "echo": "offline-loopback-proof"
+      },
+      "external_ipv4_tcp": {
+        "blocked": true,
+        "errno": 1,
+        "errno_name": "EPERM",
+        "message": "[Errno 1] Operation not permitted"
+      },
+      "external_ipv4_udp": {
+        "blocked": true,
+        "errno": 1,
+        "errno_name": "EPERM",
+        "message": "[Errno 1] Operation not permitted"
+      },
+      "external_ipv6_tcp": {
+        "blocked": true,
+        "errno": 1,
+        "errno_name": "EPERM",
+        "message": "[Errno 1] Operation not permitted"
+      },
+      "inherited_child": {
+        "errno": 1
+      }
+    }
+  },
+  "diagnostics_process": {
+    "returncode": 0,
+    "stderr": ""
+  },
+  "diagnostics": {
+    "version": "0.2.0",
+    "executable": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/neural-studio-backend",
+    "python": "3.13.5",
+    "architecture": "arm64",
+    "frozen": true,
+    "bundle_root": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal",
+    "modules": {
+      "torch": {
+        "version": "2.10.0.dev20251105",
+        "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/torch/__init__.py"
+      },
+      "numpy": {
+        "version": "2.1.3",
+        "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/numpy/__init__.py"
+      },
+      "PIL": {
+        "version": "10.4.0",
+        "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/PIL/__init__.py"
+      },
+      "sklearn": {
+        "version": "1.6.1",
+        "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/sklearn/__init__.py"
+      },
+      "fastapi": {
+        "version": "0.162.0",
+        "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/fastapi/__init__.py"
+      },
+      "uvicorn": {
+        "version": "0.38.0",
+        "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/uvicorn/__init__.py"
+      },
+      "python_multipart": {
+        "version": "0.0.32",
+        "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/python_multipart/__init__.py"
+      }
+    },
+    "mps": {
+      "is_built": true,
+      "is_available": true
+    }
+  },
+  "loaded_package_path_checks": {
+    "executable": {
+      "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/neural-studio-backend",
+      "inside_installed_app": true
+    },
+    "bundle_root": {
+      "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal",
+      "inside_installed_app": true
+    },
+    "torch": {
+      "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/torch/__init__.py",
+      "inside_installed_app": true
+    },
+    "numpy": {
+      "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/numpy/__init__.py",
+      "inside_installed_app": true
+    },
+    "PIL": {
+      "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/PIL/__init__.py",
+      "inside_installed_app": true
+    },
+    "sklearn": {
+      "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/sklearn/__init__.py",
+      "inside_installed_app": true
+    },
+    "fastapi": {
+      "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/fastapi/__init__.py",
+      "inside_installed_app": true
+    },
+    "uvicorn": {
+      "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/uvicorn/__init__.py",
+      "inside_installed_app": true
+    },
+    "python_multipart": {
+      "path": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/_internal/python_multipart/__init__.py",
+      "inside_installed_app": true
+    }
+  },
+  "finished_at": "2026-10-29T16:04:01.812265+00:00"
+}

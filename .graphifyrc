@@ -1,0 +1,5 @@
+# project-workflow:begin
+# 本地构建由 projectctl graph-build 显式禁用 LLM；此配置只控制可视化。
+viz_node_limit=5000
+# project-workflow:end
+

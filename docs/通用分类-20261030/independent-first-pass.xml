@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="13" time="5.133" timestamp="2026-10-30T17:57:16.426104+08:00" hostname="AveDominosNox.local"><testcase classname="tests.test_generic_classification" name="test_auto_uses_full_training_domain_and_preserves_label_types[labels0]" time="0.048" /><testcase classname="tests.test_generic_classification" name="test_auto_uses_full_training_domain_and_preserves_label_types[labels1]" time="0.019" /><testcase classname="tests.test_generic_classification" name="test_auto_uses_full_training_domain_and_preserves_label_types[labels2]" time="0.020" /><testcase classname="tests.test_generic_classification" name="test_auto_uses_full_training_domain_and_preserves_label_types[labels3]" time="0.018" /><testcase classname="tests.test_generic_classification" name="test_each_classifier_branch_uses_its_own_training_domain" time="0.016" /><testcase classname="tests.test_generic_classification" name="test_saved_model_domain_survives_unlabelled_run_and_history_is_immutable[labels0]" time="1.048"><failure message="AttributeError: 'str' object has no attribute 'read_text'">studio = (&lt;starlette.testclient.TestClient object at 0x123daa0f0&gt;, &lt;neural_studio.projects.ProjectStore object at 0x123d415b0&gt;, '2066765cc7054006909a3f21e78c8102')
+labels = [10, 20, 99]
+
+    @pytest.mark.parametrize("labels", [[10, 20, 99], ["01", "1", "cat"]])
+    def test_saved_model_domain_survives_unlabelled_run_and_history_is_immutable(studio, labels):
+        client, store, pid = studio
+        graph = bind(store, pid, labels * 6)
+        trained = run(client, pid, graph, "train")
+        history_dir = store.directory(pid) / "runs" / trained["run_id"]
+        history_before = snapshot(history_dir)
+        project_before = (store.directory(pid) / "project.json").read_bytes()
+&gt;       reference = run(client, pid, graph, "run")
+
+tests/test_generic_classification.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_generic_classification.py:67: in run
+    response = client.post(f"/api/projects/{pid}/runs", json={"graph": graph, "mode": mode,
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:546: in post
+    return super().post(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:445: in request
+    return super().request(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:348: in handle_request
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:345: in handle_request
+    portal.call(self.app, scope, receive, send)
+.build-venv/lib/python3.13/site-packages/anyio/from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+/opt/anaconda3/lib/python3.13/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+/opt/anaconda3/lib/python3.13/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+.build-venv/lib/python3.13/site-packages/anyio/from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+.build-venv/lib/python3.13/site-packages/fastapi/applications.py:1194: in __call__
+    await super().__call__(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/applications.py:107: in __call__
+    await self.middleware_stack(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.build-venv/lib/python3.13/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:191: in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+/opt/anaconda3/lib/python3.13/contextlib.py:162: in __exit__
+    self.gen.throw(value)
+.build-venv/lib/python3.13/site-packages/starlette/_utils.py:85: in collapse_excgroups
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:193: in __call__
+    response = await self.dispatch_func(request, call_next)
+backend/neural_studio/api.py:158: in local_requests
+    return await call_next(request)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:168: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:144: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/cors.py:85: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/trustedhost.py:51: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.build-venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/routing.py:716: in __call__
+    await self.middleware_stack(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:2811: in app
+    await route.handle(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:1330: in handle
+    await super().handle(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/routing.py:290: in handle
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:166: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:152: in app
+    response = await f(request)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:745: in app
+    raw_response = await run_endpoint_function(
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:374: in run_endpoint_function
+    return await run_in_threadpool(
+.build-venv/lib/python3.13/site-packages/starlette/concurrency.py:32: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+.build-venv/lib/python3.13/site-packages/anyio/to_thread.py:63: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.build-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2518: in run_sync_in_worker_thread
+    return await future
+.build-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:1002: in run
+    result = context.run(func, *args)
+.build-venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+backend/neural_studio/api.py:258: in start_run
+    state, validation = manager.start(project, graph, body.mode, settings)
+backend/neural_studio/runs.py:477: in start
+    validation, expanded, initial_states, display_nodes, model_dir = self.prepare(project, graph, mode, settings)
+backend/neural_studio/runs.py:371: in prepare
+    classification = prepare_classification_outputs(self, project, graph, mode)
+backend/neural_studio/classification.py:365: in prepare_classification_outputs
+    domain = resolver.before(nid)
+backend/neural_studio/classification.py:275: in before
+    return self.domain(edges[0]["source"], edges[0]["source_port"])
+backend/neural_studio/classification.py:238: in domain
+    metadata = read_json(self.states[nid]["metadata"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/private/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/pytest-of-burningwithmydream/pytest-43/test_saved_model_doma...sification/projects/2066765cc7054006909a3f21e78c8102/runs/c338c3396e374186a870aa2806237468/model/3009be769fb8f956.json'
+
+    def read_json(path: Path) -&gt; Any:
+        try:
+&gt;           return json.loads(path.read_text(encoding="utf-8"))
+E           AttributeError: 'str' object has no attribute 'read_text'
+
+backend/neural_studio/projects.py:77: AttributeError</failure></testcase><testcase classname="tests.test_generic_classification" name="test_saved_model_domain_survives_unlabelled_run_and_history_is_immutable[labels1]" time="0.994"><failure message="AttributeError: 'str' object has no attribute 'read_text'">studio = (&lt;starlette.testclient.TestClient object at 0x123a2b460&gt;, &lt;neural_studio.projects.ProjectStore object at 0x123a2aad0&gt;, '127fa54bf0974cffbc5077f0d5985ca1')
+labels = ['01', '1', 'cat']
+
+    @pytest.mark.parametrize("labels", [[10, 20, 99], ["01", "1", "cat"]])
+    def test_saved_model_domain_survives_unlabelled_run_and_history_is_immutable(studio, labels):
+        client, store, pid = studio
+        graph = bind(store, pid, labels * 6)
+        trained = run(client, pid, graph, "train")
+        history_dir = store.directory(pid) / "runs" / trained["run_id"]
+        history_before = snapshot(history_dir)
+        project_before = (store.directory(pid) / "project.json").read_bytes()
+&gt;       reference = run(client, pid, graph, "run")
+
+tests/test_generic_classification.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_generic_classification.py:67: in run
+    response = client.post(f"/api/projects/{pid}/runs", json={"graph": graph, "mode": mode,
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:546: in post
+    return super().post(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:445: in request
+    return super().request(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:348: in handle_request
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:345: in handle_request
+    portal.call(self.app, scope, receive, send)
+.build-venv/lib/python3.13/site-packages/anyio/from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+/opt/anaconda3/lib/python3.13/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+/opt/anaconda3/lib/python3.13/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+.build-venv/lib/python3.13/site-packages/anyio/from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+.build-venv/lib/python3.13/site-packages/fastapi/applications.py:1194: in __call__
+    await super().__call__(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/applications.py:107: in __call__
+    await self.middleware_stack(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.build-venv/lib/python3.13/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:191: in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+/opt/anaconda3/lib/python3.13/contextlib.py:162: in __exit__
+    self.gen.throw(value)
+.build-venv/lib/python3.13/site-packages/starlette/_utils.py:85: in collapse_excgroups
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:193: in __call__
+    response = await self.dispatch_func(request, call_next)
+backend/neural_studio/api.py:158: in local_requests
+    return await call_next(request)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:168: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:144: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/cors.py:85: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/trustedhost.py:51: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.build-venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/routing.py:716: in __call__
+    await self.middleware_stack(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:2811: in app
+    await route.handle(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:1330: in handle
+    await super().handle(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/routing.py:290: in handle
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:166: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:152: in app
+    response = await f(request)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:745: in app
+    raw_response = await run_endpoint_function(
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:374: in run_endpoint_function
+    return await run_in_threadpool(
+.build-venv/lib/python3.13/site-packages/starlette/concurrency.py:32: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+.build-venv/lib/python3.13/site-packages/anyio/to_thread.py:63: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.build-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2518: in run_sync_in_worker_thread
+    return await future
+.build-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:1002: in run
+    result = context.run(func, *args)
+.build-venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+backend/neural_studio/api.py:258: in start_run
+    state, validation = manager.start(project, graph, body.mode, settings)
+backend/neural_studio/runs.py:477: in start
+    validation, expanded, initial_states, display_nodes, model_dir = self.prepare(project, graph, mode, settings)
+backend/neural_studio/runs.py:371: in prepare
+    classification = prepare_classification_outputs(self, project, graph, mode)
+backend/neural_studio/classification.py:365: in prepare_classification_outputs
+    domain = resolver.before(nid)
+backend/neural_studio/classification.py:275: in before
+    return self.domain(edges[0]["source"], edges[0]["source_port"])
+backend/neural_studio/classification.py:238: in domain
+    metadata = read_json(self.states[nid]["metadata"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/private/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/pytest-of-burningwithmydream/pytest-43/test_saved_model_doma...sification/projects/127fa54bf0974cffbc5077f0d5985ca1/runs/4dca05367809440bae7ba84b06808309/model/3009be769fb8f956.json'
+
+    def read_json(path: Path) -&gt; Any:
+        try:
+&gt;           return json.loads(path.read_text(encoding="utf-8"))
+E           AttributeError: 'str' object has no attribute 'read_text'
+
+backend/neural_studio/projects.py:77: AttributeError</failure></testcase><testcase classname="tests.test_generic_classification" name="test_output_adapter_is_moved_once_and_retains_real_model_predictions[argmax]" time="0.969"><failure message="AttributeError: 'str' object has no attribute 'read_text'">studio = (&lt;starlette.testclient.TestClient object at 0x123783790&gt;, &lt;neural_studio.projects.ProjectStore object at 0x1339fc270&gt;, '7521f419f45d4819995a9e0921e09d86')
+adapter = 'argmax'
+
+    @pytest.mark.parametrize("adapter", ["argmax", "softmax"])
+    def test_output_adapter_is_moved_once_and_retains_real_model_predictions(studio, adapter):
+        client, store, pid = studio
+        graph = bind(store, pid, [10, 20] * 8)
+        run(client, pid, graph, "train")
+        graph["nodes"][-1]["parameters"]["adapter"] = adapter
+&gt;       reference = run(client, pid, graph, "run")
+
+tests/test_generic_classification.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_generic_classification.py:67: in run
+    response = client.post(f"/api/projects/{pid}/runs", json={"graph": graph, "mode": mode,
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:546: in post
+    return super().post(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:445: in request
+    return super().request(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:348: in handle_request
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:345: in handle_request
+    portal.call(self.app, scope, receive, send)
+.build-venv/lib/python3.13/site-packages/anyio/from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+/opt/anaconda3/lib/python3.13/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+/opt/anaconda3/lib/python3.13/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+.build-venv/lib/python3.13/site-packages/anyio/from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+.build-venv/lib/python3.13/site-packages/fastapi/applications.py:1194: in __call__
+    await super().__call__(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/applications.py:107: in __call__
+    await self.middleware_stack(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.build-venv/lib/python3.13/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:191: in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+/opt/anaconda3/lib/python3.13/contextlib.py:162: in __exit__
+    self.gen.throw(value)
+.build-venv/lib/python3.13/site-packages/starlette/_utils.py:85: in collapse_excgroups
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:193: in __call__
+    response = await self.dispatch_func(request, call_next)
+backend/neural_studio/api.py:158: in local_requests
+    return await call_next(request)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:168: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:144: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/cors.py:85: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/trustedhost.py:51: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.build-venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/routing.py:716: in __call__
+    await self.middleware_stack(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:2811: in app
+    await route.handle(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:1330: in handle
+    await super().handle(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/routing.py:290: in handle
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:166: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:152: in app
+    response = await f(request)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:745: in app
+    raw_response = await run_endpoint_function(
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:374: in run_endpoint_function
+    return await run_in_threadpool(
+.build-venv/lib/python3.13/site-packages/starlette/concurrency.py:32: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+.build-venv/lib/python3.13/site-packages/anyio/to_thread.py:63: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.build-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2518: in run_sync_in_worker_thread
+    return await future
+.build-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:1002: in run
+    result = context.run(func, *args)
+.build-venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+backend/neural_studio/api.py:258: in start_run
+    state, validation = manager.start(project, graph, body.mode, settings)
+backend/neural_studio/runs.py:477: in start
+    validation, expanded, initial_states, display_nodes, model_dir = self.prepare(project, graph, mode, settings)
+backend/neural_studio/runs.py:371: in prepare
+    classification = prepare_classification_outputs(self, project, graph, mode)
+backend/neural_studio/classification.py:365: in prepare_classification_outputs
+    domain = resolver.before(nid)
+backend/neural_studio/classification.py:275: in before
+    return self.domain(edges[0]["source"], edges[0]["source_port"])
+backend/neural_studio/classification.py:238: in domain
+    metadata = read_json(self.states[nid]["metadata"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/private/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/pytest-of-burningwithmydream/pytest-43/test_output_adapter_i...sification/projects/7521f419f45d4819995a9e0921e09d86/runs/ab1d70b735b9470992fb2a4bdfe34f89/model/3009be769fb8f956.json'
+
+    def read_json(path: Path) -&gt; Any:
+        try:
+&gt;           return json.loads(path.read_text(encoding="utf-8"))
+E           AttributeError: 'str' object has no attribute 'read_text'
+
+backend/neural_studio/projects.py:77: AttributeError</failure></testcase><testcase classname="tests.test_generic_classification" name="test_output_adapter_is_moved_once_and_retains_real_model_predictions[softmax]" time="0.987"><failure message="AttributeError: 'str' object has no attribute 'read_text'">studio = (&lt;starlette.testclient.TestClient object at 0x1339ff9b0&gt;, &lt;neural_studio.projects.ProjectStore object at 0x123a57450&gt;, '24146ef4deea472795542a48a4bd510c')
+adapter = 'softmax'
+
+    @pytest.mark.parametrize("adapter", ["argmax", "softmax"])
+    def test_output_adapter_is_moved_once_and_retains_real_model_predictions(studio, adapter):
+        client, store, pid = studio
+        graph = bind(store, pid, [10, 20] * 8)
+        run(client, pid, graph, "train")
+        graph["nodes"][-1]["parameters"]["adapter"] = adapter
+&gt;       reference = run(client, pid, graph, "run")
+
+tests/test_generic_classification.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_generic_classification.py:67: in run
+    response = client.post(f"/api/projects/{pid}/runs", json={"graph": graph, "mode": mode,
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:546: in post
+    return super().post(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:445: in request
+    return super().request(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+.build-venv/lib/python3.13/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:348: in handle_request
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/testclient.py:345: in handle_request
+    portal.call(self.app, scope, receive, send)
+.build-venv/lib/python3.13/site-packages/anyio/from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+/opt/anaconda3/lib/python3.13/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+/opt/anaconda3/lib/python3.13/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+.build-venv/lib/python3.13/site-packages/anyio/from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+.build-venv/lib/python3.13/site-packages/fastapi/applications.py:1194: in __call__
+    await super().__call__(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/applications.py:107: in __call__
+    await self.middleware_stack(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.build-venv/lib/python3.13/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:191: in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+/opt/anaconda3/lib/python3.13/contextlib.py:162: in __exit__
+    self.gen.throw(value)
+.build-venv/lib/python3.13/site-packages/starlette/_utils.py:85: in collapse_excgroups
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:193: in __call__
+    response = await self.dispatch_func(request, call_next)
+backend/neural_studio/api.py:158: in local_requests
+    return await call_next(request)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:168: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.build-venv/lib/python3.13/site-packages/starlette/middleware/base.py:144: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/cors.py:85: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/trustedhost.py:51: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.build-venv/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/routing.py:716: in __call__
+    await self.middleware_stack(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:2811: in app
+    await route.handle(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:1330: in handle
+    await super().handle(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/routing.py:290: in handle
+    await self.app(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:166: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.build-venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:152: in app
+    response = await f(request)
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:745: in app
+    raw_response = await run_endpoint_function(
+.build-venv/lib/python3.13/site-packages/fastapi/routing.py:374: in run_endpoint_function
+    return await run_in_threadpool(
+.build-venv/lib/python3.13/site-packages/starlette/concurrency.py:32: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+.build-venv/lib/python3.13/site-packages/anyio/to_thread.py:63: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.build-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2518: in run_sync_in_worker_thread
+    return await future
+.build-venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:1002: in run
+    result = context.run(func, *args)
+.build-venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+backend/neural_studio/api.py:258: in start_run
+    state, validation = manager.start(project, graph, body.mode, settings)
+backend/neural_studio/runs.py:477: in start
+    validation, expanded, initial_states, display_nodes, model_dir = self.prepare(project, graph, mode, settings)
+backend/neural_studio/runs.py:371: in prepare
+    classification = prepare_classification_outputs(self, project, graph, mode)
+backend/neural_studio/classification.py:365: in prepare_classification_outputs
+    domain = resolver.before(nid)
+backend/neural_studio/classification.py:275: in before
+    return self.domain(edges[0]["source"], edges[0]["source_port"])
+backend/neural_studio/classification.py:238: in domain
+    metadata = read_json(self.states[nid]["metadata"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/private/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/pytest-of-burningwithmydream/pytest-43/test_output_adapter_i...sification/projects/24146ef4deea472795542a48a4bd510c/runs/c7d317fe125e406e94edcd0ffb2d6e61/model/3009be769fb8f956.json'
+
+    def read_json(path: Path) -&gt; Any:
+        try:
+&gt;           return json.loads(path.read_text(encoding="utf-8"))
+E           AttributeError: 'str' object has no attribute 'read_text'
+
+backend/neural_studio/projects.py:77: AttributeError</failure></testcase><testcase classname="tests.test_generic_classification" name="test_manual_reorder_delete_add_preserves_connections_by_label_identity" time="0.025" /><testcase classname="tests.test_generic_classification" name="test_manual_numeric_and_numeric_looking_strings_remain_distinct" time="0.019" /><testcase classname="tests.test_generic_classification" name="test_untrained_run_does_not_guess_classes_from_run_labels" time="0.017" /><testcase classname="tests.test_generic_classification" name="test_more_than_route_limit_is_reported_without_truncation_or_disk_mutation" time="0.017" /></testsuite></testsuites>

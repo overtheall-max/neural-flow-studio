@@ -1,0 +1,14 @@
+✔ requires real emission AND arrival and never guesses a missing route (0.713875ms)
+✔ same sample follows actual routed port only, causally after first arrival (0.693208ms)
+✔ every independent individual is retained with overlapping visible movement (0.177125ms)
+✔ distinct input ports and combined parent identities are preserved (0.065042ms)
+✔ a delayed packet arrival is still displayed instead of landing behind the playhead (0.059542ms)
+✔ capsule public ports support real broadcast without duplicate entry drawings (0.064875ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.258625

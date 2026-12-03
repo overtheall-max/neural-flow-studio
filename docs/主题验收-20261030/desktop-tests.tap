@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: ready handshake identifies the spawned backend and exact loopback endpoint
+ok 1 - ready handshake identifies the spawned backend and exact loopback endpoint
+  ---
+  duration_ms: 0.677875
+  type: 'test'
+  ...
+# Subtest: runtime removes Python and loader injection without modifying the host environment
+ok 2 - runtime removes Python and loader injection without modifying the host environment
+  ---
+  duration_ms: 0.137167
+  type: 'test'
+  ...
+# Subtest: real child process handshakes and exits through the private control pipe with Unicode paths
+ok 3 - real child process handshakes and exits through the private control pipe with Unicode paths
+  ---
+  duration_ms: 102.230166
+  type: 'test'
+  ...
+# Subtest: a missing executable produces an actionable start failure
+ok 4 - a missing executable produces an actionable start failure
+  ---
+  duration_ms: 0.694125
+  type: 'test'
+  ...
+# Subtest: theme preference persists independently of project data and backend origins
+ok 5 - theme preference persists independently of project data and backend origins
+  ---
+  duration_ms: 3.632625
+  type: 'test'
+  ...
+# Subtest: only the three identifiers are accepted; paths and objects cannot select icon files
+ok 6 - only the three identifiers are accepted; paths and objects cannot select icon files
+  ---
+  duration_ms: 0.791833
+  type: 'test'
+  ...
+# Subtest: invalid native configuration falls back without changing the original file
+ok 7 - invalid native configuration falls back without changing the original file
+  ---
+  duration_ms: 0.800916
+  type: 'test'
+  ...
+# Subtest: failed persistence keeps the active theme and previous file, with no stale temporary file
+ok 8 - failed persistence keeps the active theme and previous file, with no stale temporary file
+  ---
+  duration_ms: 0.62625
+  type: 'test'
+  ...
+# Subtest: preload exposes identifier-only theme messages and removes subscriptions
+ok 9 - preload exposes identifier-only theme messages and removes subscriptions
+  ---
+  duration_ms: 0.727417
+  type: 'test'
+  ...
+# Subtest: status page follows the native theme without changing service state or action controls
+ok 10 - status page follows the native theme without changing service state or action controls
+  ---
+  duration_ms: 2.212917
+  type: 'test'
+  ...
+# Subtest: native menu, Dock, window and trusted IPC stay synchronized across service restart and app relaunch
+ok 11 - native menu, Dock, window and trusted IPC stay synchronized across service restart and app relaunch
+  ---
+  duration_ms: 4.939209
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 172.711916

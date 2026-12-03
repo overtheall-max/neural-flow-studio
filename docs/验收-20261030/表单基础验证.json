@@ -1,0 +1,11 @@
+{
+  "scope": "isolated rendered frontend component actions with mocked API contract; no real backend execution or user data",
+  "checks": [
+    "multiple source binding + alignment + import index + combined transition",
+    "algorithm multiport payload + explicit trust blocks submission",
+    "full custom model contract + finite config validation",
+    "all nested code implementations visible before explicit trust",
+    "dataset context + rectangular image option payload",
+    "output adapter + threshold + explicit directory + project isolation disclosure"
+  ]
+}

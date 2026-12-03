@@ -1,0 +1,1677 @@
+{
+  "name": "neural-flow-studio",
+  "version": "0.3.4",
+  "built_at_utc": "2026-10-30T10:21:56.238858+00:00",
+  "integrity_scope": "All source archive files except BUILD_MANIFEST.json",
+  "automated_validation": {
+    "backend_latest_per_case_passed": 146,
+    "backend_method": "Full suite plus targeted reruns; see backend-merged-results.json",
+    "frontend_tests_passed": 29,
+    "desktop_tests_passed": 11,
+    "packaged_scenario_groups_passed": 3,
+    "native_installed_validation": "0.3.4 launched, original project auto-prepared and saved, models/history unchanged, theme retained",
+    "evidence": "docs/分类输出-20261030/交付报告.md"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 135,
+      "sha256": "ea1b3ce3bbe00ce6c7b9d7020a1063ab87d301aebff04f05506b954fac2fe17c"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "bytes": 8057,
+      "sha256": "7809935475b4f352b565e184b80ef2a68aae277ad42a81d5b94dacb5a867707c"
+    },
+    {
+      "path": "CODEX_DEPLOY.md",
+      "bytes": 1661,
+      "sha256": "90e9968398ce0f3609142fd9b967fb3bc06cfb6b53309ce9769af46051b07094"
+    },
+    {
+      "path": "DEPLOYMENT.md",
+      "bytes": 6969,
+      "sha256": "7ae0441baf74c5ffc9c281618dd377d70d91c3dc024d9befd8f85aed04931c2d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7940,
+      "sha256": "fbdec3e63fb2e14bee940d184ab5ef420a9161f6927af6fac067988268477c0b"
+    },
+    {
+      "path": "Start.command",
+      "bytes": 183,
+      "sha256": "f3f94ed4513b844cafd008afd59a238780710bb418eff5dafb8ffcd394423d90"
+    },
+    {
+      "path": "Start_Windows.bat",
+      "bytes": 195,
+      "sha256": "20e9f62806df82fd7dc27098745f5cca1ca0042fc20e1e7703464eeb45873b1f"
+    },
+    {
+      "path": "USER_GUIDE.md",
+      "bytes": 16374,
+      "sha256": "ac637973e091af0f8faa11288c305a43cb60a4ab01e77c3e6b8e8b444847ba8a"
+    },
+    {
+      "path": "VALIDATION.md",
+      "bytes": 7122,
+      "sha256": "f14f51cc35d0938ba8552e82d51eb2c1cce1aff44ec82fdffb54f91f422f2922"
+    },
+    {
+      "path": "constraints-tested.txt",
+      "bytes": 930,
+      "sha256": "33058432187efaf5238f01569862867b86879195efb01dba2f7ced95756ade1f"
+    },
+    {
+      "path": "design-qa.md",
+      "bytes": 5131,
+      "sha256": "8ca0c301ab96c9bef6d5d418c26353c58496c9cc01c12d312e78ec03974eb0b5"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 680,
+      "sha256": "47aff8180c141e17753545b6cfc9d918f1eff187875b7da25f270d9132804a42"
+    },
+    {
+      "path": "start.py",
+      "bytes": 4909,
+      "sha256": "1e7769adb3689a1aba7a35a9a4dabc56046f9282b5cf703a814d61fc1d63df39"
+    },
+    {
+      "path": "backend/neural_studio/__init__.py",
+      "bytes": 95,
+      "sha256": "09a5bc69cfd9383125ac309877936ca6981a66b1ef4a8c42290e8ad9909177f6"
+    },
+    {
+      "path": "backend/neural_studio/api.py",
+      "bytes": 16270,
+      "sha256": "974e01ecd4918f60abfb5a16bf48a977b8d242d4db4251a7e675fb18fed025c0"
+    },
+    {
+      "path": "backend/neural_studio/catalog.py",
+      "bytes": 6708,
+      "sha256": "3ad4eae0802a814ebc462af3f8c6b21bd2af6babdfa5c9c66a806b6dc4bdcc36"
+    },
+    {
+      "path": "backend/neural_studio/classification.py",
+      "bytes": 29700,
+      "sha256": "073f5324a884f73d0431c8bcfcfd991cf0f5d3214d8c290a69c83a0fce9d0866"
+    },
+    {
+      "path": "backend/neural_studio/custom_modules.py",
+      "bytes": 7603,
+      "sha256": "17661ddaf21190b76f0dc73be075d182862058785e78b754321a30f2f649ec5c"
+    },
+    {
+      "path": "backend/neural_studio/data.py",
+      "bytes": 17215,
+      "sha256": "6d823289e5a9d186ff9e8dcdc4cbf962dbea9421d19e8051e764a2b33f715d6e"
+    },
+    {
+      "path": "backend/neural_studio/desktop_entry.py",
+      "bytes": 6807,
+      "sha256": "fb46c71adf539cf2ef1e67f14c52f0c28ca875ff3430980d45c344d276f8b419"
+    },
+    {
+      "path": "backend/neural_studio/engine.py",
+      "bytes": 53950,
+      "sha256": "523417cb7de28c991a8b96119e08ee9362f8adf4cb87a3a0b860e33ef77eac17"
+    },
+    {
+      "path": "backend/neural_studio/graph.py",
+      "bytes": 18702,
+      "sha256": "88fa540dab447c88231a06738de964fda77f48e41acd5f1e22bfb8c0d493f933"
+    },
+    {
+      "path": "backend/neural_studio/networks.py",
+      "bytes": 9097,
+      "sha256": "46b01e03abf93486ec89bf11a4af88d69552a68eaa6426abcd7ee82304d2712d"
+    },
+    {
+      "path": "backend/neural_studio/projects.py",
+      "bytes": 37998,
+      "sha256": "1e7d9f8116b6d301adbfbedeb180ac5adb6cbef91e0a75008a250152ab2aec4b"
+    },
+    {
+      "path": "backend/neural_studio/registry.py",
+      "bytes": 38525,
+      "sha256": "7ad87a70addb345f23366a568384dacad15ea50843aeb6863eda2888e190c007"
+    },
+    {
+      "path": "backend/neural_studio/runs.py",
+      "bytes": 37150,
+      "sha256": "c55f191ac08fd4d83f39b83f97483e90a09c23ed389ad88e6cac5937663f5561"
+    },
+    {
+      "path": "backend/neural_studio/worker.py",
+      "bytes": 918,
+      "sha256": "4fc798f16641335016196b1dbd3af6f501a356fa3b3dc34b5cce21e0a4b723db"
+    },
+    {
+      "path": "desktop/README.md",
+      "bytes": 2431,
+      "sha256": "c7db0c37aa8c86d1d1a2c7c003738f6291a59836d7800e1704fc2f1b143f094d"
+    },
+    {
+      "path": "desktop/backend-process.cjs",
+      "bytes": 5055,
+      "sha256": "4be6ff4c7f852c9bd04402402ca3e385e221b360ad77957911ada35adef2e8b1"
+    },
+    {
+      "path": "desktop/generate-icon.swift",
+      "bytes": 2133,
+      "sha256": "dc3a69ab83079a4bc3aafff6eab37571439477e02848e39af1f3d92edac571f7"
+    },
+    {
+      "path": "desktop/main.cjs",
+      "bytes": 15569,
+      "sha256": "271df41e74dbd84e8ec0fd5f33bc492f4103ea1d6b22a4cfe6f79f394264944c"
+    },
+    {
+      "path": "desktop/package-lock.json",
+      "bytes": 127109,
+      "sha256": "dc8e9f3c993e3015571c3d451430bb812dddcf436070acc33fbfca0049e214ec"
+    },
+    {
+      "path": "desktop/package.json",
+      "bytes": 1928,
+      "sha256": "d8ef7584993d31e5260b81c13874e54d6c5cb604fa80e802e73fcc72aeab6a46"
+    },
+    {
+      "path": "desktop/preload.cjs",
+      "bytes": 2478,
+      "sha256": "0390857442f18913674287128d67800f4a8c481ddfb27827ff5c206567608398"
+    },
+    {
+      "path": "desktop/status.css",
+      "bytes": 2689,
+      "sha256": "5cedf937c34296cbbb2e087416fde1487c1b7be1981fa5392af99c32a445b8f0"
+    },
+    {
+      "path": "desktop/status.html",
+      "bytes": 980,
+      "sha256": "7b9b187521463938aae5e214c8ee9d1de3cf7c7ffff82d34d5c8b08ea5a9acdf"
+    },
+    {
+      "path": "desktop/status.js",
+      "bytes": 1339,
+      "sha256": "b9f24bacc2669f9ecc8aa27e66e15b934de37113fee1a84518152392b0038c47"
+    },
+    {
+      "path": "desktop/theme-manager.cjs",
+      "bytes": 2612,
+      "sha256": "f11ed6d2ddc6ec62e63064fc31e2efa5ffd1548b647ed6cd838995b86fe6bb1e"
+    },
+    {
+      "path": "desktop/assets/icon.icns",
+      "bytes": 1116003,
+      "sha256": "2a084c251aa94f1f1599b8a5cb3440f6e1bef5048dfdd21bf557ec743f76980a"
+    },
+    {
+      "path": "desktop/assets/icon.png",
+      "bytes": 638923,
+      "sha256": "f1903429df94ed5d9ba0ab6f56e447242f02c6015bfc3dbab82ff37c8601d9b2"
+    },
+    {
+      "path": "desktop/assets/icon.svg",
+      "bytes": 749,
+      "sha256": "ea9dd35dfe4307ec395793f422548b944aba5dd9b4b1d23a70263b10a4feac3d"
+    },
+    {
+      "path": "desktop/assets/icon.iconset/icon_128x128.png",
+      "bytes": 14971,
+      "sha256": "9f0f1ef6e9ec728050ab73b360ce32284586848140166d157cb47bc5913af43e"
+    },
+    {
+      "path": "desktop/assets/icon.iconset/icon_128x128@2x.png",
+      "bytes": 49333,
+      "sha256": "8511a9e7ad58af0233da37cee4e33afaac600e18562d2a75e60f47574b28716b"
+    },
+    {
+      "path": "desktop/assets/icon.iconset/icon_16x16.png",
+      "bytes": 783,
+      "sha256": "706e42deb94895d8876f9deaf0c778a5c055272911f8f2bc058448bbb9208c82"
+    },
+    {
+      "path": "desktop/assets/icon.iconset/icon_16x16@2x.png",
+      "bytes": 1785,
+      "sha256": "42fde0b9f5535327975ef6a06e08d615e4b9552f9799f0503bc14b9b3b0efe48"
+    },
+    {
+      "path": "desktop/assets/icon.iconset/icon_256x256.png",
+      "bytes": 49333,
+      "sha256": "8511a9e7ad58af0233da37cee4e33afaac600e18562d2a75e60f47574b28716b"
+    },
+    {
+      "path": "desktop/assets/icon.iconset/icon_256x256@2x.png",
+      "bytes": 176341,
+      "sha256": "b0c09a9d8efaa86abda28dee4fb3957a1c0a8dfb4716f494e441ba583acab626"
+    },
+    {
+      "path": "desktop/assets/icon.iconset/icon_32x32.png",
+      "bytes": 1785,
+      "sha256": "42fde0b9f5535327975ef6a06e08d615e4b9552f9799f0503bc14b9b3b0efe48"
+    },
+    {
+      "path": "desktop/assets/icon.iconset/icon_32x32@2x.png",
+      "bytes": 4898,
+      "sha256": "87a1a5b54eac2603db9ed5b4ea582496b68cf1a698250f314698acb6d9b1ed13"
+    },
+    {
+      "path": "desktop/assets/icon.iconset/icon_512x512.png",
+      "bytes": 176341,
+      "sha256": "b0c09a9d8efaa86abda28dee4fb3957a1c0a8dfb4716f494e441ba583acab626"
+    },
+    {
+      "path": "desktop/assets/icon.iconset/icon_512x512@2x.png",
+      "bytes": 638923,
+      "sha256": "f1903429df94ed5d9ba0ab6f56e447242f02c6015bfc3dbab82ff37c8601d9b2"
+    },
+    {
+      "path": "desktop/assets/themes/nightlords.png",
+      "bytes": 2626972,
+      "sha256": "0eaad89b4ca192f0f1669814535517b71f66c6056827367326463676837c15f2"
+    },
+    {
+      "path": "desktop/assets/themes/original.png",
+      "bytes": 638923,
+      "sha256": "f1903429df94ed5d9ba0ab6f56e447242f02c6015bfc3dbab82ff37c8601d9b2"
+    },
+    {
+      "path": "desktop/assets/themes/thousandsons.png",
+      "bytes": 3032930,
+      "sha256": "dc42c395ab583bcf4da793c62a0be0c669cf0e458d80c4c0689cb2b54bcbcc2b"
+    },
+    {
+      "path": "desktop/test/backend-process.test.cjs",
+      "bytes": 2763,
+      "sha256": "181d11a67af4aba6fef34c7f325caf1447581b014a4221f0d5e873275cd2c890"
+    },
+    {
+      "path": "desktop/test/theme-manager.test.cjs",
+      "bytes": 11750,
+      "sha256": "d8288b75a0f28422afacdeff28c7f1d1b0d7643f336f0792675bf98afb323c64"
+    },
+    {
+      "path": "docs/CONTRACT.md",
+      "bytes": 14254,
+      "sha256": "e6c48b949b74bbe560d63f48d32b24dae6e0ffa60e8b42560477954210ea3ac4"
+    },
+    {
+      "path": "docs/原始需求核对.md",
+      "bytes": 27982,
+      "sha256": "28f72c0f651ee8ea15df13a92c977ef11e38a44cbb0eec6da71f06263df3cead"
+    },
+    {
+      "path": "docs/技术方案.md",
+      "bytes": 5526,
+      "sha256": "2349d1e4892538d195b74909fb4ce9f355c47f79c27b4b96508976613f818d66"
+    },
+    {
+      "path": "docs/本机环境清单.md",
+      "bytes": 20521,
+      "sha256": "1e7bc2253a3b810fa666489f854871e162ea3d845a1254981cf01ac7ad1d8567"
+    },
+    {
+      "path": "docs/部署交付.md",
+      "bytes": 21327,
+      "sha256": "049233d06dd0f8f5c58a65dc90a629e86ef98f8f08f1b4585b29c448ea2cbcdd"
+    },
+    {
+      "path": "docs/部署需求原文.txt",
+      "bytes": 23967,
+      "sha256": "ada6307afe4581e7793c3a59a71dee4e4848209ec789d0697691a2c2cfed100f"
+    },
+    {
+      "path": "docs/reference/while-true-learn/official-canvas-running.jpg",
+      "bytes": 216235,
+      "sha256": "04fcdf9713477928744c7a000bcc6181cd8023710e75823331d267bb9fd82e38"
+    },
+    {
+      "path": "docs/requirements-20261030/00_README_ZH.md",
+      "bytes": 2374,
+      "sha256": "3c295e64f550ba38ddea55b789a6c2724cdb71bca5e16403d757a4143a694103"
+    },
+    {
+      "path": "docs/requirements-20261030/01_USER_REQUIREMENTS_ZH.md",
+      "bytes": 27202,
+      "sha256": "752ee86eec9fdda940eb6a5465039b87df0b79e81b40833f4aa74dc62ed2e5fb"
+    },
+    {
+      "path": "docs/requirements-20261030/02_ACCEPTANCE_ZH.md",
+      "bytes": 12196,
+      "sha256": "ede4f729f45d4094ab8e7151f775b1a3b422e163c45ab3b8aacfe1267738d277"
+    },
+    {
+      "path": "docs/requirements-20261030/03_CODEX_HANDOFF_ZH.txt",
+      "bytes": 4142,
+      "sha256": "962b57b93334ff28a27d7d00718a12d69ba6a7e59b85ac72d0a659e4b021e646"
+    },
+    {
+      "path": "docs/requirements-20261030/04_ORIGINAL_USER_REQUESTS_ZH.md",
+      "bytes": 5574,
+      "sha256": "b43887d2102db3f1046083bcc99091d9e446ed1564032f6ddd0853a1d32b7dca"
+    },
+    {
+      "path": "docs/requirements-20261030/05_REQUIREMENTS_INDEX.json",
+      "bytes": 36558,
+      "sha256": "664ea49496a91419002717ff9c8b26c9f8d2405d1279a76c9c592faa0bd6c50c"
+    },
+    {
+      "path": "docs/requirements-20261030/SHA256SUMS.txt",
+      "bytes": 542,
+      "sha256": "5f48181e06dd80a0288b02f3e05b53f4f91d4a7742109fb2f24ae77b48b4abfc"
+    },
+    {
+      "path": "docs/主题-20261030/00-original-before.png",
+      "bytes": 67432,
+      "sha256": "25c1983c07ba5b6fafe71c2ecf9cbb0ade9a5ec2134d098b18f11cbea491cdd5"
+    },
+    {
+      "path": "docs/主题-20261030/01-original.png",
+      "bytes": 67432,
+      "sha256": "25c1983c07ba5b6fafe71c2ecf9cbb0ade9a5ec2134d098b18f11cbea491cdd5"
+    },
+    {
+      "path": "docs/主题-20261030/02-nightlords-settings.png",
+      "bytes": 43742,
+      "sha256": "a2245c70ee584cf3dff032ad9055808a42787ee77ece851164e8941b2eeb25c5"
+    },
+    {
+      "path": "docs/主题-20261030/03-nightlords.png",
+      "bytes": 77834,
+      "sha256": "d8317a8cc022af2df06a7df8ac112c4f1780e5b7b020fffba038929356c870d3"
+    },
+    {
+      "path": "docs/主题-20261030/04-thousandsons-settings.png",
+      "bytes": 47929,
+      "sha256": "71d178aba2510a2d1513139b434921d4e9591df62e012c730ccd05c11e2391fc"
+    },
+    {
+      "path": "docs/主题-20261030/05-thousandsons.png",
+      "bytes": 98821,
+      "sha256": "01544258bd58b1869e5ac2638005a2914cf29058942673357787de39a92765cf"
+    },
+    {
+      "path": "docs/主题-20261030/06-thousandsons-home.png",
+      "bytes": 62301,
+      "sha256": "d2bae2d2c138420fb2936bcc8f6320df6030df011f73a00c1b60f5214bc8b3bc"
+    },
+    {
+      "path": "docs/主题-20261030/07-theme-during-training.png",
+      "bytes": 97765,
+      "sha256": "2c0a8223d710c09566e8cdb5bce21a170aa362d666a0194d72a4c3e1cbeec39d"
+    },
+    {
+      "path": "docs/主题-20261030/08-thousandsons-results.png",
+      "bytes": 72588,
+      "sha256": "22a773c29f009dd519e0a3c2ba62370d9ed2ab4026b3f770fe19dd1c06bff288"
+    },
+    {
+      "path": "docs/主题-20261030/09-nightlords-errors.png",
+      "bytes": 68268,
+      "sha256": "38e4774f60f6750946f036ecbbd1cfc3acdd53023e305cbdafaaca7c3a532f3a"
+    },
+    {
+      "path": "docs/主题-20261030/10-nightlords-home.png",
+      "bytes": 57084,
+      "sha256": "77a4748ce6c7fe46d09f617e8fe67c872ff328e7235bb741a538852b6416811f"
+    },
+    {
+      "path": "docs/主题-20261030/11-installed-0.3.3.png",
+      "bytes": 347300,
+      "sha256": "359e18b6a7733aea575d5c251d369c0d6f42e0565554921bc61c5c4d05a76f60"
+    },
+    {
+      "path": "docs/主题-20261030/compare-dom-snapshots.cjs",
+      "bytes": 1705,
+      "sha256": "aecd8a03bb8ca8d44691dea46958dfc51580399fa3203f655090b7e09b97d00e"
+    },
+    {
+      "path": "docs/主题-20261030/data-pixel-checks.json",
+      "bytes": 184,
+      "sha256": "694cb453d7dedc7ad28cbabee0ba84a240857f50078e38404c66d1053822ba71"
+    },
+    {
+      "path": "docs/主题-20261030/desktop-tests.tap",
+      "bytes": 1193,
+      "sha256": "45a031265f19275233fd4158c3a118fc1b73ea3bbc716588ac29f0c90ba76b1e"
+    },
+    {
+      "path": "docs/主题-20261030/dmg-verify.txt",
+      "bytes": 1126,
+      "sha256": "6cb98f4bfad158669f9cb858c1999ec0488b679685ac671bf536b90d0bf48d72"
+    },
+    {
+      "path": "docs/主题-20261030/dom-comparison.json",
+      "bytes": 278,
+      "sha256": "5cb9f6a41e75dce54865c6a385f68e91a99c57bf19c1f0c102018c233b3f1d0a"
+    },
+    {
+      "path": "docs/主题-20261030/dom-geometry-snapshot.js",
+      "bytes": 4337,
+      "sha256": "fc9da96ad28c69645448949772768ca6e50a36703f8a138319f397d66e72dbc1"
+    },
+    {
+      "path": "docs/主题-20261030/dom-nightlords.json",
+      "bytes": 398407,
+      "sha256": "225665856160b33cead4072e31684e9d66cf197c663799bd20e0c31eb4f6ddf0"
+    },
+    {
+      "path": "docs/主题-20261030/dom-original.json",
+      "bytes": 398415,
+      "sha256": "aaa64241d7c81afaa9989e0e289dd55b1920300c0653ed5d61dde483694e840e"
+    },
+    {
+      "path": "docs/主题-20261030/dom-thousandsons.json",
+      "bytes": 398419,
+      "sha256": "7ad695e5bce71abab1b73751933834bb7f24f472e22c94fca7b8be13a2b193f6"
+    },
+    {
+      "path": "docs/主题-20261030/final-dom-comparison.json",
+      "bytes": 565,
+      "sha256": "95d21161c73f063bbd4b3d1e3024c44126dec7b68ecd2583977da26a27e02aa2"
+    },
+    {
+      "path": "docs/主题-20261030/frontend-tests.tap",
+      "bytes": 661,
+      "sha256": "52892218a3a27f152f5ec103b81655f685d40ab56ca82056170481a11a2f8358"
+    },
+    {
+      "path": "docs/主题-20261030/geometry-0.3.2.json",
+      "bytes": 3975,
+      "sha256": "59bc6982e354f572192ffa885756010294f228cb4b94e9702db784d4e1368ba9"
+    },
+    {
+      "path": "docs/主题-20261030/geometry-original.json",
+      "bytes": 3975,
+      "sha256": "59bc6982e354f572192ffa885756010294f228cb4b94e9702db784d4e1368ba9"
+    },
+    {
+      "path": "docs/主题-20261030/icon-properties.json",
+      "bytes": 408,
+      "sha256": "9da060050231a23ee29e44f90492125106f5b5f886f8b1da43b46de4fac9a058"
+    },
+    {
+      "path": "docs/主题-20261030/install-verification.json",
+      "bytes": 870,
+      "sha256": "2fdd995dfa966b01856e18cfd6b5ef49bb5f80fa5508c2d43b0f3e0f24e47c5e"
+    },
+    {
+      "path": "docs/主题-20261030/original-pixel-comparison.json",
+      "bytes": 94,
+      "sha256": "367292b60eed5d3cfb8fc44088c126e820a6b6be1036c22846a661a3046d05b5"
+    },
+    {
+      "path": "docs/主题-20261030/packaged-api-regression.json",
+      "bytes": 1779,
+      "sha256": "f4825982f9bae5a678cbd097c29d92211eccedee612608bf8f5a427fb1006fcf"
+    },
+    {
+      "path": "docs/主题-20261030/packaged-themes.json",
+      "bytes": 286,
+      "sha256": "692f9ac3ef791b61f9e442fc31c7216fb1d6b2cbb2a5109b6dcce1072b038868"
+    },
+    {
+      "path": "docs/主题-20261030/review-baseline.json",
+      "bytes": 510724,
+      "sha256": "886fa49cf9faa5613d431bf7ad01801274d9a6a4b4df65383d44a3526511500d"
+    },
+    {
+      "path": "docs/主题-20261030/static-review-results.json",
+      "bytes": 9835,
+      "sha256": "1d169bf6748844e7e7c6171f9eae197c8adebd07e91b7906ceec97ef2d26e968"
+    },
+    {
+      "path": "docs/主题-20261030/static-theme-review.cjs",
+      "bytes": 12205,
+      "sha256": "8990efde76b389e3ac5b5fba651dea3f5c2118af7f8125a497536b000eb0fd23"
+    },
+    {
+      "path": "docs/主题-20261030/theme-store-tests.tap",
+      "bytes": 978,
+      "sha256": "8659b50167a44ba296686fdc9cc4f5f1c05d7a464e7870aa12892a87c0162698"
+    },
+    {
+      "path": "docs/主题-20261030/training-before-theme.json",
+      "bytes": 61606,
+      "sha256": "f4f1182ac6583e0a5b0cf1efa1571f0746586cb4af328eefc93c18a8e490d84d"
+    },
+    {
+      "path": "docs/主题-20261030/training-theme-comparison.json",
+      "bytes": 260,
+      "sha256": "3b0c5cab0519e8b1cf2a4618bc082e55297d090c37f164ae67fef05a28bc4a92"
+    },
+    {
+      "path": "docs/主题-20261030/versions.json",
+      "bytes": 82,
+      "sha256": "e5e12ae4223f10fb656c1700397cd4768cf5f17f55df6e1554d8487652e3fa5b"
+    },
+    {
+      "path": "docs/主题-20261030/交付报告.md",
+      "bytes": 3557,
+      "sha256": "aa2fa7cf0f9c955fc281fd6caf73bb325a0640d9da714d1528ca59dff18e5b1a"
+    },
+    {
+      "path": "docs/主题-20261030/几何与逻辑验收清单.md",
+      "bytes": 5354,
+      "sha256": "22d573ff58edb184afa65312ea517bd232ce1dbd9cb2ad44b2050c38b0b48e32"
+    },
+    {
+      "path": "docs/主题-20261030/图标生成说明.md",
+      "bytes": 2904,
+      "sha256": "1fd0431867c67e62ffcae32b67af44e179c645c15a383f7502ac3fc52116fc39"
+    },
+    {
+      "path": "docs/主题-20261030/方案.md",
+      "bytes": 1981,
+      "sha256": "f56924bc7940519209281d760d823f23e663c8f944d02f1fa8b3e55af4d9eb78"
+    },
+    {
+      "path": "docs/主题-20261030/静态独立审查.md",
+      "bytes": 3333,
+      "sha256": "aaa6be1274e9f508d61ac317d8cccea34fbf3e4922574747ac0e591bca2738ad"
+    },
+    {
+      "path": "docs/主题验收-20261030/desktop-tests.tap",
+      "bytes": 2670,
+      "sha256": "d473324e9e91c1bdcdd2a5ff380303dbe606c7323b9d9c538799147d96cbca49"
+    },
+    {
+      "path": "docs/主题验收-20261030/desktop-theme.json",
+      "bytes": 1569,
+      "sha256": "b1d9441273edd62fa4a935375a71857f8f47da624664783c3010a3828cce781e"
+    },
+    {
+      "path": "docs/修复验收-20261030/01-modal-safe.png",
+      "bytes": 38477,
+      "sha256": "924c3255c659fdcac985e4722ce150f7db953d7b0bdd8523f5037fef3fe6655a"
+    },
+    {
+      "path": "docs/修复验收-20261030/02-class-draft-safe.png",
+      "bytes": 46989,
+      "sha256": "ff01711c6d68620c5cd0e7e8eb50f0c93ee99c747eb60fba01cf6797a8e0f969"
+    },
+    {
+      "path": "docs/修复验收-20261030/03-history-draft-saved.png",
+      "bytes": 66083,
+      "sha256": "d1ea745d084771efc08735cde086d89ab29ba80736b2b277d13ca6bbadae2dbf"
+    },
+    {
+      "path": "docs/修复验收-20261030/04-all-trace-restored.png",
+      "bytes": 66319,
+      "sha256": "824b36b9c394d5c282061b633b95d8ec9f0f8d17876583a8fedf081724c84781"
+    },
+    {
+      "path": "docs/修复验收-20261030/05-invalid-batch-blocked.png",
+      "bytes": 69886,
+      "sha256": "cfd9901563d478b580cc415311ad715b90b8f8e1904330cf04270a83b4a7818e"
+    },
+    {
+      "path": "docs/修复验收-20261030/06-active-controls-restored.png",
+      "bytes": 63689,
+      "sha256": "3ec13f65607c56896ec0a098104cbb27840ceda5b0a98283f300861cf43f621a"
+    },
+    {
+      "path": "docs/修复验收-20261030/07-save-conflict-protected.png",
+      "bytes": 32069,
+      "sha256": "6b020a1ba1f58986f0243f9a25cc4925024c120c52c6301550821ebc32bb9334"
+    },
+    {
+      "path": "docs/修复验收-20261030/app-audit.json",
+      "bytes": 1779,
+      "sha256": "5abbe27c3dc0a3e260be12fbb134c5255017ed4e619107d413eb1c89122f090c"
+    },
+    {
+      "path": "docs/修复验收-20261030/app-audit.txt",
+      "bytes": 34,
+      "sha256": "9a2ba3347ef8f91b0e1a402a7557718ee3d55cbcbfd8a25177a678b56c41feed"
+    },
+    {
+      "path": "docs/修复验收-20261030/app-build.txt",
+      "bytes": 1671,
+      "sha256": "a3bd6b78c47a0fa760142fc6235a489c967c6608e810333dbe7569a30c132d9e"
+    },
+    {
+      "path": "docs/修复验收-20261030/app-integrity.json",
+      "bytes": 327,
+      "sha256": "0b2abebd50e23368c1ca3861d514d68aa3977cf03da0bf135c0f63da3871af4c"
+    },
+    {
+      "path": "docs/修复验收-20261030/backend-build.txt",
+      "bytes": 29024,
+      "sha256": "3a59fd8d0cfe0df561556e1325c7758d29f61c1924793fac607061893c0e42dc"
+    },
+    {
+      "path": "docs/修复验收-20261030/backend-final-summary.json",
+      "bytes": 20857,
+      "sha256": "94f031ce6a4fea39e044c8c89a8004e5d84184c108977294f96a9ca2b5f46136"
+    },
+    {
+      "path": "docs/修复验收-20261030/backend-tests.txt",
+      "bytes": 5208,
+      "sha256": "cf60e10dbf82301b434dac0dc2c76bc1b6554f83a6c09a37cd2cb6cf1b29f8c3"
+    },
+    {
+      "path": "docs/修复验收-20261030/backend-tests.xml",
+      "bytes": 22937,
+      "sha256": "6cc44f25be5c5cf9e8dc0b7648724129075623e9dbb7e5e0f370481f6cad0667"
+    },
+    {
+      "path": "docs/修复验收-20261030/classification-step-tests.xml",
+      "bytes": 2347,
+      "sha256": "6acff975b099b05e3b88fc6269c2f98a2b7a5cf5b249045d0cc36a157b6a7df7"
+    },
+    {
+      "path": "docs/修复验收-20261030/classification-step.json",
+      "bytes": 2978,
+      "sha256": "1d913561a0cf0f10af21b6ccc561d3177de36dbc5367b3b9c9519e972e1bea20"
+    },
+    {
+      "path": "docs/修复验收-20261030/desktop-socket-tests.txt",
+      "bytes": 266,
+      "sha256": "825c3f9daf5b7401607af8026f85eeb244038ef80b64f2a0640aebd280a50dc3"
+    },
+    {
+      "path": "docs/修复验收-20261030/desktop-socket-tests.xml",
+      "bytes": 513,
+      "sha256": "29a85c2f52880f98e36df226c563b9410aba36d04cdd6ccc95991417637fad74"
+    },
+    {
+      "path": "docs/修复验收-20261030/desktop-tests.txt",
+      "bytes": 493,
+      "sha256": "8c03743f60a3bbfc3f026bf200cd253c26ca94517f3cff0ccaf2aae411a46c92"
+    },
+    {
+      "path": "docs/修复验收-20261030/dmg-build.txt",
+      "bytes": 813,
+      "sha256": "f86b0cd040fe2a5830712ee8ff8c8e0888249baa2fa3287227a21506ea5480e1"
+    },
+    {
+      "path": "docs/修复验收-20261030/dmg-verify.txt",
+      "bytes": 1209,
+      "sha256": "17cc94d1af20dda4d75ea0f97534bae894fdbe5e5559353fb8d9309990508573"
+    },
+    {
+      "path": "docs/修复验收-20261030/frontend-build.txt",
+      "bytes": 772,
+      "sha256": "b9ebd27b4f46365fe7fb9546bf43f0dcc095f3f536508b9d867b0bca88aaccb0"
+    },
+    {
+      "path": "docs/修复验收-20261030/frontend-filter-fixed-mock.png",
+      "bytes": 83904,
+      "sha256": "ac92d5ccb9f767eb54a95710eb2b6c29a058ab6f2bd74b3d769119ec7698c2a3"
+    },
+    {
+      "path": "docs/修复验收-20261030/frontend-form-regression.cjs",
+      "bytes": 4279,
+      "sha256": "3c6830f7cec09e5488ddf97f3cfa9bd10c88c7654feea655129a1865ef022048"
+    },
+    {
+      "path": "docs/修复验收-20261030/frontend-form-regression.json",
+      "bytes": 825,
+      "sha256": "619f85d11f64fba010c4bdaee310a44041592b1e25663e3fb340342665f99805"
+    },
+    {
+      "path": "docs/修复验收-20261030/frontend-result-regression.cjs",
+      "bytes": 5265,
+      "sha256": "e84546137e0a22c1891f5abf679b3cdc5017eb0ed3da40e674f66ed4849586fe"
+    },
+    {
+      "path": "docs/修复验收-20261030/frontend-result-regression.json",
+      "bytes": 520,
+      "sha256": "0a0de1593a6f4dac817f89d72c51b1c730a32b5365a6809ce9a4b9d18d5cf375"
+    },
+    {
+      "path": "docs/修复验收-20261030/frontend-state-regression.cjs",
+      "bytes": 14354,
+      "sha256": "8b783c807f331ce70c354fc27ba2a710c5f670109250777ec9d35d15824352df"
+    },
+    {
+      "path": "docs/修复验收-20261030/frontend-state-regression.json",
+      "bytes": 3112,
+      "sha256": "1034f727c79d5dbb7a5c358cd3c2aabc2a504f54ba10b0d39262e40199a70588"
+    },
+    {
+      "path": "docs/修复验收-20261030/frozen-audit.json",
+      "bytes": 1779,
+      "sha256": "782b220301a486bb1565c9e99fe35635b83815ba30e272ad36ea3ff2499880aa"
+    },
+    {
+      "path": "docs/修复验收-20261030/frozen-audit.txt",
+      "bytes": 34,
+      "sha256": "9a2ba3347ef8f91b0e1a402a7557718ee3d55cbcbfd8a25177a678b56c41feed"
+    },
+    {
+      "path": "docs/修复验收-20261030/lifecycle-fixes.json",
+      "bytes": 3437,
+      "sha256": "eda861f007aa55d4cf3fce3dafdd73584a50e214fd6cedda2b6fe5fd17b39511"
+    },
+    {
+      "path": "docs/修复验收-20261030/lifecycle-fixes.md",
+      "bytes": 3916,
+      "sha256": "a3053c712f201734eb6a1a9cbd542944ad9a7f5a59782673b985513052c23da0"
+    },
+    {
+      "path": "docs/修复验收-20261030/lifecycle-fixes.xml",
+      "bytes": 2044,
+      "sha256": "d2896905d4cab43f09f4c0e8d442029bb71aad2fbdc015ab1efe7b12c7b61246"
+    },
+    {
+      "path": "docs/修复验收-20261030/live-conflict.json",
+      "bytes": 164,
+      "sha256": "ae512fc1cae31fde77fc08a8c2fe77409c5c80320261c1d12fb0c022cbe6b004"
+    },
+    {
+      "path": "docs/修复验收-20261030/real-ui-checks.json",
+      "bytes": 2100,
+      "sha256": "d5a450d6eaf59b8eaf057bcbc929e6308a6ca8dd78f4168802cf36c41eb320f5"
+    },
+    {
+      "path": "docs/修复验收-20261030/timeline-tests.txt",
+      "bytes": 660,
+      "sha256": "656edf71a782533bd9af3d65519825de84c01f2a6e5f63c538791278a5f1e4ed"
+    },
+    {
+      "path": "docs/修复验收-20261030/交付报告.md",
+      "bytes": 6912,
+      "sha256": "e17e30b53d03297ae73bdc136904a921d3d8721d71fee0cd5941da6b6b93f07a"
+    },
+    {
+      "path": "docs/修复验收-20261030/修复方案.md",
+      "bytes": 2428,
+      "sha256": "f25deb91d29b5614d9a5ce093a091df9bbdc3a7586220ae2c9433dc674f82553"
+    },
+    {
+      "path": "docs/修复验收-20261030/前端修复验收.md",
+      "bytes": 4682,
+      "sha256": "43c042468b8423045cb13c01360a8787bbe803e14d16fa6ad69968eeaf3395c5"
+    },
+    {
+      "path": "docs/分类输出-20261030/01-auto-old-softmax.png",
+      "bytes": 68467,
+      "sha256": "f2167f512a8fed017e191464dca96d751d731ccb4533ad79c5d9e0cc140da75b"
+    },
+    {
+      "path": "docs/分类输出-20261030/02-manual-text-classes.png",
+      "bytes": 45300,
+      "sha256": "5a8d37295865c9b5feaa17c6730497cdf02af2ed197618223b88021050302dcc"
+    },
+    {
+      "path": "docs/分类输出-20261030/03-cat-dog-canvas.png",
+      "bytes": 59436,
+      "sha256": "19c77e2bc48f87287eab59234bb88ba41f558b238eac82c864626220328a318b"
+    },
+    {
+      "path": "docs/分类输出-20261030/04-installed-0.3.4.png",
+      "bytes": 642228,
+      "sha256": "83a47526e44e58106b9afac6350672bb6cc0d42536c50cf3f3444d687ab2fd2e"
+    },
+    {
+      "path": "docs/分类输出-20261030/backend-merged-results.json",
+      "bytes": 509,
+      "sha256": "b49f11f72df1001ffc54f740b6e1f1f11df03cede972ee6cce466edb3e256787"
+    },
+    {
+      "path": "docs/分类输出-20261030/backend-tests.xml",
+      "bytes": 36843,
+      "sha256": "b81e7357688fb7095e0a4ef722139a166cdd6625ff0fbec4fd2c8782bbc20b7c"
+    },
+    {
+      "path": "docs/分类输出-20261030/desktop-tests.tap",
+      "bytes": 1196,
+      "sha256": "48da11fcf6e6aa9771e33b3094b6a6351015693565c2b33d4a2a2c3ca52188be"
+    },
+    {
+      "path": "docs/分类输出-20261030/final-targeted-tests.xml",
+      "bytes": 4642,
+      "sha256": "9787759edd18e47859af21ee37d208228ac9ca218926590e87eab577ea0241f2"
+    },
+    {
+      "path": "docs/分类输出-20261030/frontend-tests.tap",
+      "bytes": 2785,
+      "sha256": "14ea47d099f178e011a14bc2be7bc3a63f20c8594d85a62973ee7d8fd47c7103"
+    },
+    {
+      "path": "docs/分类输出-20261030/install-verification.json",
+      "bytes": 4352,
+      "sha256": "ccb2afe5dccd28316a42d4ba169e020359a3bf8c681736ae2737815f355f537f"
+    },
+    {
+      "path": "docs/分类输出-20261030/packaged-generic.json",
+      "bytes": 1121,
+      "sha256": "b9144c19cfc12616d14cd02d69a519c86e8dc977db9479ce0ebb5a9424c46c12"
+    },
+    {
+      "path": "docs/分类输出-20261030/ui-class-reorder.json",
+      "bytes": 841,
+      "sha256": "7d71862c4830a3a4d02220066e6ac07d669fbc471510bad4684eaccc45496175"
+    },
+    {
+      "path": "docs/分类输出-20261030/交付报告.md",
+      "bytes": 2995,
+      "sha256": "6f7cc17802fad075ee103345e049486794fc9b54339de5c42f0c11d641997a58"
+    },
+    {
+      "path": "docs/分类输出-20261030/后端实现.md",
+      "bytes": 5017,
+      "sha256": "26b7e96b2411e94da03d7516dd230e74876067940b1d6da1d7565c9a223a24c0"
+    },
+    {
+      "path": "docs/分类输出-20261030/方案.md",
+      "bytes": 1975,
+      "sha256": "6c82037b0d4d933f620cd1bcaece0e3399a07ff94a1b150f98cd768ca241084b"
+    },
+    {
+      "path": "docs/技术方案/CPU环境探针.json",
+      "bytes": 1979,
+      "sha256": "32a65541f1e96fc5cc4ba9433c508ee3ccc91f7555fc7d97ec3abf7223faa2fa"
+    },
+    {
+      "path": "docs/技术方案/Conda清理核查.md",
+      "bytes": 6922,
+      "sha256": "f775c8c8dc2f30dfe309ebdd43c17cb671ef450a72888dced1c49fa509c0a960"
+    },
+    {
+      "path": "docs/技术方案/Conda清理结果.json",
+      "bytes": 800,
+      "sha256": "e3dd222db97c5e5b2bcfd5dd20f8c657c357584d71a6e269bdb0f67db17f5f66"
+    },
+    {
+      "path": "docs/技术方案/交互与分类输出修正.md",
+      "bytes": 1467,
+      "sha256": "22534280a5ca744e1784c7a1b512870e59b4732b6c2897467aa79667922a8b1e"
+    },
+    {
+      "path": "docs/技术方案/冻结后端依赖路径审计.json",
+      "bytes": 238,
+      "sha256": "4afa4d6c0f91fa7abdfdcabb7c1998c785d9185920d81f1991b0ef9db763470d"
+    },
+    {
+      "path": "docs/技术方案/分类多出口与结果检查.md",
+      "bytes": 3195,
+      "sha256": "5998df2a80306744016586241353856d0c4687b067721b44b24de451ae66d1c5"
+    },
+    {
+      "path": "docs/技术方案/原作对齐重做.md",
+      "bytes": 15066,
+      "sha256": "2d8340fa550d82b4dfa776e569394cbe68e1c6e39f2f105317048d353925980b"
+    },
+    {
+      "path": "docs/技术方案/原源码完整基线.json",
+      "bytes": 461,
+      "sha256": "3e0addd54b2fce21e4ff2b9302dff7b9fd9e29951032bf83f5697bc32934f5dc"
+    },
+    {
+      "path": "docs/技术方案/安装包校验.json",
+      "bytes": 628,
+      "sha256": "f560e0238793ce103c2b895b239e5c3728f897ca4cbc85e996bd491ee783c2af"
+    },
+    {
+      "path": "docs/技术方案/成品GUI验收.json",
+      "bytes": 46960,
+      "sha256": "d9928a56da7ca53539b6acdddc508c57e64cd4c68d996f81102036bf2e6daf12"
+    },
+    {
+      "path": "docs/技术方案/打包警告核对.md",
+      "bytes": 1517,
+      "sha256": "424cb3fcc9d42f527b9b997e48ceea80cbe9ae37ed30c8fb81f251332635ac3e"
+    },
+    {
+      "path": "docs/技术方案/整App物理离线验收.json",
+      "bytes": 5401,
+      "sha256": "68befa79fcc4e9813048f2aa377a94ac1c284996fe93db2c4491dd180d85747d"
+    },
+    {
+      "path": "docs/技术方案/整App离线窗口验收.json",
+      "bytes": 11513,
+      "sha256": "db3c74f6a3790f9b917e563c53f979bf5536632d360bb432eacd98d91a2a4852"
+    },
+    {
+      "path": "docs/技术方案/本机环境明细.json",
+      "bytes": 48045,
+      "sha256": "fceea4232fe5e3c532c91557ca41bfa48ac5a8ce9949ff31d6ea36006735cf7a"
+    },
+    {
+      "path": "docs/技术方案/构建依赖复用清单.json",
+      "bytes": 14152,
+      "sha256": "c18859d188e45340c777e8227d99c4eac9c3c0f9ba6e7dce5373a5f8c6a6f7b3"
+    },
+    {
+      "path": "docs/技术方案/构建环境隔离.md",
+      "bytes": 4477,
+      "sha256": "2dbd33dfbf7acfe7b33ca161a4f6553d1b5d3b4f3a24c9962087980971620bf3"
+    },
+    {
+      "path": "docs/技术方案/正式App依赖路径审计.json",
+      "bytes": 161,
+      "sha256": "0700cbed411491e11280fcb8caf3061c1c761e40795bcfd7b8baade4573df1d9"
+    },
+    {
+      "path": "docs/技术方案/正式App离线验收-CPU.json",
+      "bytes": 29517,
+      "sha256": "1946e7f8b6616ed07f2baaf47c031f2b538c4da58575d337d53fb532a13d727f"
+    },
+    {
+      "path": "docs/技术方案/正式App离线验收-MPS.json",
+      "bytes": 29513,
+      "sha256": "0a40e98b38de08bcc0b10372f1b8f71c033884c5a9cbee9acb4870bd9243754b"
+    },
+    {
+      "path": "docs/技术方案/正式App离线验收.json",
+      "bytes": 6543,
+      "sha256": "56f477797691638a0d280937893777c1362001de4919ed176c0e4e5fd3903d2d"
+    },
+    {
+      "path": "docs/技术方案/正式App离线验收.md",
+      "bytes": 3054,
+      "sha256": "b0c2f722f963683e52818a9162d9a74660245df0017c4acb42ebc692b4a014db"
+    },
+    {
+      "path": "docs/技术方案/源码引擎测试.json",
+      "bytes": 812,
+      "sha256": "73354f9d7d76ce6592751ff0f12fd0d8606c7ecf0df1d614e2475a123a12bd9c"
+    },
+    {
+      "path": "docs/技术方案/硬件与MPS探针.json",
+      "bytes": 928,
+      "sha256": "4f04574d8aa332cf3f013e23536efe00e1f61ebf93161790d8684a9899fb9629"
+    },
+    {
+      "path": "docs/技术方案/离线GUI测试方法核查.md",
+      "bytes": 2136,
+      "sha256": "e84caf47ba4ab3ea87ecb28d399a0e8826996c68d8d827e2f683292979b5dd6f"
+    },
+    {
+      "path": "docs/技术方案/自定义模块后端验收.json",
+      "bytes": 20360,
+      "sha256": "99348f7804ca8b463503222b38fbaa2e12668222a9011674418ec7a2c3d6519b"
+    },
+    {
+      "path": "docs/技术方案/自定义模块实现.md",
+      "bytes": 5056,
+      "sha256": "dba50a21bf34e83f9b2ff1b9d69d3794c40c6957a9c3429e74b758b57794bc95"
+    },
+    {
+      "path": "docs/技术方案/重复构建签名验证.json",
+      "bytes": 325,
+      "sha256": "e4884fbc71a23c1da300058eb6a2b805447d1aae644760cbd4924ecb09f35ebd"
+    },
+    {
+      "path": "docs/技术方案/隔离构建环境测试.xml",
+      "bytes": 8174,
+      "sha256": "61be1d2971f973ba51e9c48924fca783687ba73f42bd6a2d979fb5aca7118fbf"
+    },
+    {
+      "path": "docs/通用分类-20261030/classification-existing-regression.xml",
+      "bytes": 2085,
+      "sha256": "0cd07c672d829d0f26e42c1bd1601019bef6a21fa849ae834ed8e126fdd1aa3e"
+    },
+    {
+      "path": "docs/通用分类-20261030/independent-extra.xml",
+      "bytes": 1001,
+      "sha256": "f2cc20a03502c6acbd3a0e6d6c4951c0d24cd777d607daf63bf31f07a155dd56"
+    },
+    {
+      "path": "docs/通用分类-20261030/independent-final-boundaries.xml",
+      "bytes": 1233,
+      "sha256": "3a9b0c9567ef8a741e117711554f27cb82866208a46d6218bba66eb3880a4571"
+    },
+    {
+      "path": "docs/通用分类-20261030/independent-first-pass.xml",
+      "bytes": 35111,
+      "sha256": "1ff92f1af7a757b4c34fedee18ec254c2d7fe966adddf1e9493c8f6a99af21b5"
+    },
+    {
+      "path": "docs/通用分类-20261030/independent-pytest.xml",
+      "bytes": 3087,
+      "sha256": "65566f1a7b5da074247205297890a0e9fce6ad1e49bf36e8ddcc7405bf71927f"
+    },
+    {
+      "path": "docs/通用分类-20261030/independent-results.json",
+      "bytes": 9010,
+      "sha256": "b2f00a107423125c4a033c671ad1e93167511e6ed47814aaa246149f1b66b460"
+    },
+    {
+      "path": "docs/通用分类-20261030/独立回归结果.md",
+      "bytes": 4697,
+      "sha256": "e073ed0b1966c190059e3ffc48c592b033d56dd5738cad376c9567ac93022ee8"
+    },
+    {
+      "path": "docs/通用分类-20261030/独立审查与验收案例.md",
+      "bytes": 5002,
+      "sha256": "1c2b53b7f61abab8de72e6b477a966f88addfeece4852920236e4db6da46ebcf"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/01-home.png",
+      "bytes": 49123,
+      "sha256": "881d2d0caef99ec96d818ba89ee300b8aa757762d337b8a853e449aa0251338e"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/02-modal-keyboard.png",
+      "bytes": 20487,
+      "sha256": "5cf1bf036ea04205419e4a290538261fc798e566d21e84ebf32fae392528e5ec"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/03-training-settings.png",
+      "bytes": 45522,
+      "sha256": "f158b66dbbe86232f85656982b24dbb0f5003488e6072a76af917e4b03d99fb9"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/04-training-result.png",
+      "bytes": 72428,
+      "sha256": "2b10fa6502d2db814b315de57922118b17ddf2be9c5997d7012ef949ce4200b1"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/05-history-lost-draft.png",
+      "bytes": 62648,
+      "sha256": "b89cce98ccc2f533732ab6acf991c1f972217e64e4768cdf6e45c585f1a5c386"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/06-class-editor.png",
+      "bytes": 44256,
+      "sha256": "045176eb6c70cb90dc914083ad5a23f57786d0c65173e3b4f9e96e4fa17202a9"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/07-show-all-trace.png",
+      "bytes": 66125,
+      "sha256": "e10bd5f33e3ed07c09a0e10bb3e5a904b51a15886165fb166e974f39dd15bc5f"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/08-batch-validation.png",
+      "bytes": 68732,
+      "sha256": "ee6bd29c71027a41d60ea5ff8ded2a5c1642f7f0a8a495c4897d021139b8f9b4"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/backend-reproductions.json",
+      "bytes": 10442,
+      "sha256": "08d0a0a4c7760e6f3634d8b177147776d1168fe0198626d6e79aa7bd21a6eb6a"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/backend-review.md",
+      "bytes": 9530,
+      "sha256": "bde43a744b997241c53c8dcf23692b671fba69dc016602ce3485b4b6e88c25d0"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/backend_probe.py",
+      "bytes": 4968,
+      "sha256": "77c96ce332be0eb186879efa6b8d65db0ac344392772e78aef071089ae86a2bc"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/backend_probe_boundaries.py",
+      "bytes": 4722,
+      "sha256": "f394940e2060bba27ed3df6725d934e71ba8888d4e1e593b208d1f7fc3085754"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/backend_probe_labels.py",
+      "bytes": 4394,
+      "sha256": "f01f1a0b64868b3f7ffb415069aa479ec3a6ad0fad0c488dd63ea25a829f9ef2"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/crash-history-evidence.json",
+      "bytes": 944,
+      "sha256": "19c269436191f5fc0c6b5317e88a814c4d2012b2c8a722b62f9c840509e7d8be"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/crash_history_probe.py",
+      "bytes": 4535,
+      "sha256": "3839f064b3e4e6f4c5cb3b89e3685ff8cf7277d6c5c08fc166561916f8c577e2"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/frontend-filter-mock.png",
+      "bytes": 89230,
+      "sha256": "989608245b2adcdcf24c865eda742143b6a6d93925aec41f53b757ac65768726"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/frontend-form-review.cjs",
+      "bytes": 3704,
+      "sha256": "0ee79572ffe0290de86ce0614db59750da94097e5a32b9ce3deb21260cb4510e"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/frontend-form-review.json",
+      "bytes": 793,
+      "sha256": "b136c72fb18d91bfac324204eabf48b3377e1badcdb87313d060c0eeea700131"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/frontend-state-review.cjs",
+      "bytes": 10887,
+      "sha256": "3e7665d0a03c38dcec7d66d4312356a92d86d45c1c68ae362c75bb28a04854f7"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/frontend-state-review.json",
+      "bytes": 2999,
+      "sha256": "7ed6650de8f758302bc39b5e3a778e7131b0f8ce37ebe9654243332ffe973aba"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/installed-ui-evidence.json",
+      "bytes": 1405,
+      "sha256": "04c606e2f5e55c97348cb5bd3cfbfc1c60b461adecf81aed3f92e4556c2990af"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/integrity-check.json",
+      "bytes": 176,
+      "sha256": "43936139be3172a56b030f5920ac9c1046b6acff02821509210f06f473bbc391"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/lifecycle-evidence.json",
+      "bytes": 9299,
+      "sha256": "da9187b2389007e780a59ae82d13bd5ac5cdddb150c49cf27ec2e5ad70e47356"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/lifecycle-review.md",
+      "bytes": 8462,
+      "sha256": "1e6b2eb0e3301814a7dd5576e095e1d37f6219891183bd41e5933c4b353434bf"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/lifecycle_probe.py",
+      "bytes": 8745,
+      "sha256": "8f62426d95de80c0bf78e4525a8e06b5e1c91bf1b01c825b03442ac8e91d489f"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/sidecar-lifecycle-evidence.json",
+      "bytes": 1669,
+      "sha256": "9baed4e98efb4b5f9cad36037185c34e5d7625fbc9229433e5667115aa1fe51a"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/sidecar_lifecycle_probe.cjs",
+      "bytes": 4411,
+      "sha256": "a6d3fab4b521d3dc468ec4c265385beb0e3eae54e99e6770f19495bae2d4e08a"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/前端操作逻辑审查.md",
+      "bytes": 11238,
+      "sha256": "413861b66ad241bd5f64d17755c81f25ac888c017b9e61e0e42eba23f1fa2185"
+    },
+    {
+      "path": "docs/逻辑审查-20261030/审查报告.md",
+      "bytes": 10951,
+      "sha256": "dfa8168b67bfad8d0a35fdf5f70cb6185d66b7c9464546f58f017f5a7f3e3be0"
+    },
+    {
+      "path": "docs/验收-20261030/backend-tests.xml",
+      "bytes": 11809,
+      "sha256": "821eb37240497b2759dfcaef075ee2c2bed433881eb986fac2b2de3ef6db84dc"
+    },
+    {
+      "path": "docs/验收-20261030/branch-fixture.json",
+      "bytes": 2428,
+      "sha256": "2275e1e9cee76172414f8997419ab1441320c1f27e10b51a3cf4e7b0f44232a4"
+    },
+    {
+      "path": "docs/验收-20261030/canvas-branch-1280.png",
+      "bytes": 65760,
+      "sha256": "8c87dccb74c2db6509913511cd21da4bda71e4c9ae602026d2ab41893b5e5677"
+    },
+    {
+      "path": "docs/验收-20261030/canvas-branch-1920.png",
+      "bytes": 85243,
+      "sha256": "597ad0e9319503b71f6394a84c4464a4f20f4332d42f5dcea7b4d8032ad18ca3"
+    },
+    {
+      "path": "docs/验收-20261030/canvas-individuals-1280.png",
+      "bytes": 60877,
+      "sha256": "4af1157cef54857e46262c2896b6a59ce3eaacf4b61188f61bdcefa8fd17b472"
+    },
+    {
+      "path": "docs/验收-20261030/frozen-cpu.json",
+      "bytes": 29155,
+      "sha256": "473e2df7dd3ec613b80a894e93cf3187c3cc83b2d0d11264a91b9f729da41eaf"
+    },
+    {
+      "path": "docs/验收-20261030/frozen-custom-modules.json",
+      "bytes": 26372,
+      "sha256": "de0580b0fe822fd9334d5257d4b967ad4aa0204cd0cc4bbff84bd70d4ec88724"
+    },
+    {
+      "path": "docs/验收-20261030/frozen-mps.json",
+      "bytes": 29149,
+      "sha256": "221b7b6e4e1de5a0766fd565da9622ecc537501321479d654df1b03d01a580c7"
+    },
+    {
+      "path": "docs/验收-20261030/installed-app.json",
+      "bytes": 164,
+      "sha256": "d182c7c5dd3873b7ac5aa36d20a5240a430916498fd07d8d886297ec393bab6e"
+    },
+    {
+      "path": "docs/验收-20261030/missing-input.png",
+      "bytes": 58881,
+      "sha256": "6f0d83bd8b4f580636d45651477b46b3ad659836d69f897c6c8eb1b640a9624b"
+    },
+    {
+      "path": "docs/验收-20261030/motion-positions.json",
+      "bytes": 9951,
+      "sha256": "433492f64193d45a86fb7aae74ecff415274745bb35ab4de684661c806c0e936"
+    },
+    {
+      "path": "docs/验收-20261030/official-reference.jpg",
+      "bytes": 216235,
+      "sha256": "04fcdf9713477928744c7a000bcc6181cd8023710e75823331d267bb9fd82e38"
+    },
+    {
+      "path": "docs/验收-20261030/runtime-path-audit.json",
+      "bytes": 238,
+      "sha256": "4afa4d6c0f91fa7abdfdcabb7c1998c785d9185920d81f1991b0ef9db763470d"
+    },
+    {
+      "path": "docs/验收-20261030/sample-decision.png",
+      "bytes": 62758,
+      "sha256": "58fd7d678db2a04b19625c1eca27d40fce0cec20db11d1fd9556a9171e67be27"
+    },
+    {
+      "path": "docs/验收-20261030/training-replay.json",
+      "bytes": 2607,
+      "sha256": "ccc9f175cb95edf24825f2a5cd48eb6a0c12bf546b69805958992f9b0d7a427b"
+    },
+    {
+      "path": "docs/验收-20261030/visual-comparison.html",
+      "bytes": 1294,
+      "sha256": "3a3d090d25f4765e98cc458ef5c5391c2f81c56138edc5e02db00cea24fd76d2"
+    },
+    {
+      "path": "docs/验收-20261030/visual-comparison.png",
+      "bytes": 97284,
+      "sha256": "bfeef908b8ca3e5e6f7ba98b71bc3b890196a9ae79e0d0f4f31cc326cc735a3d"
+    },
+    {
+      "path": "docs/验收-20261030/表单基础验证.json",
+      "bytes": 568,
+      "sha256": "a61eba531d65824b2754f5a11c4650ce9dd8762f486cc3c3bf3dad844eb3dceb"
+    },
+    {
+      "path": "docs/验收-20261030/表单扩展验证.json",
+      "bytes": 303,
+      "sha256": "7eeae836211fb2e267474581c8e137a13500898bd6c8775ed350601dff9cffdf"
+    },
+    {
+      "path": "docs/验收-交互修正-20261030/backend-tests.xml",
+      "bytes": 13532,
+      "sha256": "638034d8ca23d3ec71cccbde9cf17a3a68d1af15ab82c5b7001cb03a30849ae0"
+    },
+    {
+      "path": "docs/验收-交互修正-20261030/frozen.json",
+      "bytes": 1036,
+      "sha256": "9463e4b01457e8dfe198514385694406fa91571dc2c371af412a2fa16198201f"
+    },
+    {
+      "path": "docs/验收-交互修正-20261030/installed-app.json",
+      "bytes": 475,
+      "sha256": "e6714e04fcfd107ffcb11445492d033c5e334f04295a97edbd96eb88246697f5"
+    },
+    {
+      "path": "docs/验收-交互修正-20261030/installed-frozen.json",
+      "bytes": 1036,
+      "sha256": "4f9d7cf02e22ad8d919cd61c322001b6d4baec86e36274b6c6a99acdb9a0dc2f"
+    },
+    {
+      "path": "docs/验收-交互修正-20261030/installed-ui.txt",
+      "bytes": 7746,
+      "sha256": "e8e220626379e39f9cbf57c0091f159fce08b0fde8e1ccefc44d6b88c1f8fc09"
+    },
+    {
+      "path": "docs/验收-交互修正-20261030/live-replay-comparison.json",
+      "bytes": 345,
+      "sha256": "9f3d867d9d6a74529bbb77516d8608712f5abdedb635dd2973cc24cb3928baed"
+    },
+    {
+      "path": "docs/验收-交互修正-20261030/live-training-off.json",
+      "bytes": 2833,
+      "sha256": "b51414f3614498a60423fef884a64682689f7e8db335548505fe685804a7552a"
+    },
+    {
+      "path": "docs/验收-交互修正-20261030/misclassified.png",
+      "bytes": 64382,
+      "sha256": "656ec7653aa01815d3a2445472e0fede20e618eb6090ca4784ec3a52fb3ddf21"
+    },
+    {
+      "path": "docs/验收-交互修正-20261030/ten-outputs.png",
+      "bytes": 77373,
+      "sha256": "db36a535d7751c892778a8f2dd2d689b9b85000cf6098787ce312e7bd4edf0ee"
+    },
+    {
+      "path": "docs/验收-交互修正-20261030/ui-checks.json",
+      "bytes": 1205,
+      "sha256": "5045059c965267b40f84e5e9a3815e60fceb280fda1474180d2b0ab85d66af34"
+    },
+    {
+      "path": "docs/验收-交互修正-20261030/交付报告.md",
+      "bytes": 3698,
+      "sha256": "4c917ba1ced3e4ed6eb488ddc22a4e6d9d02499c58170916f7f82f205502e3a1"
+    },
+    {
+      "path": "frontend/README.md",
+      "bytes": 3809,
+      "sha256": "7e800e93a2eb75123aff439788c4780d9bdd1e8469b3e91143d00097cbcba60f"
+    },
+    {
+      "path": "frontend/index.html",
+      "bytes": 336,
+      "sha256": "65e9e0ff0b3c49bd3dbd39085066c712e114719ae47187c6ef81ec00c6032cb2"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 49290,
+      "sha256": "2d56c264a5674fa07fc0ae71d53784496e6dc1a860dd8aeab69822c5de2d6782"
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 563,
+      "sha256": "f5b67c46216e2ec5a26f972821c5fea0f546b7ee42bd83ea408d6f616e900b73"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "bytes": 465,
+      "sha256": "be44e6124db93c8ed5b598f20a2fb8c6bbb111f797769bee9dcebb4cd82aeabd"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "bytes": 351,
+      "sha256": "e2627e5dadc9f927c835f6317b132c43ff81064a45411be4b83d90cab91bc892"
+    },
+    {
+      "path": "frontend/public/themes/nightlords.png",
+      "bytes": 2626972,
+      "sha256": "0eaad89b4ca192f0f1669814535517b71f66c6056827367326463676837c15f2"
+    },
+    {
+      "path": "frontend/public/themes/original.png",
+      "bytes": 638923,
+      "sha256": "f1903429df94ed5d9ba0ab6f56e447242f02c6015bfc3dbab82ff37c8601d9b2"
+    },
+    {
+      "path": "frontend/public/themes/thousandsons.png",
+      "bytes": 3032930,
+      "sha256": "dc42c395ab583bcf4da793c62a0be0c669cf0e458d80c4c0689cb2b54bcbcc2b"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "bytes": 8397,
+      "sha256": "33794c1b4780124f2be3a6e1a1cecd2ce9f5020d24aa57d5c81a834cb7347bc5"
+    },
+    {
+      "path": "frontend/src/Charts.tsx",
+      "bytes": 2848,
+      "sha256": "5aa79ea2bd2e70c04d5b133f6e8e9e2b20c00502e4e5d1be3a0191a9f3750846"
+    },
+    {
+      "path": "frontend/src/ClassificationResults.css",
+      "bytes": 3795,
+      "sha256": "91ce471642c330976be5f4db53ccbc85a3dd273162d100a178ed26048807b1d5"
+    },
+    {
+      "path": "frontend/src/ClassificationResults.tsx",
+      "bytes": 11788,
+      "sha256": "260eea7148793b59ca656f78baddf23b419381fce0604aca2cef6e31e5b90b4c"
+    },
+    {
+      "path": "frontend/src/CustomModuleDialog.tsx",
+      "bytes": 14565,
+      "sha256": "9d00123b3025a806a7afe7958709c9b34c04848e4f60f2b37c72f05ca7c11ef6"
+    },
+    {
+      "path": "frontend/src/DatasetDialog.tsx",
+      "bytes": 7836,
+      "sha256": "8d0371f6589a6eb3e5faa416a2cc1fcf204087ce903504613dc1952c8dd5d0c2"
+    },
+    {
+      "path": "frontend/src/FlowComponents.tsx",
+      "bytes": 11119,
+      "sha256": "211bda8a3a068d704e768d7c2a81568598293dc947fb7362703c60c516858336"
+    },
+    {
+      "path": "frontend/src/Inspector.tsx",
+      "bytes": 31942,
+      "sha256": "57a9b2f70e4660dd5813d508cf7a3c0f5516c14f2aeff6cd52826fad8134b63a"
+    },
+    {
+      "path": "frontend/src/Modal.tsx",
+      "bytes": 1143,
+      "sha256": "95354480da0bb04eccb9b7d604b73b62d26c4a0cc7068d9465237390c08e3abe"
+    },
+    {
+      "path": "frontend/src/ThemeProvider.tsx",
+      "bytes": 2742,
+      "sha256": "b995722e2b265825b9ff6271e273f111bdea16e795b941a2f5a6899ef9317f23"
+    },
+    {
+      "path": "frontend/src/TracePanel.tsx",
+      "bytes": 10901,
+      "sha256": "4e980595907ddf3f507e29289608ff88de883eb2be14d6c2f89d2a2f280eba16"
+    },
+    {
+      "path": "frontend/src/Workspace.tsx",
+      "bytes": 52169,
+      "sha256": "b6534ff9c52eaf53ef7aa00c0a78f87a98884ca7b758aec92db8c51f56968e21"
+    },
+    {
+      "path": "frontend/src/api.ts",
+      "bytes": 2825,
+      "sha256": "62f13fb0cf9cb38d6963c961f9e53355e83fc1f85ea12aa912aa02f8ed941f66"
+    },
+    {
+      "path": "frontend/src/classification.test.mjs",
+      "bytes": 8279,
+      "sha256": "009d59ff6a74e9c0fcbe79a9e6f1adf98e0a3e9b65bb87a53e2ff851e2e51d21"
+    },
+    {
+      "path": "frontend/src/classification.ts",
+      "bytes": 4564,
+      "sha256": "dc1453b1dceb44e1d483e13c96114588a1af555c0ef9dafb0f3fd492b3de7e81"
+    },
+    {
+      "path": "frontend/src/desktop.d.ts",
+      "bytes": 736,
+      "sha256": "7002e2383dd86e11bc4bc1a7a80a8466197b0c0f6a1dacf4c71288fefb85ac9f"
+    },
+    {
+      "path": "frontend/src/flowTimeline.ts",
+      "bytes": 3599,
+      "sha256": "d20ed60c7cd623484126b35e19aeb87aaf01ca7294b5e28ac5bbb2ff7d775a01"
+    },
+    {
+      "path": "frontend/src/game-workspace.css",
+      "bytes": 11702,
+      "sha256": "cd2992223b4547383ce525be54fa3147d94b72a70f4a2974774fe7c6ab1afe4e"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "bytes": 339,
+      "sha256": "dea4935238ca3ce7df26c00da54ddbdad2e545a94ca5baa3382e09b394b2190b"
+    },
+    {
+      "path": "frontend/src/style.css",
+      "bytes": 33923,
+      "sha256": "04ec738929c19555f71014032dc98cbb23abc5abc53fd689a8fd8072bfb85f4b"
+    },
+    {
+      "path": "frontend/src/theme.css",
+      "bytes": 18127,
+      "sha256": "2d12e704a4cc053e10334e098fb0e290362ba13b504f93f673a34ba2869c3db2"
+    },
+    {
+      "path": "frontend/src/themeStore.test.mjs",
+      "bytes": 5688,
+      "sha256": "49a4ba51cc7db1c2dc2320491ee1b99decb9d703d34ed494fa64d950e558ebd9"
+    },
+    {
+      "path": "frontend/src/themeStore.ts",
+      "bytes": 3255,
+      "sha256": "48ba9f6e36cf8c75cb13fbccb20cf467fe4be9459f0affb494c27562f4b5f4ea"
+    },
+    {
+      "path": "frontend/src/types.ts",
+      "bytes": 5188,
+      "sha256": "eea7ea0f138d87e757879f2c9f7ae0583b25a70a64cd0db680af34b68585b287"
+    },
+    {
+      "path": "frontend/src/vite-env.d.ts",
+      "bytes": 38,
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+    },
+    {
+      "path": "frontend/tests/flowTimeline.test.mjs",
+      "bytes": 3831,
+      "sha256": "db843eee97ff664ae072461fa41a760e418754e5a2d75cc1cb051b49c06b961e"
+    },
+    {
+      "path": "packaging/backend.spec",
+      "bytes": 1699,
+      "sha256": "c82bda71b6d82a91f266bd184202ff281bde879cff3cf8af35771951e1bac12f"
+    },
+    {
+      "path": "packaging/requirements-macos-resolved.txt",
+      "bytes": 858,
+      "sha256": "e459d0d032c9ca76faf49b963b934992efc5f6e918306002c21c4130ff37bd32"
+    },
+    {
+      "path": "packaging/hooks/hook-numpy.py",
+      "bytes": 934,
+      "sha256": "879784a8f65ae80ce0aab44c7f3811aa3c23fb606a98ca5e8a31b0f658f89383"
+    },
+    {
+      "path": "scripts/accept_audit_fixes.py",
+      "bytes": 8843,
+      "sha256": "081b93a60b3ecda84e87547d3321d0c07acb6a1fc9862ed13679b5823f530a08"
+    },
+    {
+      "path": "scripts/accept_backend.py",
+      "bytes": 38827,
+      "sha256": "c76bcd1b829db46b01118127443a572d4a9e7930550fea15604ac4f532b6aa56"
+    },
+    {
+      "path": "scripts/accept_desktop.cjs",
+      "bytes": 16615,
+      "sha256": "d6062b6bcd5164ba0ac02e638cec05527ae249a99615589f0cbb022945bc8da3"
+    },
+    {
+      "path": "scripts/accept_desktop_driver.cjs",
+      "bytes": 765,
+      "sha256": "2f565aa2f996c2d0ca5f1d197aaec0846d59fefcb9a6224a6f63a10e212a4c42"
+    },
+    {
+      "path": "scripts/accept_desktop_extra.cjs",
+      "bytes": 3572,
+      "sha256": "64b739a6c975df518a10ed0ddd5708b1f88609d821a152ea52ab2011212649fa"
+    },
+    {
+      "path": "scripts/accept_frozen_custom_modules.py",
+      "bytes": 16420,
+      "sha256": "ed45887ce25419ee9f225f25989ae62190066593228a9703674bc07ec276c96d"
+    },
+    {
+      "path": "scripts/accept_generic_classification.py",
+      "bytes": 7374,
+      "sha256": "dc93d454328fc8ecbf68a6cd871ec32535d664ad49394121f3da83067d974236"
+    },
+    {
+      "path": "scripts/accept_interaction_fixes.py",
+      "bytes": 3491,
+      "sha256": "ea0303b2039d71789f6fa13f6f6b58a2155cc8a94159d849d44052f53b49d8c3"
+    },
+    {
+      "path": "scripts/accept_offline_window.cjs",
+      "bytes": 3379,
+      "sha256": "905dcf89ccba0b481e2d08906fbbeee6dae1672a2c835200cb76c57bbc0a89ef"
+    },
+    {
+      "path": "scripts/accept_wifi_offline.py",
+      "bytes": 9997,
+      "sha256": "0fc00cb49447f337019310c4e9e05fbf3baf57976432505d2927e9f3c1a0d250"
+    },
+    {
+      "path": "scripts/audit_bundle.py",
+      "bytes": 3111,
+      "sha256": "27ed7e3fc8c8f0ff8ed5d04aca8bd2d8d1305113f9decf67143c6b1799772376"
+    },
+    {
+      "path": "scripts/build_macos.py",
+      "bytes": 2667,
+      "sha256": "42996bb6a869bde99b76dd319ed9cf0f18713fdd45aa73c34c3abf6745187e5a"
+    },
+    {
+      "path": "scripts/cleanup_desktop_qa.cjs",
+      "bytes": 1781,
+      "sha256": "350ecd43f6ad9c4321af2f7b8abb58702e7201168e51868c5fe483ea4a1a931e"
+    },
+    {
+      "path": "scripts/native_save.applescript",
+      "bytes": 1138,
+      "sha256": "64baf1affd3c8bcdb43b1487d639e49fad26097964046ef1b91403a95d0e99d8"
+    },
+    {
+      "path": "scripts/prepare_build_env.py",
+      "bytes": 9751,
+      "sha256": "bf16e25335737ec619b00b016509e5e10895e9cf4cec51b2ac54af79cfefbea5"
+    },
+    {
+      "path": "tests/test_audit_classification_fixes.py",
+      "bytes": 12231,
+      "sha256": "f40a89544681ccace249c9d453a0b80ec0407e86194ea66538b195a957214ca6"
+    },
+    {
+      "path": "tests/test_audit_lifecycle_fixes.py",
+      "bytes": 16775,
+      "sha256": "201ca320af8ee0e1dcef78ce82677333f025e5626745ca5f7be6160ba8b58f57"
+    },
+    {
+      "path": "tests/test_classification_outputs.py",
+      "bytes": 9644,
+      "sha256": "da4d917357f20981af572521ee3e96e9e6a1fbba1422410a70f7cbda90a01899"
+    },
+    {
+      "path": "tests/test_custom_modules.py",
+      "bytes": 9343,
+      "sha256": "3ea0b2af269704aa02836121ce3a81255e2447cfde3cb7493239374226a30683"
+    },
+    {
+      "path": "tests/test_custom_modules_api.py",
+      "bytes": 14594,
+      "sha256": "ae7f5549fccec6675b5466cac52779cde185e6cd5a975f1179f6e4361aaef6b1"
+    },
+    {
+      "path": "tests/test_desktop_backend.py",
+      "bytes": 8101,
+      "sha256": "dc66f56cb244d50112107d353b5a5f4a6fcfcfd47894be80f9a9466a2be28145"
+    },
+    {
+      "path": "tests/test_engine.py",
+      "bytes": 22466,
+      "sha256": "1b5ab1aa3ce8bfa6690780db50218dde67e008f5bbb66a76dfc8352f258248a4"
+    },
+    {
+      "path": "tests/test_generic_classification.py",
+      "bytes": 26683,
+      "sha256": "85c20498f0ca79cfee1f1aeb7505e286492d67c76c488965e0824200669b942b"
+    },
+    {
+      "path": "tests/test_integration.py",
+      "bytes": 13859,
+      "sha256": "c3efc8e8132951635681a2a8f11f0f1aee6ec57bce4d25597e2bd4bfeb75ced4"
+    },
+    {
+      "path": "tests/test_multi_input.py",
+      "bytes": 6192,
+      "sha256": "8a356db08c8bcb59aa0bedb19137ab12b796a15d4a9ebf5958a6540a7e28225c"
+    },
+    {
+      "path": "tests/test_project_paths.py",
+      "bytes": 4277,
+      "sha256": "9211a8be926c0ee1561497ee5d28607ffaffb87af84d931641d9816d9d4b1ee2"
+    },
+    {
+      "path": "tests/test_projects.py",
+      "bytes": 18166,
+      "sha256": "89f7022e5a2f3f6014f880620fd70fde44f2e390465df43035423a4bdd8f117b"
+    },
+    {
+      "path": "tests/test_trace_semantics.py",
+      "bytes": 3154,
+      "sha256": "d22b6959f7feaaef8640863bb77bb521745fac48517fff1d52c1533c62657369"
+    },
+    {
+      "path": "tests/test_training_replay.py",
+      "bytes": 11389,
+      "sha256": "804be007af663fdcfeae536e1baa2f5f9618757c2a2cae42920b9f9a6959de34"
+    }
+  ]
+}

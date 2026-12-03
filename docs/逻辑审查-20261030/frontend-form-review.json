@@ -1,0 +1,34 @@
+{
+  "scope": "isolated real React forms with mocked API; no filesystem data import",
+  "evidence": [
+    {
+      "id": "FE-04",
+      "finding": "comma-separated class field cannot be typed normally",
+      "reproduced": true,
+      "keys": "0,1,2",
+      "display": "12",
+      "parameters": {
+        "mode": "per_class",
+        "classes": [
+          12
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "FE-05",
+      "finding": "successful dataset import is uploaded again when follow-up binding refresh fails",
+      "reproduced": true,
+      "postRequests": 2,
+      "importedIds": [
+        "dataset-5",
+        "dataset-6"
+      ],
+      "expected": "retry metadata/binding without creating a second imported dataset"
+    }
+  ]
+}

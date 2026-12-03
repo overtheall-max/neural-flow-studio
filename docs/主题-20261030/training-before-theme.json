@@ -1,0 +1,2245 @@
+{
+  "run": {
+    "run_id": "1053ce4f6eda499a90e591772e8ba9be",
+    "project_id": "83047ae6692f4ce583085342d32d9e1d",
+    "created_at": "2026-10-30T06:38:23.690267+00:00",
+    "updated_at": "2026-10-30T06:39:04.491412+00:00",
+    "status": "running",
+    "mode": "train",
+    "recording": false,
+    "settings": {
+      "epochs": 500,
+      "batch_size": 32,
+      "learning_rate": 0.003,
+      "seed": 42,
+      "device": "cpu",
+      "training_replay": false,
+      "record_trace": false,
+      "save_model": true
+    },
+    "graph": {
+      "format_version": "0.2",
+      "nodes": [
+        {
+          "id": "input",
+          "type": "input",
+          "name": "数据入口",
+          "parameters": {
+            "train_dataset": "30e160ee4ce342628bcafe4a70a01762",
+            "validation_dataset": "5a98ce8a7e9946d7bc52a1ee4f6e87ba",
+            "test_dataset": "9473f39d24714738943127553a64289c",
+            "run_dataset": "9473f39d24714738943127553a64289c"
+          },
+          "position": {
+            "x": 40,
+            "y": 360
+          }
+        },
+        {
+          "id": "normalize",
+          "type": "normalize",
+          "name": "数据归一化",
+          "parameters": {
+            "method": "divide",
+            "divisor": 16
+          },
+          "position": {
+            "x": 280,
+            "y": 360
+          }
+        },
+        {
+          "id": "network",
+          "type": "network",
+          "name": "数字识别器",
+          "parameters": {
+            "task": "classification",
+            "architecture": [
+              {
+                "type": "flatten"
+              },
+              {
+                "type": "linear",
+                "out_features": 64
+              },
+              {
+                "type": "relu"
+              },
+              {
+                "type": "linear",
+                "out_features": "auto"
+              }
+            ]
+          },
+          "position": {
+            "x": 520,
+            "y": 360
+          }
+        },
+        {
+          "id": "classify_output",
+          "type": "route",
+          "name": "逐类别分发",
+          "parameters": {
+            "mode": "per_class",
+            "classes": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "expanded_from_output": "output",
+            "label_matching": "digit_string"
+          },
+          "position": {
+            "x": 780,
+            "y": 360
+          }
+        },
+        {
+          "id": "output_0",
+          "type": "output",
+          "name": "类别 0",
+          "parameters": {
+            "task": "classification",
+            "output_dir": "outputs",
+            "format": "jsonl",
+            "class_label": 0
+          },
+          "position": {
+            "x": 1050,
+            "y": 40
+          }
+        },
+        {
+          "id": "output_1",
+          "type": "output",
+          "name": "类别 1",
+          "parameters": {
+            "task": "classification",
+            "output_dir": "outputs",
+            "format": "jsonl",
+            "class_label": 1
+          },
+          "position": {
+            "x": 1050,
+            "y": 260
+          }
+        },
+        {
+          "id": "output_2",
+          "type": "output",
+          "name": "类别 2",
+          "parameters": {
+            "task": "classification",
+            "output_dir": "outputs",
+            "format": "jsonl",
+            "class_label": 2
+          },
+          "position": {
+            "x": 1050,
+            "y": 480
+          }
+        },
+        {
+          "id": "output_3",
+          "type": "output",
+          "name": "类别 3",
+          "parameters": {
+            "task": "classification",
+            "output_dir": "outputs",
+            "format": "jsonl",
+            "class_label": 3
+          },
+          "position": {
+            "x": 1050,
+            "y": 700
+          }
+        },
+        {
+          "id": "output_4",
+          "type": "output",
+          "name": "类别 4",
+          "parameters": {
+            "task": "classification",
+            "output_dir": "outputs",
+            "format": "jsonl",
+            "class_label": 4
+          },
+          "position": {
+            "x": 1050,
+            "y": 920
+          }
+        },
+        {
+          "id": "output_5",
+          "type": "output",
+          "name": "类别 5",
+          "parameters": {
+            "task": "classification",
+            "output_dir": "outputs",
+            "format": "jsonl",
+            "class_label": 5
+          },
+          "position": {
+            "x": 1300,
+            "y": 40
+          }
+        },
+        {
+          "id": "output_6",
+          "type": "output",
+          "name": "类别 6",
+          "parameters": {
+            "task": "classification",
+            "output_dir": "outputs",
+            "format": "jsonl",
+            "class_label": 6
+          },
+          "position": {
+            "x": 1300,
+            "y": 260
+          }
+        },
+        {
+          "id": "output_7",
+          "type": "output",
+          "name": "类别 7",
+          "parameters": {
+            "task": "classification",
+            "output_dir": "outputs",
+            "format": "jsonl",
+            "class_label": 7
+          },
+          "position": {
+            "x": 1300,
+            "y": 480
+          }
+        },
+        {
+          "id": "output_8",
+          "type": "output",
+          "name": "类别 8",
+          "parameters": {
+            "task": "classification",
+            "output_dir": "outputs",
+            "format": "jsonl",
+            "class_label": 8
+          },
+          "position": {
+            "x": 1300,
+            "y": 700
+          }
+        },
+        {
+          "id": "output_9",
+          "type": "output",
+          "name": "类别 9",
+          "parameters": {
+            "task": "classification",
+            "output_dir": "outputs",
+            "format": "jsonl",
+            "class_label": 9
+          },
+          "position": {
+            "x": 1300,
+            "y": 920
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1",
+          "source": "input",
+          "target": "normalize",
+          "source_port": "out",
+          "target_port": "in"
+        },
+        {
+          "id": "edge-2",
+          "source": "normalize",
+          "target": "network",
+          "source_port": "out",
+          "target_port": "in"
+        },
+        {
+          "id": "edge_classify_output",
+          "source": "network",
+          "target": "classify_output",
+          "source_port": "out",
+          "target_port": "in"
+        },
+        {
+          "id": "edge_output_0",
+          "source": "classify_output",
+          "target": "output_0",
+          "source_port": "class_0",
+          "target_port": "in"
+        },
+        {
+          "id": "edge_output_1",
+          "source": "classify_output",
+          "target": "output_1",
+          "source_port": "class_1",
+          "target_port": "in"
+        },
+        {
+          "id": "edge_output_2",
+          "source": "classify_output",
+          "target": "output_2",
+          "source_port": "class_2",
+          "target_port": "in"
+        },
+        {
+          "id": "edge_output_3",
+          "source": "classify_output",
+          "target": "output_3",
+          "source_port": "class_3",
+          "target_port": "in"
+        },
+        {
+          "id": "edge_output_4",
+          "source": "classify_output",
+          "target": "output_4",
+          "source_port": "class_4",
+          "target_port": "in"
+        },
+        {
+          "id": "edge_output_5",
+          "source": "classify_output",
+          "target": "output_5",
+          "source_port": "class_5",
+          "target_port": "in"
+        },
+        {
+          "id": "edge_output_6",
+          "source": "classify_output",
+          "target": "output_6",
+          "source_port": "class_6",
+          "target_port": "in"
+        },
+        {
+          "id": "edge_output_7",
+          "source": "classify_output",
+          "target": "output_7",
+          "source_port": "class_7",
+          "target_port": "in"
+        },
+        {
+          "id": "edge_output_8",
+          "source": "classify_output",
+          "target": "output_8",
+          "source_port": "class_8",
+          "target_port": "in"
+        },
+        {
+          "id": "edge_output_9",
+          "source": "classify_output",
+          "target": "output_9",
+          "source_port": "class_9",
+          "target_port": "in"
+        }
+      ]
+    },
+    "last_seq": 186636,
+    "recorded_count": 0,
+    "recording_boundaries": [
+      {
+        "effective_after_seq": 0,
+        "enabled": false,
+        "changed_at": "2026-10-30T06:38:23.690275+00:00"
+      }
+    ],
+    "result": null,
+    "error": null,
+    "metrics": {
+      "history": [
+        {
+          "phase": "train",
+          "epoch": 1,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 2.092016758918762,
+          "accuracy": 0.45625
+        },
+        {
+          "phase": "validation",
+          "epoch": 1,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 1.7948505258560181,
+          "accuracy": 0.81
+        },
+        {
+          "phase": "train",
+          "epoch": 2,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 1.4395563364028932,
+          "accuracy": 0.83125
+        },
+        {
+          "phase": "validation",
+          "epoch": 2,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 1.0731373691558839,
+          "accuracy": 0.895
+        },
+        {
+          "phase": "train",
+          "epoch": 3,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.82738694190979,
+          "accuracy": 0.88125
+        },
+        {
+          "phase": "validation",
+          "epoch": 3,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.6419731307029725,
+          "accuracy": 0.875
+        },
+        {
+          "phase": "train",
+          "epoch": 4,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.522809317111969,
+          "accuracy": 0.91
+        },
+        {
+          "phase": "validation",
+          "epoch": 4,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.46580814838409423,
+          "accuracy": 0.89
+        },
+        {
+          "phase": "train",
+          "epoch": 5,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.3678624427318573,
+          "accuracy": 0.9225
+        },
+        {
+          "phase": "validation",
+          "epoch": 5,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.3737266683578491,
+          "accuracy": 0.915
+        },
+        {
+          "phase": "train",
+          "epoch": 6,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.2878523933887482,
+          "accuracy": 0.93875
+        },
+        {
+          "phase": "validation",
+          "epoch": 6,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.3161952137947083,
+          "accuracy": 0.91
+        },
+        {
+          "phase": "train",
+          "epoch": 7,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.23961908489465714,
+          "accuracy": 0.94875
+        },
+        {
+          "phase": "validation",
+          "epoch": 7,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.295091392993927,
+          "accuracy": 0.93
+        },
+        {
+          "phase": "train",
+          "epoch": 8,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.20109067112207413,
+          "accuracy": 0.96
+        },
+        {
+          "phase": "validation",
+          "epoch": 8,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.2589888286590576,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 9,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.1721282085776329,
+          "accuracy": 0.97
+        },
+        {
+          "phase": "validation",
+          "epoch": 9,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.2591817808151245,
+          "accuracy": 0.93
+        },
+        {
+          "phase": "train",
+          "epoch": 10,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.15248238056898117,
+          "accuracy": 0.9725
+        },
+        {
+          "phase": "validation",
+          "epoch": 10,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.22343801498413085,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 11,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.13568466380238534,
+          "accuracy": 0.9775
+        },
+        {
+          "phase": "validation",
+          "epoch": 11,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.22067017436027528,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 12,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.12303364157676697,
+          "accuracy": 0.98
+        },
+        {
+          "phase": "validation",
+          "epoch": 12,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.20760108947753905,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 13,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.11251632213592529,
+          "accuracy": 0.9775
+        },
+        {
+          "phase": "validation",
+          "epoch": 13,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.21131834387779236,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 14,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.10490980491042137,
+          "accuracy": 0.97875
+        },
+        {
+          "phase": "validation",
+          "epoch": 14,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.20113730251789094,
+          "accuracy": 0.935
+        },
+        {
+          "phase": "train",
+          "epoch": 15,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.09289294138550758,
+          "accuracy": 0.985
+        },
+        {
+          "phase": "validation",
+          "epoch": 15,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.18754522264003753,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 16,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.08209239944815636,
+          "accuracy": 0.985
+        },
+        {
+          "phase": "validation",
+          "epoch": 16,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.18791283249855043,
+          "accuracy": 0.95
+        },
+        {
+          "phase": "train",
+          "epoch": 17,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.07714944832026958,
+          "accuracy": 0.9875
+        },
+        {
+          "phase": "validation",
+          "epoch": 17,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1835552680492401,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 18,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.07336584866046905,
+          "accuracy": 0.99125
+        },
+        {
+          "phase": "validation",
+          "epoch": 18,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.18552331924438475,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 19,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.06838006075471639,
+          "accuracy": 0.98875
+        },
+        {
+          "phase": "validation",
+          "epoch": 19,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1903916174173355,
+          "accuracy": 0.935
+        },
+        {
+          "phase": "train",
+          "epoch": 20,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.06217022161930799,
+          "accuracy": 0.98875
+        },
+        {
+          "phase": "validation",
+          "epoch": 20,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1649764758348465,
+          "accuracy": 0.955
+        },
+        {
+          "phase": "train",
+          "epoch": 21,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.05808887667953968,
+          "accuracy": 0.9925
+        },
+        {
+          "phase": "validation",
+          "epoch": 21,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.16677644491195678,
+          "accuracy": 0.955
+        },
+        {
+          "phase": "train",
+          "epoch": 22,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.05311524108052254,
+          "accuracy": 0.99125
+        },
+        {
+          "phase": "validation",
+          "epoch": 22,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1724190866947174,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 23,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.048675978295505046,
+          "accuracy": 0.995
+        },
+        {
+          "phase": "validation",
+          "epoch": 23,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.16790171682834626,
+          "accuracy": 0.95
+        },
+        {
+          "phase": "train",
+          "epoch": 24,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.04638486485928297,
+          "accuracy": 0.9975
+        },
+        {
+          "phase": "validation",
+          "epoch": 24,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.16407230228185654,
+          "accuracy": 0.95
+        },
+        {
+          "phase": "train",
+          "epoch": 25,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.04430464297533035,
+          "accuracy": 0.9975
+        },
+        {
+          "phase": "validation",
+          "epoch": 25,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1626197290420532,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 26,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.04199507288634777,
+          "accuracy": 0.99875
+        },
+        {
+          "phase": "validation",
+          "epoch": 26,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1666547667980194,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 27,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.03818162865936756,
+          "accuracy": 0.9975
+        },
+        {
+          "phase": "validation",
+          "epoch": 27,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15198172330856324,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 28,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.03753288168460131,
+          "accuracy": 0.99625
+        },
+        {
+          "phase": "validation",
+          "epoch": 28,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15313511967658996,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 29,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.0347742410376668,
+          "accuracy": 0.99875
+        },
+        {
+          "phase": "validation",
+          "epoch": 29,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.16659723937511445,
+          "accuracy": 0.935
+        },
+        {
+          "phase": "train",
+          "epoch": 30,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.03155540820211172,
+          "accuracy": 0.99875
+        },
+        {
+          "phase": "validation",
+          "epoch": 30,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15733445256948472,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 31,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.03072521273046732,
+          "accuracy": 0.99875
+        },
+        {
+          "phase": "validation",
+          "epoch": 31,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.14638294845819474,
+          "accuracy": 0.95
+        },
+        {
+          "phase": "train",
+          "epoch": 32,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.02855399690568447,
+          "accuracy": 0.99875
+        },
+        {
+          "phase": "validation",
+          "epoch": 32,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1549035856127739,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 33,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.026708628460764886,
+          "accuracy": 0.99875
+        },
+        {
+          "phase": "validation",
+          "epoch": 33,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15917011320590974,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 34,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.02531713983044028,
+          "accuracy": 0.99875
+        },
+        {
+          "phase": "validation",
+          "epoch": 34,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1547080847620964,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 35,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.02418462824076414,
+          "accuracy": 0.99875
+        },
+        {
+          "phase": "validation",
+          "epoch": 35,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15044337779283523,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 36,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.023456752337515353,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 36,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.14992120772600173,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 37,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.02253367181867361,
+          "accuracy": 0.99875
+        },
+        {
+          "phase": "validation",
+          "epoch": 37,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1494109308719635,
+          "accuracy": 0.95
+        },
+        {
+          "phase": "train",
+          "epoch": 38,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.020655034463852643,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 38,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.14923734843730926,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 39,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.02040144369006157,
+          "accuracy": 0.99875
+        },
+        {
+          "phase": "validation",
+          "epoch": 39,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15546562969684602,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 40,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.01867142481729388,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 40,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1557261684536934,
+          "accuracy": 0.935
+        },
+        {
+          "phase": "train",
+          "epoch": 41,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.018422498027794065,
+          "accuracy": 0.99875
+        },
+        {
+          "phase": "validation",
+          "epoch": 41,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.14218195497989655,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 42,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.017696594120934606,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 42,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15006258547306062,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 43,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.017375416699796916,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 43,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15317633062601088,
+          "accuracy": 0.935
+        },
+        {
+          "phase": "train",
+          "epoch": 44,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.015670610200613735,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 44,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.14461758911609648,
+          "accuracy": 0.935
+        },
+        {
+          "phase": "train",
+          "epoch": 45,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.014918408412486315,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 45,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.14921343863010406,
+          "accuracy": 0.935
+        },
+        {
+          "phase": "train",
+          "epoch": 46,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.013912311680614948,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 46,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15156495392322542,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 47,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.013948563719168305,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 47,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15392748177051543,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 48,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.01367316278629005,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 48,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1550990003347397,
+          "accuracy": 0.935
+        },
+        {
+          "phase": "train",
+          "epoch": 49,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.01357574887573719,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 49,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15266783863306047,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 50,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.012119513181969523,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 50,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.14763837039470673,
+          "accuracy": 0.935
+        },
+        {
+          "phase": "train",
+          "epoch": 51,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.01222335323691368,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 51,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.14542077884078025,
+          "accuracy": 0.935
+        },
+        {
+          "phase": "train",
+          "epoch": 52,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.011496402928605676,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 52,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1458634477853775,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 53,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.01091398099437356,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 53,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.14824885860085488,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 54,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.010837037898600101,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 54,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.16961157590150833,
+          "accuracy": 0.935
+        },
+        {
+          "phase": "train",
+          "epoch": 55,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.010886379228904843,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 55,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.14957134544849396,
+          "accuracy": 0.95
+        },
+        {
+          "phase": "train",
+          "epoch": 56,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.00948292198125273,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 56,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15088263392448426,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 57,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.008963495483621955,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 57,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15650078922510147,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 58,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.008649648651480674,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 58,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.14561788395047187,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 59,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.008284463081508875,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 59,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15555429220199585,
+          "accuracy": 0.935
+        },
+        {
+          "phase": "train",
+          "epoch": 60,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.008720866683870555,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 60,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1494072249531746,
+          "accuracy": 0.96
+        },
+        {
+          "phase": "train",
+          "epoch": 61,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.008407351477071643,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 61,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.16087061434984207,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 62,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.0076080928184092044,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 62,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15809883192181587,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 63,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.007297943679150194,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 63,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.14711825117468835,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 64,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.0070926159294322135,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 64,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15836685612797738,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 65,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.006844119736924768,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 65,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1508976164460182,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 66,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.006624680235981941,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 66,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15675512880086898,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 67,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.006380789685063064,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 67,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1571612186729908,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 68,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.006111194668337702,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 68,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15951547637581825,
+          "accuracy": 0.94
+        },
+        {
+          "phase": "train",
+          "epoch": 69,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.005961442608386278,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 69,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15039328932762147,
+          "accuracy": 0.955
+        },
+        {
+          "phase": "train",
+          "epoch": 70,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.005870701300445944,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 70,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1515348280966282,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 71,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.0056880542356520895,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 71,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15876508563756941,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 72,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.005677827778272331,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 72,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1602127295732498,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 73,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.005345041770488024,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 73,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1580847518146038,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 74,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.005547592928633094,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 74,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15156572833657264,
+          "accuracy": 0.95
+        },
+        {
+          "phase": "train",
+          "epoch": 75,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.005074946363456547,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 75,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1646855802834034,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 76,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.004989214101806283,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 76,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15859321177005767,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 77,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.004570582872256637,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 77,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15758097127079965,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 78,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.0047889356059022245,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 78,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1514729878306389,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 79,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.0048843854479491714,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 79,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15354829505085946,
+          "accuracy": 0.95
+        },
+        {
+          "phase": "train",
+          "epoch": 80,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.0044570238271262495,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 80,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1647706638276577,
+          "accuracy": 0.95
+        },
+        {
+          "phase": "train",
+          "epoch": 81,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.0042146742576733235,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 81,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.1640639653801918,
+          "accuracy": 0.945
+        },
+        {
+          "phase": "train",
+          "epoch": 82,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.003994262488558889,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 82,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15975941181182862,
+          "accuracy": 0.955
+        },
+        {
+          "phase": "train",
+          "epoch": 83,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.0038424859987571834,
+          "accuracy": 1.0
+        },
+        {
+          "phase": "validation",
+          "epoch": 83,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.15669114731252193,
+          "accuracy": 0.95
+        }
+      ],
+      "train": {
+        "phase": "train",
+        "epoch": 83,
+        "node_id": "network",
+        "samples": 800,
+        "labelled_samples": 800,
+        "loss": 0.0038424859987571834,
+        "accuracy": 1.0
+      },
+      "validation": {
+        "phase": "validation",
+        "epoch": 83,
+        "node_id": "network",
+        "samples": 200,
+        "labelled_samples": 200,
+        "loss": 0.15669114731252193,
+        "accuracy": 0.95
+      }
+    },
+    "node_stats": {
+      "input": {
+        "queue_depth": 0,
+        "active_samples": 0,
+        "processed_samples": 83256,
+        "mean_service_ms": 0.0122407822395011,
+        "p95_service_ms": 0.016659852917655368,
+        "last_service_ms": 0.010832998668774962,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 32,
+        "amortized_ms_per_sample": 0.0003385312083992176,
+        "p95_window_batches": 1024,
+        "display_node_id": "input"
+      },
+      "normalize": {
+        "queue_depth": 0,
+        "active_samples": 0,
+        "processed_samples": 83256,
+        "mean_service_ms": 0.007477488309034327,
+        "p95_service_ms": 0.011333848669892177,
+        "last_service_ms": 0.0061250029830262065,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 32,
+        "amortized_ms_per_sample": 0.00019140634321956895,
+        "p95_window_batches": 1024,
+        "display_node_id": "normalize"
+      },
+      "network": {
+        "queue_depth": 0,
+        "active_samples": 0,
+        "processed_samples": 83256,
+        "mean_service_ms": 0.24551001199317574,
+        "p95_service_ms": 0.4890661017270756,
+        "last_service_ms": 0.22141700173961,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 32,
+        "amortized_ms_per_sample": 0.006919281304362812,
+        "p95_window_batches": 1024,
+        "display_node_id": "network"
+      },
+      "classify_output": {
+        "queue_depth": 0,
+        "active_samples": 0,
+        "processed_samples": 83256,
+        "mean_service_ms": 0.05174430104732226,
+        "p95_service_ms": 0.06570619880221781,
+        "last_service_ms": 0.04725000326288864,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 32,
+        "amortized_ms_per_sample": 0.00147656260196527,
+        "p95_window_batches": 1024,
+        "display_node_id": "classify_output"
+      },
+      "output_0": {
+        "queue_depth": 0,
+        "active_samples": 0,
+        "processed_samples": 8240,
+        "mean_service_ms": 0.05027492685591248,
+        "p95_service_ms": 0.19126254883303737,
+        "last_service_ms": 0.0351249982486479,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 3,
+        "amortized_ms_per_sample": 0.0117083327495493,
+        "p95_window_batches": 1024,
+        "output_summary": {
+          "node_id": "output_0",
+          "task": "classification",
+          "class_label": 0,
+          "path": "outputs/1053ce4f6eda499a90e591772e8ba9be/35d197f55971feae/train-epoch-84.jsonl",
+          "phase": "train",
+          "epoch": 84,
+          "count": 26,
+          "labelled_count": 26,
+          "correct_count": 26,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "unscored_count": 0,
+          "accuracy": 1.0
+        },
+        "display_node_id": "output_0"
+      },
+      "output_1": {
+        "queue_depth": 0,
+        "active_samples": 0,
+        "processed_samples": 8198,
+        "mean_service_ms": 0.04276462168654853,
+        "p95_service_ms": 0.15983759694790917,
+        "last_service_ms": 0.02958300319733098,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 3,
+        "amortized_ms_per_sample": 0.009861001065776994,
+        "p95_window_batches": 1024,
+        "output_summary": {
+          "node_id": "output_1",
+          "task": "classification",
+          "class_label": 1,
+          "path": "outputs/1053ce4f6eda499a90e591772e8ba9be/d8c675a41ff88f6c/train-epoch-84.jsonl",
+          "phase": "train",
+          "epoch": 84,
+          "count": 28,
+          "labelled_count": 28,
+          "correct_count": 28,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "unscored_count": 0,
+          "accuracy": 1.0
+        },
+        "display_node_id": "output_1"
+      },
+      "output_2": {
+        "queue_depth": 0,
+        "active_samples": 0,
+        "processed_samples": 8261,
+        "mean_service_ms": 0.040579537502101935,
+        "p95_service_ms": 0.14937754858692615,
+        "last_service_ms": 0.022207997972145677,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 2,
+        "amortized_ms_per_sample": 0.011103998986072838,
+        "p95_window_batches": 1024,
+        "output_summary": {
+          "node_id": "output_2",
+          "task": "classification",
+          "class_label": 2,
+          "path": "outputs/1053ce4f6eda499a90e591772e8ba9be/59270bc072d53e4b/train-epoch-84.jsonl",
+          "phase": "train",
+          "epoch": 84,
+          "count": 21,
+          "labelled_count": 21,
+          "correct_count": 21,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "unscored_count": 0,
+          "accuracy": 1.0
+        },
+        "display_node_id": "output_2"
+      },
+      "output_3": {
+        "queue_depth": 0,
+        "active_samples": 0,
+        "processed_samples": 8161,
+        "mean_service_ms": 0.04297511109812818,
+        "p95_service_ms": 0.1480705464928178,
+        "last_service_ms": 0.03554199793143198,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 4,
+        "amortized_ms_per_sample": 0.008885499482857995,
+        "p95_window_batches": 1024,
+        "output_summary": {
+          "node_id": "output_3",
+          "task": "classification",
+          "class_label": 3,
+          "path": "outputs/1053ce4f6eda499a90e591772e8ba9be/128385b2fb901946/train-epoch-84.jsonl",
+          "phase": "train",
+          "epoch": 84,
+          "count": 29,
+          "labelled_count": 29,
+          "correct_count": 29,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "unscored_count": 0,
+          "accuracy": 1.0
+        },
+        "display_node_id": "output_3"
+      },
+      "output_4": {
+        "queue_depth": 0,
+        "active_samples": 0,
+        "processed_samples": 8461,
+        "mean_service_ms": 0.044110900593399595,
+        "p95_service_ms": 0.14836074842605737,
+        "last_service_ms": 0.019958002667408437,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 2,
+        "amortized_ms_per_sample": 0.009979001333704218,
+        "p95_window_batches": 1024,
+        "output_summary": {
+          "node_id": "output_4",
+          "task": "classification",
+          "class_label": 4,
+          "path": "outputs/1053ce4f6eda499a90e591772e8ba9be/9d98f5e2a92ba39d/train-epoch-84.jsonl",
+          "phase": "train",
+          "epoch": 84,
+          "count": 24,
+          "labelled_count": 24,
+          "correct_count": 24,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "unscored_count": 0,
+          "accuracy": 1.0
+        },
+        "display_node_id": "output_4"
+      },
+      "output_5": {
+        "queue_depth": 0,
+        "active_samples": 0,
+        "processed_samples": 8559,
+        "mean_service_ms": 0.04080336114114018,
+        "p95_service_ms": 0.14048924749658903,
+        "last_service_ms": 0.02691699774004519,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 3,
+        "amortized_ms_per_sample": 0.008972332580015063,
+        "p95_window_batches": 1024,
+        "output_summary": {
+          "node_id": "output_5",
+          "task": "classification",
+          "class_label": 5,
+          "path": "outputs/1053ce4f6eda499a90e591772e8ba9be/d5b0004d74100d1a/train-epoch-84.jsonl",
+          "phase": "train",
+          "epoch": 84,
+          "count": 29,
+          "labelled_count": 29,
+          "correct_count": 29,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "unscored_count": 0,
+          "accuracy": 1.0
+        },
+        "display_node_id": "output_5"
+      },
+      "output_6": {
+        "queue_depth": 0,
+        "active_samples": 0,
+        "processed_samples": 8487,
+        "mean_service_ms": 0.04001204020501651,
+        "p95_service_ms": 0.14312500461528543,
+        "last_service_ms": 0.06316600047284737,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 8,
+        "amortized_ms_per_sample": 0.007895750059105922,
+        "p95_window_batches": 1024,
+        "output_summary": {
+          "node_id": "output_6",
+          "task": "classification",
+          "class_label": 6,
+          "path": "outputs/1053ce4f6eda499a90e591772e8ba9be/f1a7a08c20afec1a/train-epoch-84.jsonl",
+          "phase": "train",
+          "epoch": 84,
+          "count": 28,
+          "labelled_count": 28,
+          "correct_count": 28,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "unscored_count": 0,
+          "accuracy": 1.0
+        },
+        "display_node_id": "output_6"
+      },
+      "output_7": {
+        "queue_depth": 0,
+        "active_samples": 1,
+        "processed_samples": 8314,
+        "mean_service_ms": 0.039874847548604785,
+        "p95_service_ms": 0.13462499919114634,
+        "last_service_ms": 0.030415998480748385,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 3,
+        "amortized_ms_per_sample": 0.010138666160249462,
+        "p95_window_batches": 1024,
+        "output_summary": {
+          "node_id": "output_7",
+          "task": "classification",
+          "class_label": 7,
+          "path": "outputs/1053ce4f6eda499a90e591772e8ba9be/83e2af8d2593b9e5/train-epoch-84.jsonl",
+          "phase": "train",
+          "epoch": 84,
+          "count": 25,
+          "labelled_count": 25,
+          "correct_count": 25,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "unscored_count": 0,
+          "accuracy": 1.0
+        },
+        "display_node_id": "output_7"
+      },
+      "output_8": {
+        "queue_depth": 3,
+        "active_samples": 0,
+        "processed_samples": 7968,
+        "mean_service_ms": 0.039304325444314496,
+        "p95_service_ms": 0.13560895022237668,
+        "last_service_ms": 0.029916998755652457,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 3,
+        "amortized_ms_per_sample": 0.00997233291855082,
+        "p95_window_batches": 1024,
+        "output_summary": {
+          "node_id": "output_8",
+          "task": "classification",
+          "class_label": 8,
+          "path": "outputs/1053ce4f6eda499a90e591772e8ba9be/b4e9eb5e98904bb3/train-epoch-84.jsonl",
+          "phase": "train",
+          "epoch": 84,
+          "count": 16,
+          "labelled_count": 16,
+          "correct_count": 16,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "unscored_count": 0,
+          "accuracy": 1.0
+        },
+        "display_node_id": "output_8"
+      },
+      "output_9": {
+        "queue_depth": 3,
+        "active_samples": 0,
+        "processed_samples": 8600,
+        "mean_service_ms": 0.04108236391141285,
+        "p95_service_ms": 0.15194194820651313,
+        "last_service_ms": 0.05691600381396711,
+        "timing_scope": "batch",
+        "queue_semantics": "arrived_input_samples_not_consumed",
+        "execution_model": "synchronous_topological_batches",
+        "last_batch_size": 7,
+        "amortized_ms_per_sample": 0.008130857687709587,
+        "p95_window_batches": 1024,
+        "output_summary": {
+          "node_id": "output_9",
+          "task": "classification",
+          "class_label": 9,
+          "path": "outputs/1053ce4f6eda499a90e591772e8ba9be/e778f351d2f44b21/train-epoch-84.jsonl",
+          "phase": "train",
+          "epoch": 84,
+          "count": 23,
+          "labelled_count": 23,
+          "correct_count": 23,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "unscored_count": 0,
+          "accuracy": 1.0
+        },
+        "display_node_id": "output_9"
+      }
+    },
+    "control_requested": null,
+    "warnings": []
+  },
+  "project_hashes": {
+    "project.json": "9f825b0e25d732c987e75f1d5a971cde21b1938363db77a4b0bfac3004341505"
+  }
+}

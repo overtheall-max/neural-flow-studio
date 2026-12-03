@@ -1,0 +1,15 @@
+{
+  "method": "Merge by classname/name; later targeted result supersedes earlier result. Not a single fresh full-suite run.",
+  "sources": [
+    "docs/分类输出-20261030/backend-tests.xml",
+    "docs/通用分类-20261030/independent-pytest.xml",
+    "docs/通用分类-20261030/independent-extra.xml",
+    "docs/通用分类-20261030/independent-final-boundaries.xml",
+    "docs/分类输出-20261030/final-targeted-tests.xml"
+  ],
+  "counts": {
+    "passed": 146,
+    "failed": 0,
+    "skipped": 0
+  }
+}

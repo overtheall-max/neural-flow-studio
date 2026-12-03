@@ -1,0 +1,46 @@
+{
+  "python": "/opt/anaconda3/bin/python",
+  "python_version": "3.13.5",
+  "arch": "arm64",
+  "sandbox": "unrestricted capability probe",
+  "hw.model": {
+    "exit_code": 0,
+    "value": "Mac16,5",
+    "error": ""
+  },
+  "machdep.cpu.brand_string": {
+    "exit_code": 0,
+    "value": "Apple M4 Max",
+    "error": ""
+  },
+  "hw.memsize": {
+    "exit_code": 0,
+    "value": "68719476736",
+    "error": ""
+  },
+  "sysctl.proc_translated": {
+    "exit_code": 0,
+    "value": "0",
+    "error": ""
+  },
+  "torch": {
+    "version": "2.10.0.dev20251105",
+    "path": "/opt/anaconda3/lib/python3.13/site-packages/torch/__init__.py"
+  },
+  "mps": {
+    "is_built": true,
+    "is_available": true,
+    "probe": {
+      "status": "passed",
+      "checks": [
+        "forward",
+        "backward",
+        "3 Adam steps",
+        "save",
+        "reload",
+        "prediction consistency"
+      ],
+      "loss": 2.086387872695923
+    }
+  }
+}

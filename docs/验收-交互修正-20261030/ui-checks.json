@@ -1,0 +1,51 @@
+{
+  "scope": "isolated real app server localhost:8767",
+  "checks": [
+    {
+      "name": "click_module_selects_only",
+      "result": "passed",
+      "evidence": "数字识别器 selected class exists; .modal count 0"
+    },
+    {
+      "name": "gear_opens_settings",
+      "result": "passed",
+      "evidence": "数字识别器设置 button opens 网络结构/学习任务/层编辑 dialog"
+    },
+    {
+      "name": "old_project_add_0_to_9_preserves_original",
+      "result": "passed"
+    },
+    {
+      "name": "training_replay_off_recording_on",
+      "result": "passed",
+      "sample_events": 0,
+      "all_events_paged": true
+    },
+    {
+      "name": "class_output_truth_and_wrong_filter",
+      "result": "passed",
+      "class_0": {
+        "total": 22,
+        "correct": 19,
+        "incorrect": 3,
+        "wrong_truths": [
+          9,
+          9,
+          3
+        ],
+        "prediction": 0
+      }
+    },
+    {
+      "name": "training_replay_on_animates_real_samples",
+      "result": "passed",
+      "transfers": 6000,
+      "visible_individuals": 38
+    },
+    {
+      "name": "installed_native_app_click_and_gear",
+      "result": "passed",
+      "version": "0.3.1"
+    }
+  ]
+}

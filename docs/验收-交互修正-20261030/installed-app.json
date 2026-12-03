@@ -1,0 +1,14 @@
+{
+  "app": "/Applications/Neural Flow Studio.app",
+  "version": "0.3.1",
+  "codesign_verified": true,
+  "user_data_modified": false,
+  "atomic_replacement": true,
+  "installed_backend_matches_tested_binary": true,
+  "installed_frontend_matches_tested_build": true,
+  "native_launch_verified": true,
+  "previous_projects_visible": true,
+  "native_single_click_selects_only": true,
+  "native_gear_opens_settings": true,
+  "native_original_project_opened_without_edits": true
+}

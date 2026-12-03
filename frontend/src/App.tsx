@@ -1,0 +1,37 @@
+import {useCallback,useEffect,useRef,useState} from 'react';
+import {api,errorText,post,projectPath} from './api';
+import {Modal} from './Modal';
+import {Workspace} from './Workspace';
+import {useTheme} from './ThemeProvider';
+import {THEMES} from './themeStore';
+import type {Definition,Project,ProjectSummary} from './types';
+
+export default function App(){
+ const {theme,iconUrl}=useTheme();
+ const [projects,setProjects]=useState<ProjectSummary[]>([]);
+ const [catalog,setCatalog]=useState<Definition[]>([]);
+ const [project,setProject]=useState<Project|null>(null);
+ const [loading,setLoading]=useState(true);
+ const [busy,setBusy]=useState(false);
+ const [error,setError]=useState('');
+ const [newModal,setNewModal]=useState(false);
+ const [template,setTemplate]=useState('blank');
+ const [name,setName]=useState('我的神经网络');
+ const importInput=useRef<HTMLInputElement>(null);
+ const refreshCatalog=useCallback(async()=>{const result=await api<{modules:Definition[]}>('/api/catalog');setCatalog(result.modules);return result.modules;},[]);
+ const refreshProjects=useCallback(async()=>{const result=await api<{projects:ProjectSummary[]}>('/api/projects');setProjects(result.projects);},[]);
+ useEffect(()=>{let cancelled=false;(async()=>{try{const [ps,cs]=await Promise.all([api<{projects:ProjectSummary[]}>('/api/projects'),api<{modules:Definition[]}>('/api/catalog')]);if(!cancelled){setProjects(ps.projects);setCatalog(cs.modules);}}catch(e){if(!cancelled)setError(errorText(e));}finally{if(!cancelled)setLoading(false);}})();return()=>{cancelled=true;};},[]);
+ useEffect(()=>{if(project||!window.neuralDesktop)return;return window.neuralDesktop.onPrepareClose(async()=>busy?{ok:false,error:'项目正在创建或导入，请等待完成后再退出。'}:{ok:true});},[project,busy]);
+ async function open(id:string){setBusy(true);setError('');try{setProject(await api<Project>(projectPath(id)));}catch(e){setError(errorText(e));}finally{setBusy(false);}}
+ async function create(){setBusy(true);setError('');try{const p=await post<Project>('/api/projects',{name:name.trim()||'未命名项目',template});setProject(p);setNewModal(false);await refreshProjects();}catch(e){setError(errorText(e));}finally{setBusy(false);}}
+ async function importProject(file?:File){if(!file)return;setBusy(true);setError('');try{const body=new FormData();body.append('file',file);const p=await api<Project>('/api/projects/import',{method:'POST',body});setProject(p);await refreshProjects();}catch(e){setError(errorText(e));}finally{setBusy(false);if(importInput.current)importInput.current.value='';}}
+ if(project)return <Workspace key={project.id} project={project} catalog={catalog} onCatalogRefresh={refreshCatalog} onMetadata={setProject} onHome={async()=>{setProject(null);await refreshProjects();}}/>;
+ return <div className="home-shell"><header className="home-header"><div className="brand">{theme==='original'?<span className="brand-mark"><i/><i/><i/></span>:<span className="brand-mark"><img src={iconUrl} alt="" width="36" height="38"/></span>}<div><h1>{THEMES[theme].name}</h1><p>NEURAL FLOW STUDIO</p></div><span className="version-badge">0.3.4</span></div><span className="local-badge"><i/>本机项目 · 独立数据空间</span></header>
+  <main className="home-main"><section className="home-hero"><div><span className="eyebrow">从一条数据的旅程开始</span><h2>构建，训练，<br/><em>看见每一次判断。</em></h2><p>在画布连接模块，用真实数据训练神经网络。<br/>保存项目，复用模块，沿着样本轨迹检查结果。</p><div className="home-actions"><button className="primary" disabled={busy||loading} onClick={()=>setNewModal(true)}>＋ 新建项目</button><button disabled={busy} onClick={()=>importInput.current?.click()}>打开项目文件</button><input ref={importInput} hidden type="file" accept=".nfproject,.zip" onChange={e=>void importProject(e.target.files?.[0])}/></div></div><div className="hero-diagram" aria-hidden="true"><svg viewBox="0 0 460 250"><defs><linearGradient id="hero-line"><stop stopColor="#7ad9b4"/><stop offset="1" stopColor="#7b9cdb"/></linearGradient></defs><path d="M85 125H170M250 125C290 125 280 65 340 65M250 125C290 125 280 185 340 185" stroke="url(#hero-line)" strokeWidth="2" fill="none"/><rect x="20" y="88" width="80" height="74" rx="12" fill="#1b2b3d" stroke="#4e6e82"/><rect x="170" y="75" width="90" height="100" rx="14" fill="#183a35" stroke="#78c9ad"/><rect x="340" y="35" width="90" height="60" rx="11" fill="#1c2d41" stroke="#537195"/><rect x="340" y="155" width="90" height="60" rx="11" fill="#292b3f" stroke="#737497"/>{[100,125,150].flatMap((y,i)=>[194,235].map((x,j)=><circle key={i+'-'+j} cx={x} cy={y} r="5" fill="#9ce4be"/>))}<path d="M199 100l31 25m-31 25 31-25m-31 0 31-25m-31 25 31 25" stroke="#6cab98" strokeWidth="1.3"/><circle cx="130" cy="125" r="6" fill="#9ae6bd"/><circle cx="307" cy="75" r="5" fill="#b7cef3"/><text x="60" y="132" textAnchor="middle" fill="#b7c9d9" fontSize="13">输入</text><text x="385" y="71" textAnchor="middle" fill="#b7c9d9" fontSize="13">类别 A</text><text x="385" y="191" textAnchor="middle" fill="#c9c3e0" fontSize="13">类别 B</text></svg><span>模块 → 真实计算 → 样本轨迹</span></div></section>
+  {error&&<div className="form-error home-error" role="alert">{error}<small>{window.neuralDesktop?'可从“文件”菜单重新启动本地服务，或查看日志。':'请确认工作台后端已经启动。启动方式见压缩包中的说明。'}</small></div>}
+  <section className="projects-section"><div className="section-heading"><div><h2>最近项目</h2><p>数据、输出与中间文件按项目独立保存。</p></div><button className="text-button" disabled={busy} onClick={()=>void refreshProjects().catch(e=>setError(errorText(e)))}>刷新列表 ↻</button></div>
+   {loading?<div className="empty-projects">正在读取本机项目…</div>:projects.length?<div className="project-grid">{projects.map(p=><button className="project-card" disabled={busy} key={p.id} onClick={()=>void open(p.id)}><div className="project-card-top"><span className="project-card-icon">⌘</span><span>{p.active_model_run_id?'已保存模型状态':'项目'}</span></div><h3>{p.name}</h3><p>{typeof p.node_count==='number'?p.node_count+' 个模块 · ':''}独立工作目录</p><footer><time>{new Date(p.updated_at||p.created_at||'').toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</time><strong>打开画布 ↗</strong></footer></button>)}</div>:<div className="empty-projects"><span>◇</span><h3>从第一个项目开始</h3><p>可以建立空白项目，也可以载入手写数字或数值回归示例。</p><button onClick={()=>setNewModal(true)}>新建项目</button></div>}
+  </section><footer className="home-footer"><span>只有实际执行产生的事件，才会出现在样本轨迹中。</span><span>项目导入格式 .nfproject</span></footer></main>
+  {newModal&&<Modal title="新建项目" onClose={()=>setNewModal(false)} busy={busy} wide><div className="modal-body"><label>项目名称<input autoFocus value={name} disabled={busy} onChange={e=>setName(e.target.value)} placeholder="为这个项目起个名字"/></label><div className="template-grid">{[{id:'blank',symbol:'＋',title:'空白项目',desc:'输入、网络、输出已就位，由你选择数据与结构。'},{id:'digits',symbol:'▦',title:'手写数字',desc:'真实 8×8 手写数字，独立训练、验证和测试数据。'},{id:'regression',symbol:'∿',title:'数值回归',desc:'明确标记的合成数值数据，练习回归训练与预测。'}].map(t=><button key={t.id} disabled={busy} className={'template-card '+(template===t.id?'chosen':'')} onClick={()=>{setTemplate(t.id);if(name==='我的神经网络'||name==='手写数字实验'||name==='数值回归实验')setName(t.id==='digits'?'手写数字实验':t.id==='regression'?'数值回归实验':'我的神经网络');}}><span>{t.symbol}</span><strong>{t.title}</strong><small>{t.desc}</small></button>)}</div>{error&&<p className="form-error">{error}</p>}</div><footer><button disabled={busy} onClick={()=>setNewModal(false)}>取消</button><button className="primary" disabled={busy} onClick={()=>void create()}>{busy?'正在创建项目…':'创建并进入画布'}</button></footer></Modal>}
+ </div>;
+}

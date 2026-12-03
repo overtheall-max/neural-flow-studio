@@ -1,0 +1,15 @@
+{
+  "app_locations": [
+    "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/release/mac-arm64/Neural Flow Studio.app",
+    "/Applications/Neural Flow Studio.app",
+    "/tmp/neural-flow-dmg-verify/Neural Flow Studio.app"
+  ],
+  "regular_files_and_symlinks": 3035,
+  "source_installed_image_equal": true,
+  "dmg": "release/Neural-Flow-Studio-0.2.0-arm64.dmg",
+  "dmg_bytes": 281001122,
+  "dmg_sha256": "daa54dbc914f383038e4a0673eb1ad54bdf930291d9b9250e7b1652a345f4a1b",
+  "hdiutil_verify": "passed",
+  "codesign_verify_deep_strict": "passed",
+  "signing": "ad-hoc; no Developer ID or notarization"
+}

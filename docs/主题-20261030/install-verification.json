@@ -1,0 +1,21 @@
+{
+  "installed_version_before": "0.3.1",
+  "project_hashes_before": {
+    "projects/b45b4392180a4a25a02f0007f1fc0200/project.json": "3eb3b9c1970ba10198a81ccb7400a5fb68de22c55336a8415b0a37726f63fe96",
+    "projects/62f4a2f7fa0546c8879c59c5fffcba5f/project.json": "7548ca555e9ed9affe63e3bbf6965fa3a97042e9881a1ddd71a92843afa2aa09"
+  },
+  "rollback_app": "/private/tmp/Neural Flow Studio-before-0.3.3.app",
+  "status": "installed_and_launched",
+  "installed_version_after": "0.3.3",
+  "project_files_unchanged": true,
+  "native_version_visible": "0.3.3",
+  "native_theme_visible": "nightlords",
+  "native_preference": {
+    "version": 1,
+    "theme": "nightlords"
+  },
+  "restart_check": "not performed: user actively controlling application",
+  "dock_visual_check": "not performed",
+  "screenshot": "11-installed-0.3.3.png",
+  "rollback_app_removed_after_success": true
+}

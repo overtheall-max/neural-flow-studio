@@ -1,0 +1,37 @@
+✔ manual JSON keeps noncontiguous numbers and literal string classes (1.2565ms)
+✔ manual array rejects ambiguous input, unsupported values and duplicates before request (0.209667ms)
+✔ route edits keep old class-to-edge mapping and submit new typed classes separately (0.179625ms)
+✔ mode and matching edits preserve old labels for backend reconciliation (0.062791ms)
+✔ automatic mode never sends a stale manual class override (0.066ms)
+✔ shared route port labels use actual values, never fixed digits or index labels (0.070333ms)
+✔ semantic signatures detect binding, class and mode changes but not card movement (0.293417ms)
+✔ prepared graph keeps latest presentation and adds only server-generated structure (0.128625ms)
+✔ new route inherits actual resolution source and output cards navigate to their route (0.132041ms)
+✔ workspace keeps preflight, frozen-history and stale-response guards without global expansion entry (0.554583ms)
+✔ first preparation accepts a summary rename but keeps a concurrent user rename (0.084166ms)
+✔ initial compatibility fits newly added nodes once without refitting subsequent edits (0.160167ms)
+✔ saved-model projects initially show run mode, and active recovery aligns classification mode (0.153417ms)
+✔ original is the default and only registered theme IDs are accepted (2.96875ms)
+✔ browser restores and persists independently from project data (0.165084ms)
+✔ invalid or unavailable browser storage preserves usable original theme (0.082875ms)
+✔ native authority overrides stale local preference and persists menu updates (1.857958ms)
+✔ a stale native startup response cannot undo a newer menu theme (0.605834ms)
+✔ a stale write acknowledgement cannot undo a newer native event (0.317041ms)
+✔ failed native writes retain current theme and expose retryable error (0.363125ms)
+✔ disconnect/reconnect ignores old requests (React StrictMode lifecycle) (0.2955ms)
+✔ native read failure may use browser fallback, but later native event wins (0.668875ms)
+✔ a fresh renderer after port/restart change reads the same native preference (0.424666ms)
+✔ requires real emission AND arrival and never guesses a missing route (0.777791ms)
+✔ same sample follows actual routed port only, causally after first arrival (0.726708ms)
+✔ every independent individual is retained with overlapping visible movement (0.838375ms)
+✔ distinct input ports and combined parent identities are preserved (0.068084ms)
+✔ a delayed packet arrival is still displayed instead of landing behind the playhead (0.066041ms)
+✔ capsule public ports support real broadcast without duplicate entry drawings (0.067625ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.503334

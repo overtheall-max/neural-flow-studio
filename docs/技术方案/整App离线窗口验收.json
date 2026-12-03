@@ -1,0 +1,263 @@
+{
+  "started_at": "2026-10-30T02:02:06.835Z",
+  "scope": "Installed App cold start and real GUI training while physical Wi-Fi is disabled",
+  "app": "/Applications/Neural Flow Studio.app/Contents/MacOS/Neural Flow Studio",
+  "named_test_prefix": "离线整App验收-20261030",
+  "projects": [
+    {
+      "id": "501db87c5d5043b9b8fc24685f6f9d3a",
+      "name": "离线整App验收-20261030-本地数据",
+      "template": "digits",
+      "role": "本地数据"
+    }
+  ],
+  "runs": [
+    {
+      "project_id": "501db87c5d5043b9b8fc24685f6f9d3a",
+      "run_id": "2887ec95096d446a9132f157986e3a97",
+      "kind": "digits-ui",
+      "settings": {
+        "epochs": 3,
+        "batch_size": 64,
+        "learning_rate": 0.01,
+        "device": "cpu",
+        "record_trace": true
+      }
+    }
+  ],
+  "modules": [],
+  "checks": [
+    {
+      "name": "installed_app_home",
+      "status": "passed",
+      "time": "2026-10-30T02:02:07.469Z",
+      "url": "http://127.0.0.1:63249/",
+      "runtime": {
+        "isPackaged": true,
+        "version": "0.2.0",
+        "appPath": "/Applications/Neural Flow Studio.app/Contents/Resources/app.asar",
+        "exe": "/Applications/Neural Flow Studio.app/Contents/MacOS/Neural Flow Studio",
+        "userData": "/Users/burningwithmydream/Library/Application Support/Neural Flow Studio",
+        "logs": "/Users/burningwithmydream/Library/Logs/Neural Flow Studio",
+        "windows": 1
+      }
+    },
+    {
+      "name": "create_本地数据",
+      "status": "passed",
+      "time": "2026-10-30T02:02:08.354Z",
+      "project_id": "501db87c5d5043b9b8fc24685f6f9d3a",
+      "template": "digits"
+    },
+    {
+      "name": "real_digits_training",
+      "status": "passed",
+      "time": "2026-10-30T02:02:11.909Z",
+      "project_id": "501db87c5d5043b9b8fc24685f6f9d3a",
+      "run_id": "2887ec95096d446a9132f157986e3a97",
+      "metrics": {
+        "train": {
+          "phase": "train",
+          "epoch": 3,
+          "node_id": "network",
+          "samples": 800,
+          "labelled_samples": 800,
+          "loss": 0.38791640996932986,
+          "accuracy": 0.915
+        },
+        "validation": {
+          "phase": "validation",
+          "epoch": 3,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.34699793338775636,
+          "accuracy": 0.91
+        },
+        "test": {
+          "phase": "test",
+          "epoch": 3,
+          "node_id": "network",
+          "samples": 200,
+          "labelled_samples": 200,
+          "loss": 0.3835547649860382,
+          "accuracy": 0.875
+        },
+        "history": [
+          {
+            "phase": "train",
+            "epoch": 1,
+            "node_id": "network",
+            "samples": 800,
+            "labelled_samples": 800,
+            "loss": 1.8939949703216552,
+            "accuracy": 0.51125
+          },
+          {
+            "phase": "validation",
+            "epoch": 1,
+            "node_id": "network",
+            "samples": 200,
+            "labelled_samples": 200,
+            "loss": 1.2669005680084229,
+            "accuracy": 0.845
+          },
+          {
+            "phase": "train",
+            "epoch": 2,
+            "node_id": "network",
+            "samples": 800,
+            "labelled_samples": 800,
+            "loss": 0.8468726718425751,
+            "accuracy": 0.8625
+          },
+          {
+            "phase": "validation",
+            "epoch": 2,
+            "node_id": "network",
+            "samples": 200,
+            "labelled_samples": 200,
+            "loss": 0.5091035532951355,
+            "accuracy": 0.915
+          },
+          {
+            "phase": "train",
+            "epoch": 3,
+            "node_id": "network",
+            "samples": 800,
+            "labelled_samples": 800,
+            "loss": 0.38791640996932986,
+            "accuracy": 0.915
+          },
+          {
+            "phase": "validation",
+            "epoch": 3,
+            "node_id": "network",
+            "samples": 200,
+            "labelled_samples": 200,
+            "loss": 0.34699793338775636,
+            "accuracy": 0.91
+          },
+          {
+            "phase": "test",
+            "epoch": 3,
+            "node_id": "network",
+            "samples": 200,
+            "labelled_samples": 200,
+            "loss": 0.3835547649860382,
+            "accuracy": 0.875
+          }
+        ]
+      },
+      "visible_metrics": "验证 · 第 2 轮\nLoss 0.5091\n准确率 91.50%\n训练 · 第 3 轮\nLoss 0.3879\n准确率 91.50%\n验证 · 第 3 轮\nLoss 0.3470\n准确率 91.00%\n测试 · 第 3 轮\nLoss 0.3836\n准确率 87.50%",
+      "saved_model": true
+    },
+    {
+      "name": "trace_playback_advances",
+      "status": "passed",
+      "time": "2026-10-30T02:02:13.101Z",
+      "progress": [
+        "-1",
+        "0",
+        "1"
+      ],
+      "visible_rows": 240
+    },
+    {
+      "name": "normal_quit_releases_service",
+      "status": "passed",
+      "time": "2026-10-30T02:02:13.724Z",
+      "electron_pid": 42659,
+      "origin": "http://127.0.0.1:63249",
+      "port_closed": true,
+      "owned_processes_before": [
+        {
+          "pid": 42659,
+          "ppid": 42656,
+          "pgid": 42659,
+          "command": "/Applications/Neural Flow Studio.app/Contents/MacOS/Neural Flow Studio --inspect=0 --remote-debugging-port=0"
+        },
+        {
+          "pid": 42665,
+          "ppid": 42659,
+          "pgid": 42665,
+          "command": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/neural-studio-backend --serve --home /Users/burningwithmydream/Library/Application Support/Neural Flow Studio/studio --frontend /Applications/Neural Flow Studio.app/Contents/Resources/frontend/dist --instance d348e414-e9c8-4bf7-bce4-2c0398e1a46b"
+        }
+      ],
+      "surviving_owned_processes": []
+    }
+  ],
+  "screenshots": [
+    "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/qa/offline-window/01-home.png",
+    "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/qa/offline-window/03-digits-metrics.png",
+    "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/qa/offline-window/04-trace-playback.png"
+  ],
+  "native_dialogs": [],
+  "console_errors": [],
+  "app_errors": [],
+  "evidence_limits": [],
+  "changes": "Only named QA projects are created. No product code edits.",
+  "initial_origin": "http://127.0.0.1:63249",
+  "electron_pid": 42659,
+  "runtime": {
+    "isPackaged": true,
+    "version": "0.2.0",
+    "appPath": "/Applications/Neural Flow Studio.app/Contents/Resources/app.asar",
+    "exe": "/Applications/Neural Flow Studio.app/Contents/MacOS/Neural Flow Studio",
+    "userData": "/Users/burningwithmydream/Library/Application Support/Neural Flow Studio",
+    "logs": "/Users/burningwithmydream/Library/Logs/Neural Flow Studio",
+    "windows": 1
+  },
+  "initial_processes": [
+    {
+      "pid": 42659,
+      "ppid": 42656,
+      "pgid": 42659,
+      "command": "/Applications/Neural Flow Studio.app/Contents/MacOS/Neural Flow Studio --inspect=0 --remote-debugging-port=0"
+    },
+    {
+      "pid": 42660,
+      "ppid": 42659,
+      "pgid": 42659,
+      "command": "/Applications/Neural Flow Studio.app/Contents/Frameworks/Neural Flow Studio Helper.app/Contents/MacOS/Neural Flow Studio Helper --type=gpu-process --user-data-dir=/Users/burningwithmydream/Library/Application Support/Neural Flow Studio --gpu-preferences=WAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAADAAAAAEAAAAAAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --shared-files --field-trial-handle=1718379636,r,12049408157805959538,10721045925380041916,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,13379317657470544607,1172932054328087334,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=30"
+    },
+    {
+      "pid": 42661,
+      "ppid": 42659,
+      "pgid": 42659,
+      "command": "/Applications/Neural Flow Studio.app/Contents/Frameworks/Neural Flow Studio Helper.app/Contents/MacOS/Neural Flow Studio Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=network --user-data-dir=/Users/burningwithmydream/Library/Application Support/Neural Flow Studio --shared-files --field-trial-handle=1718379636,r,12049408157805959538,10721045925380041916,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,13379317657470544607,1172932054328087334,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=41"
+    },
+    {
+      "pid": 42665,
+      "ppid": 42659,
+      "pgid": 42665,
+      "command": "/Applications/Neural Flow Studio.app/Contents/Resources/backend-runtime/neural-studio-backend --serve --home /Users/burningwithmydream/Library/Application Support/Neural Flow Studio/studio --frontend /Applications/Neural Flow Studio.app/Contents/Resources/frontend/dist --instance d348e414-e9c8-4bf7-bce4-2c0398e1a46b"
+    },
+    {
+      "pid": 42667,
+      "ppid": 42659,
+      "pgid": 42659,
+      "command": "/Applications/Neural Flow Studio.app/Contents/Frameworks/Neural Flow Studio Helper (Renderer).app/Contents/MacOS/Neural Flow Studio Helper (Renderer) --type=renderer --user-data-dir=/Users/burningwithmydream/Library/Application Support/Neural Flow Studio --app-path=/Applications/Neural Flow Studio.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=0 --lang=zh-CN --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=5 --launch-time-ticks=40328627789 --shared-files --field-trial-handle=1718379636,r,12049408157805959538,10721045925380041916,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,13379317657470544607,1172932054328087334,4 --trace-process-track-uuid=3190708990997080739 --seatbelt-client=69"
+    }
+  ],
+  "security": {
+    "allowRunningInsecureContent": false,
+    "contextIsolation": true,
+    "disableDialogs": false,
+    "disablePopups": false,
+    "enableBlinkFeatures": "",
+    "experimentalFeatures": false,
+    "javascript": true,
+    "nodeIntegration": false,
+    "nodeIntegrationInSubFrames": false,
+    "nodeIntegrationInWorker": false,
+    "safeDialogs": false,
+    "safeDialogsMessage": "",
+    "sandbox": true,
+    "webSecurity": true,
+    "webviewTag": false
+  },
+  "cleaned_project_id": "501db87c5d5043b9b8fc24685f6f9d3a",
+  "status": "passed",
+  "completed_at": "2026-10-30T02:02:13.727Z"
+}

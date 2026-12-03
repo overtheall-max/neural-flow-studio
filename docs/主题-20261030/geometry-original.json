@@ -1,0 +1,155 @@
+[
+  {
+    "cls": "game-topbar",
+    "height": 60,
+    "id": null,
+    "tag": "HEADER",
+    "width": 1280,
+    "x": 0,
+    "y": 0
+  },
+  {
+    "cls": "react-flow__viewport xyflow__viewport react-flow__container",
+    "height": 293.165283203125,
+    "id": null,
+    "tag": "DIV",
+    "width": 502.5582885742187,
+    "x": 168.28216552734375,
+    "y": 90.80751037597656
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 64.77462768554688,
+    "id": "input",
+    "tag": "DIV",
+    "width": 83.52479553222656,
+    "x": 187.4746551513672,
+    "y": 263.5399169921875
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 44.1427001953125,
+    "id": "normalize",
+    "tag": "DIV",
+    "width": 83.52481079101562,
+    "x": 302.62957763671875,
+    "y": 263.5399169921875
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 44.1427001953125,
+    "id": "network",
+    "tag": "DIV",
+    "width": 83.52481079101562,
+    "x": 417.7845153808594,
+    "y": 263.5399169921875
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 152.1004638671875,
+    "id": "classify_output",
+    "tag": "DIV",
+    "width": 83.52484130859375,
+    "x": 542.53564453125,
+    "y": 263.5399169921875
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 88.7652587890625,
+    "id": "output_0",
+    "tag": "DIV",
+    "width": 83.52484130859375,
+    "x": 672.0849609375,
+    "y": 110
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 88.7652587890625,
+    "id": "output_1",
+    "tag": "DIV",
+    "width": 83.52484130859375,
+    "x": 672.0849609375,
+    "y": 215.5586853027344
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 88.7652587890625,
+    "id": "output_2",
+    "tag": "DIV",
+    "width": 83.52484130859375,
+    "x": 672.0849609375,
+    "y": 321.11737060546875
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 88.76522827148438,
+    "id": "output_3",
+    "tag": "DIV",
+    "width": 83.52484130859375,
+    "x": 672.0849609375,
+    "y": 426.6760559082031
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 88.7652587890625,
+    "id": "output_4",
+    "tag": "DIV",
+    "width": 83.52484130859375,
+    "x": 672.0849609375,
+    "y": 532.2347412109375
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 88.7652587890625,
+    "id": "output_5",
+    "tag": "DIV",
+    "width": 83.52484130859375,
+    "x": 792.0380249023438,
+    "y": 110
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 88.7652587890625,
+    "id": "output_6",
+    "tag": "DIV",
+    "width": 83.52484130859375,
+    "x": 792.0380249023438,
+    "y": 215.5586853027344
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 88.7652587890625,
+    "id": "output_7",
+    "tag": "DIV",
+    "width": 83.52484130859375,
+    "x": 792.0380249023438,
+    "y": 321.11737060546875
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 88.76522827148438,
+    "id": "output_8",
+    "tag": "DIV",
+    "width": 83.52484130859375,
+    "x": 792.0380249023438,
+    "y": 426.6760559082031
+  },
+  {
+    "cls": "react-flow__node react-flow__node-module nopan selectable draggable",
+    "height": 88.7652587890625,
+    "id": "output_9",
+    "tag": "DIV",
+    "width": 83.52484130859375,
+    "x": 792.0380249023438,
+    "y": 532.2347412109375
+  },
+  {
+    "cls": "game-bottom-bar",
+    "height": 49,
+    "id": null,
+    "tag": "FOOTER",
+    "width": 1280,
+    "x": 0,
+    "y": 671
+  }
+]

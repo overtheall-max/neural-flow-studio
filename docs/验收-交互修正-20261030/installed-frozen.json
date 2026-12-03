@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "scope": "frozen HTTP and real worker",
+  "checks": [
+    {
+      "name": "version_default_and_ten_outputs",
+      "passed": true
+    },
+    {
+      "name": "training_replay_false",
+      "passed": true,
+      "event_count": 2736,
+      "sample_events": 0,
+      "test_count": 200,
+      "correct": 144
+    },
+    {
+      "name": "training_replay_true",
+      "passed": true,
+      "event_count": 15936,
+      "sample_events": 13200,
+      "test_count": 200,
+      "correct": 144
+    },
+    {
+      "name": "replay_does_not_change_predictions",
+      "passed": true
+    },
+    {
+      "name": "run_mode_still_traces_real_class_ports",
+      "passed": true
+    }
+  ],
+  "executable_sha256": "e4d302f54d09ac5f7da9c1fbfd387a594731a9bbd04ccb01cb963f5560f90f6d",
+  "created_projects": [
+    {
+      "id": "c8e15ae627d74015b21263d6493b1e38",
+      "name": "桌面验收 cpu 606c35b3 十路回放验收",
+      "template": "digits"
+    }
+  ],
+  "created_modules": [],
+  "service_exit": 0,
+  "forced_cleanup": false
+}

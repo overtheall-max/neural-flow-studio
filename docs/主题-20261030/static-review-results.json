@@ -1,0 +1,213 @@
+{
+  "checked_at": "2026-10-30T06:40:06.709Z",
+  "scope": "Independent static/Node review only; no browser, App process, network or user-data interaction",
+  "baseline_at": "2026-10-30T06:26:29.511465+00:00",
+  "passed": 13,
+  "total": 13,
+  "results": [
+    {
+      "name": "Existing styles and responsive geometry remain byte-identical",
+      "pass": true,
+      "evidence": [
+        "frontend/src/style.css",
+        "frontend/src/game-workspace.css",
+        "frontend/src/ClassificationResults.css"
+      ]
+    },
+    {
+      "name": "Theme rules cannot match original and only paint existing elements",
+      "pass": true,
+      "evidence": {
+        "rules": 111,
+        "declarations": 239,
+        "exception": "Only new image fills existing brand box; no geometry changes to existing elements"
+      }
+    },
+    {
+      "name": "Canvas grid sizing is inherited; data pixels have no theme effects",
+      "pass": true,
+      "evidence": {
+        "canvasRules": 1,
+        "originalGridSize": "160px 160px",
+        "pixelEffects": "none added"
+      }
+    },
+    {
+      "name": "Flow geometry, pixel expressions, chart phase palette and timeline unchanged",
+      "pass": true,
+      "evidence": [
+        "frontend/src/FlowComponents.tsx",
+        "frontend/src/Charts.tsx",
+        "frontend/src/flowTimeline.ts"
+      ]
+    },
+    {
+      "name": "Workspace graph, dirty, save, training, recovery and API code unchanged",
+      "pass": true,
+      "evidence": [
+        "frontend/src/Workspace.tsx",
+        "frontend/src/api.ts",
+        "frontend/src/types.ts",
+        "frontend/src/ClassificationResults.tsx",
+        "frontend/src/TracePanel.tsx",
+        "frontend/src/DatasetDialog.tsx",
+        "frontend/src/CustomModuleDialog.tsx",
+        "frontend/src/Modal.tsx"
+      ]
+    },
+    {
+      "name": "All baseline backend modules and sidecar launcher unchanged",
+      "pass": true,
+      "evidence": {
+        "unchanged": [
+          "backend/neural_studio/catalog.py",
+          "backend/neural_studio/worker.py",
+          "backend/neural_studio/custom_modules.py",
+          "backend/neural_studio/classification.py",
+          "backend/neural_studio/registry.py",
+          "backend/neural_studio/graph.py",
+          "backend/neural_studio/api.py",
+          "backend/neural_studio/networks.py",
+          "backend/neural_studio/engine.py",
+          "backend/neural_studio/projects.py",
+          "backend/neural_studio/runs.py",
+          "backend/neural_studio/desktop_entry.py",
+          "backend/neural_studio/data.py",
+          "desktop/backend-process.cjs"
+        ],
+        "exception": "Release metadata only: __version__ 0.3.2 → 0.3.3"
+      }
+    },
+    {
+      "name": "App business logic preserved with stable project-only Workspace key",
+      "pass": true,
+      "evidence": {
+        "workspaceKey": "project.id",
+        "allowedChanges": "Theme hook, header label/icon only"
+      }
+    },
+    {
+      "name": "Existing training settings callbacks untouched; theme settings appended independently",
+      "pass": true,
+      "evidence": {
+        "projectSettings": "No theme field or settings patch callback",
+        "activeTraining": "Appearance selection is independent from locked training fields"
+      }
+    },
+    {
+      "name": "Root only adds persistent ThemeProvider without conditional remount",
+      "pass": true,
+      "evidence": {
+        "mount": "One stable ThemeProvider around App"
+      }
+    },
+    {
+      "name": "Desktop identity, data home and lifecycle unchanged outside appearance hooks",
+      "pass": true,
+      "evidence": {
+        "appIdentity": "Neural Flow Studio",
+        "themeFile": "Existing userData/theme.json",
+        "lifecycle": "Backend start/stop, shutdown/save and IPC origin checks unchanged"
+      }
+    },
+    {
+      "name": "Packaged identity and runtime resources remain unchanged",
+      "pass": true,
+      "evidence": {
+        "appId": "studio.neuralflow.desktop",
+        "extraResources": [
+          {
+            "from": "../build/backend/neural-studio-backend",
+            "to": "backend-runtime",
+            "filter": [
+              "**/*"
+            ]
+          },
+          {
+            "from": "../frontend/dist",
+            "to": "frontend/dist",
+            "filter": [
+              "**/*"
+            ]
+          }
+        ],
+        "addedFiles": [
+          "assets/themes/*.png",
+          "theme-manager.cjs"
+        ],
+        "versionChange": "0.3.2 → 0.3.3"
+      }
+    },
+    {
+      "name": "Preload existing operations unchanged; theme IPC uses fixed identifiers",
+      "pass": true,
+      "evidence": {
+        "channels": [
+          "studio:current-theme",
+          "studio:set-theme",
+          "studio:theme-changed"
+        ],
+        "existingOperations": "Byte-identical after removal of strictly added theme methods/listener"
+      }
+    },
+    {
+      "name": "Default theme and enum agree between renderer/native, unknown IDs rejected",
+      "pass": true,
+      "evidence": {
+        "default": "original",
+        "ids": [
+          "original",
+          "nightlords",
+          "thousandsons"
+        ],
+        "writes": "No writes: absent-file fake IO plus invalid ID rejection"
+      }
+    }
+  ],
+  "hashes": {
+    "frontend/src/App.tsx": "98115a110b3c4b87aecc73d0d5ddedc3eb16b3e5b6a7fd53eafd97ab3f9402cb",
+    "frontend/src/main.tsx": "dea4935238ca3ce7df26c00da54ddbdad2e545a94ca5baa3382e09b394b2190b",
+    "frontend/src/FlowComponents.tsx": "ef78f4fa8974d51fb13079936a5480aaf926b5c8a137df987d4872ca6cc0fb09",
+    "frontend/src/TracePanel.tsx": "4e980595907ddf3f507e29289608ff88de883eb2be14d6c2f89d2a2f280eba16",
+    "frontend/src/ClassificationResults.css": "91ce471642c330976be5f4db53ccbc85a3dd273162d100a178ed26048807b1d5",
+    "frontend/src/Charts.tsx": "5aa79ea2bd2e70c04d5b133f6e8e9e2b20c00502e4e5d1be3a0191a9f3750846",
+    "frontend/src/Inspector.tsx": "5ef0ee976e10ad98585027fd5b93c8749cbdb73afe786ea5e02328f5785ec4f3",
+    "frontend/src/ClassificationResults.tsx": "260eea7148793b59ca656f78baddf23b419381fce0604aca2cef6e31e5b90b4c",
+    "frontend/src/DatasetDialog.tsx": "8d0371f6589a6eb3e5faa416a2cc1fcf204087ce903504613dc1952c8dd5d0c2",
+    "frontend/src/api.ts": "62f13fb0cf9cb38d6963c961f9e53355e83fc1f85ea12aa912aa02f8ed941f66",
+    "frontend/src/CustomModuleDialog.tsx": "9d00123b3025a806a7afe7958709c9b34c04848e4f60f2b37c72f05ca7c11ef6",
+    "frontend/src/Workspace.tsx": "dac2e481b3198ff166dd1914c6407da476a93ec337470da99c79801e7a1692c4",
+    "frontend/src/types.ts": "eea7ea0f138d87e757879f2c9f7ae0583b25a70a64cd0db680af34b68585b287",
+    "frontend/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "frontend/src/style.css": "04ec738929c19555f71014032dc98cbb23abc5abc53fd689a8fd8072bfb85f4b",
+    "frontend/src/Modal.tsx": "95354480da0bb04eccb9b7d604b73b62d26c4a0cc7068d9465237390c08e3abe",
+    "frontend/src/flowTimeline.ts": "d20ed60c7cd623484126b35e19aeb87aaf01ca7294b5e28ac5bbb2ff7d775a01",
+    "frontend/src/game-workspace.css": "cd2992223b4547383ce525be54fa3147d94b72a70f4a2974774fe7c6ab1afe4e",
+    "frontend/src/desktop.d.ts": "7002e2383dd86e11bc4bc1a7a80a8466197b0c0f6a1dacf4c71288fefb85ac9f",
+    "desktop/main.cjs": "271df41e74dbd84e8ec0fd5f33bc492f4103ea1d6b22a4cfe6f79f394264944c",
+    "desktop/backend-process.cjs": "4be6ff4c7f852c9bd04402402ca3e385e221b360ad77957911ada35adef2e8b1",
+    "desktop/preload.cjs": "0390857442f18913674287128d67800f4a8c481ddfb27827ff5c206567608398",
+    "desktop/status.css": "5cedf937c34296cbbb2e087416fde1487c1b7be1981fa5392af99c32a445b8f0",
+    "desktop/status.html": "7b9b187521463938aae5e214c8ee9d1de3cf7c7ffff82d34d5c8b08ea5a9acdf",
+    "desktop/status.js": "b9f24bacc2669f9ecc8aa27e66e15b934de37113fee1a84518152392b0038c47",
+    "desktop/package.json": "984c820be5667f1125032edc4052d24094f2a29f5e906a8af29e545d2f793fd4",
+    "backend/neural_studio/catalog.py": "fc5159a1f61c947be1e39fb1cb1a5ae6d63b23cc796f6ee969f04791395358f8",
+    "backend/neural_studio/worker.py": "4fc798f16641335016196b1dbd3af6f501a356fa3b3dc34b5cce21e0a4b723db",
+    "backend/neural_studio/custom_modules.py": "17661ddaf21190b76f0dc73be075d182862058785e78b754321a30f2f649ec5c",
+    "backend/neural_studio/classification.py": "079eab57742a2837c9faa39afebbaebdbe002a475b655ac78a8185e6dcabf531",
+    "backend/neural_studio/registry.py": "7ad87a70addb345f23366a568384dacad15ea50843aeb6863eda2888e190c007",
+    "backend/neural_studio/graph.py": "bd4caa947905486f1a6b8fd1742f43427ece14394c3609d82a41844cb5460fb5",
+    "backend/neural_studio/__init__.py": "5cc8d7fb5f361894915fb48cc812a3d43a38c1ed6d695880f3bc32998adb3b3c",
+    "backend/neural_studio/api.py": "c1b5429daedc5780b27df0ff34496dc060e787f5a0227cf5f6b58b112f5d7c63",
+    "backend/neural_studio/networks.py": "46b01e03abf93486ec89bf11a4af88d69552a68eaa6426abcd7ee82304d2712d",
+    "backend/neural_studio/engine.py": "523417cb7de28c991a8b96119e08ee9362f8adf4cb87a3a0b860e33ef77eac17",
+    "backend/neural_studio/projects.py": "e884e48b399e77d1623b9aec4b14b17f63fd591b0c52fd0838331fe726666d3a",
+    "backend/neural_studio/runs.py": "473eafcfe0bec31bf1ba619aaae44fa8a14ed762db9988e21892120c87e441e6",
+    "backend/neural_studio/desktop_entry.py": "fb46c71adf539cf2ef1e67f14c52f0c28ca875ff3430980d45c344d276f8b419",
+    "backend/neural_studio/data.py": "6d823289e5a9d186ff9e8dcdc4cbf962dbea9421d19e8051e764a2b33f715d6e",
+    "frontend/src/theme.css": "2d12e704a4cc053e10334e098fb0e290362ba13b504f93f673a34ba2869c3db2",
+    "frontend/src/themeStore.ts": "48ba9f6e36cf8c75cb13fbccb20cf467fe4be9459f0affb494c27562f4b5f4ea",
+    "frontend/src/ThemeProvider.tsx": "b995722e2b265825b9ff6271e273f111bdea16e795b941a2f5a6899ef9317f23",
+    "desktop/theme-manager.cjs": "f11ed6d2ddc6ec62e63064fc31e2efa5ffd1548b647ed6cd838995b86fe6bb1e"
+  }
+}

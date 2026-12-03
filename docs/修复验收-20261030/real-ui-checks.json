@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "scope": "CUA against frozen 0.3.2 backend and built frontend in isolated temporary home; real API/worker, no mock API",
+  "native_app_validation": "pending: Mac is locked; existing installed 0.3.1 app still running",
+  "checks": [
+    {
+      "id": "01",
+      "name": "modal_backspace_keeps_background",
+      "nodes": 3,
+      "edges": 2,
+      "screenshot": "01-modal-safe.png"
+    },
+    {
+      "id": "02",
+      "name": "history_home_saves_draft",
+      "before": 14,
+      "edited": 15,
+      "home_and_reopened": 15,
+      "screenshot": "03-history-draft-saved.png"
+    },
+    {
+      "id": "05",
+      "name": "history_metadata_does_not_bypass_real_revision_conflict",
+      "local_revision": 3,
+      "remote_revision": 4,
+      "result": "409 dialog; remote version retained",
+      "screenshot": "07-save-conflict-protected.png"
+    },
+    {
+      "id": "06",
+      "name": "typed_class_draft_and_explicit_apply",
+      "typed": "0,1,2",
+      "draft_edges": 13,
+      "committed": "0, 1, 2",
+      "edges_after_explicit_apply": 6,
+      "screenshot": "02-class-draft-safe.png"
+    },
+    {
+      "id": "07",
+      "name": "show_all_restores_real_transits",
+      "before": 4800,
+      "sample": 4,
+      "restored": 4800,
+      "message": "已恢复该次运行的全部已取得轨迹。",
+      "screenshot": "04-all-trace-restored.png"
+    },
+    {
+      "id": "08",
+      "name": "active_training_history_exit_restores_controls",
+      "state": "paused",
+      "controls": [
+        "停止",
+        "继续计算",
+        "单步批次"
+      ],
+      "screenshot": "06-active-controls-restored.png"
+    },
+    {
+      "id": "11",
+      "name": "invalid_batch_rejected_by_check",
+      "batch_size": 2048,
+      "message": "batch_size 必须是 1 至 1024 的整数。",
+      "screenshot": "05-invalid-batch-blocked.png"
+    },
+    {
+      "id": "16",
+      "name": "conflict_keep_draft_then_confirm_reload",
+      "kept_name": "本地草稿-应保留",
+      "remote_loaded_name": "另一客户端的新版本",
+      "home_reached": true
+    }
+  ]
+}

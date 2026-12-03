@@ -1,0 +1,133 @@
+{
+  "scope": "real React Workspace in isolated browser with mocked API; no production app/data used",
+  "evidence": [
+    {
+      "id": "FE-01",
+      "regression_of": "dirty draft lost when returning home from historical view",
+      "passed": true,
+      "homeReached": true,
+      "putRequests": 1,
+      "serverName": "打开历史前的未保存草稿",
+      "expectedName": "打开历史前的未保存草稿"
+    },
+    {
+      "id": "FE-02",
+      "regression_of": "show all after full sample query retains only that sample",
+      "passed": true,
+      "transferCount": "2 次真实传输",
+      "filterValue": "",
+      "visibleSamples": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      "expectedSamples": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      "sampleQueries": 1
+    },
+    {
+      "id": "FE-03",
+      "regression_of": "exit historical view drops active run tracking and enables new run",
+      "passed": true,
+      "activeRunStillRunning": true,
+      "visibleStatus": "正在计算",
+      "stopEnabled": true,
+      "stopButtons": 1
+    },
+    {
+      "id": "FE-06",
+      "regression_of": "external file or plain text drop adds catalog item zero",
+      "passed": true,
+      "cases": [
+        {
+          "case": "external-file",
+          "before": 2,
+          "after": 2,
+          "nodeTypes": [
+            "input",
+            "output",
+            "input",
+            "output"
+          ]
+        },
+        {
+          "case": "plain-text",
+          "before": 2,
+          "after": 2,
+          "nodeTypes": [
+            "input",
+            "output",
+            "input",
+            "output"
+          ]
+        },
+        {
+          "case": "invalid-module",
+          "before": 2,
+          "after": 2,
+          "nodeTypes": [
+            "input",
+            "output",
+            "input",
+            "output"
+          ]
+        },
+        {
+          "case": "internal-library",
+          "before": 2,
+          "after": 3,
+          "nodeTypes": [
+            "input",
+            "output",
+            "output",
+            "input",
+            "output"
+          ]
+        }
+      ],
+      "scope": "synthetic DOM DragEvent on real Workspace; no physical drag and no real data import"
+    },
+    {
+      "id": "FE-07",
+      "passed": true,
+      "keptDraftAndFurtherEdits": true,
+      "escapePreservedDraft": true,
+      "explicitDiscardReload": true,
+      "homeReached": true,
+      "putRevisions": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "FE-08",
+      "passed": true,
+      "loadedRevision": 1,
+      "remoteRevision": 2,
+      "saveExpectedRevision": 1,
+      "serverNamePreserved": "另一处保存的名称",
+      "conflictRejected": true
+    },
+    {
+      "id": "MODAL",
+      "passed": true,
+      "deleteKeysPreservedNode": true,
+      "textEditingWorks": true,
+      "nestedEscapeOnlyTop": true,
+      "tabContained": true
+    },
+    {
+      "id": "METADATA-ONLY",
+      "passed": true,
+      "importRevision": 2,
+      "saveRevision": 2,
+      "bindingSaved": true
+    }
+  ]
+}

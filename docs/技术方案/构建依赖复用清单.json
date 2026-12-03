@@ -1,0 +1,428 @@
+{
+  "python": "3.13.5",
+  "architecture": "arm64",
+  "source_prefix": "/opt/anaconda3",
+  "target_venv": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv",
+  "root_requirements": [
+    "torch>=2.2,<3",
+    "numpy>=1.26,<3",
+    "Pillow>=10,<13",
+    "scikit-learn>=1.5,<2",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "python-multipart>=0.0.18,<1",
+    "PyInstaller>=6.22,<7",
+    "pytest>=8,<10",
+    "httpx>=0.27,<1",
+    "setuptools>=68"
+  ],
+  "selected_extras": {},
+  "distributions": [
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "source_site_packages": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages",
+      "action": "already_in_venv",
+      "copied_files": 0,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.5",
+      "source_site_packages": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages",
+      "action": "already_in_venv",
+      "copied_files": 0,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.6.0",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 10,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "anyio",
+      "version": "4.13.0",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 50,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "certifi",
+      "version": "2026.4.22",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 13,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "click",
+      "version": "8.3.3",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 23,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "fastapi",
+      "version": "0.162.0",
+      "source_site_packages": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages",
+      "action": "already_in_venv",
+      "copied_files": 0,
+      "outside_site_packages_skipped": [
+        "../../../bin/fastapi"
+      ],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "filelock",
+      "version": "3.29.0",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 20,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "fsspec",
+      "version": "2025.3.2",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 62,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 20,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 39,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 32,
+      "outside_site_packages_skipped": [
+        "../../../bin/httpx"
+      ],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "idna",
+      "version": "3.7",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 16,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "iniconfig",
+      "version": "1.1.1",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 11,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 34,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "joblib",
+      "version": "1.4.2",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 146,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "macholib",
+      "version": "1.16.4",
+      "source_site_packages": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages",
+      "action": "already_in_venv",
+      "copied_files": 0,
+      "outside_site_packages_skipped": [
+        "../../../bin/macho_dump",
+        "../../../bin/macho_find",
+        "../../../bin/macho_standalone"
+      ],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.2",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 14,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 95,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "networkx",
+      "version": "3.4.2",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 585,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "numpy",
+      "version": "2.1.3",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 819,
+      "outside_site_packages_skipped": [
+        "../../../bin/f2py",
+        "../../../bin/numpy-config"
+      ],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.1",
+      "source_site_packages": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages",
+      "action": "already_in_venv",
+      "copied_files": 0,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "packaging",
+      "version": "24.2",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 26,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "pillow",
+      "version": "10.4.0",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 134,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "pluggy",
+      "version": "1.5.0",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 17,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "pydantic",
+      "version": "2.10.3",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 112,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.27.1",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 12,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "source_site_packages": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages",
+      "action": "already_in_venv",
+      "copied_files": 0,
+      "outside_site_packages_skipped": [
+        "../../../bin/pyi-archive_viewer",
+        "../../../bin/pyi-bindepend",
+        "../../../bin/pyi-grab_version",
+        "../../../bin/pyi-makespec",
+        "../../../bin/pyi-set_version",
+        "../../../bin/pyinstaller"
+      ],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.9",
+      "source_site_packages": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages",
+      "action": "already_in_venv",
+      "copied_files": 0,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "pytest",
+      "version": "8.3.4",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 83,
+      "outside_site_packages_skipped": [
+        "../../../bin/py.test",
+        "../../../bin/pytest"
+      ],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.32",
+      "source_site_packages": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages",
+      "action": "already_in_venv",
+      "copied_files": 0,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.6.1",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 896,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "scipy",
+      "version": "1.15.3",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 1422,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "setuptools",
+      "version": "72.1.0",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 591,
+      "outside_site_packages_skipped": []
+    },
+    {
+      "name": "starlette",
+      "version": "0.50.0",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 40,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "sympy",
+      "version": "1.13.3",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 1557,
+      "outside_site_packages_skipped": [
+        "../../../bin/isympy",
+        "../../../share/man/man1/isympy.1"
+      ],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.5.0",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 8,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "torch",
+      "version": "2.10.0.dev20251105",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 12250,
+      "outside_site_packages_skipped": [
+        "../../../bin/torchfrtrace",
+        "../../../bin/torchrun"
+      ],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.15.0",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 6,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.4",
+      "source_site_packages": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/.build-venv/lib/python3.13/site-packages",
+      "action": "already_in_venv",
+      "copied_files": 0,
+      "outside_site_packages_skipped": [],
+      "missing_bytecode_skipped": 0
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.38.0",
+      "source_site_packages": "/opt/anaconda3/lib/python3.13/site-packages",
+      "action": "copy_distribution_files",
+      "copied_files": 47,
+      "outside_site_packages_skipped": [
+        "../../../bin/uvicorn"
+      ],
+      "missing_bytecode_skipped": 0
+    }
+  ],
+  "copied_file_count": 19190,
+  "copied_bytes": 531511170,
+  "excluded_unrelated_backports": [
+    "enum34",
+    "pathlib",
+    "typing"
+  ],
+  "native_libraries": "External native library references are collected and audited by the subsequent PyInstaller build.",
+  "system_site_packages": false
+}

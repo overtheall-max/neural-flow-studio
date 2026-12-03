@@ -1,0 +1,8 @@
+{
+  "bundle_version": "0.3.2",
+  "frontend_resource_mismatches": [],
+  "backend_sha256": "1a0f31c297186f31cc55e1d2c0546a94be092a733c1c80b690493e6fb749ec34",
+  "codesign_deep_strict": "passed",
+  "installed_app_replaced": false,
+  "reason": "Mac locked; cannot safely close existing native app and preserve any unsaved draft"
+}

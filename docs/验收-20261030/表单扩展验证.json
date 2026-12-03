@@ -1,0 +1,8 @@
+{
+  "scope": "isolated rendered frontend controls; no backend or filesystem writes",
+  "checks": [
+    "adapt task/adapter/threshold payload",
+    "instance config explicit apply + rejects array + default restore preserves resource value",
+    "module workdir remains a project instance parameter"
+  ]
+}

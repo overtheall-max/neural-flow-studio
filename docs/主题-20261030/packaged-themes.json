@@ -1,0 +1,20 @@
+{
+  "version": "0.3.3",
+  "icons": [
+    {
+      "id": "original",
+      "bytes": 638923,
+      "same": true
+    },
+    {
+      "id": "nightlords",
+      "bytes": 2626972,
+      "same": true
+    },
+    {
+      "id": "thousandsons",
+      "bytes": 3032930,
+      "same": true
+    }
+  ]
+}

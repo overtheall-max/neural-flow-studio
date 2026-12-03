@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "node_tests": 11,
+  "theme_tests": 7,
+  "existing_backend_process_tests": 4,
+  "icons": [
+    {
+      "id": "original",
+      "path": "desktop/assets/themes/original.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 638923
+    },
+    {
+      "id": "nightlords",
+      "path": "desktop/assets/themes/nightlords.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2626972
+    },
+    {
+      "id": "thousandsons",
+      "path": "desktop/assets/themes/thousandsons.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3032930
+    }
+  ],
+  "contract": "window.neuralDesktop.currentTheme / setTheme / onThemeChanged; ids original/nightlords/thousandsons",
+  "configuration": "userData/theme.json version=1; native authority, independent of studio/project data and dynamic backend origin",
+  "ipc": "Existing trusted main-frame IPC guard, strict three-value enum, no supplied file paths",
+  "native_surface": "Three radio menu choices, fixed title names, Dock icon from packaged theme assets; bundle/appId/userData identity unchanged",
+  "verification_boundary": "Pure Node temporary filesystem and Electron mocks; PNG header checked. No actual App, user configuration or GUI automation was used; native visual/packaged verification remains with main agent.",
+  "native_backgrounds": {
+    "original": "#101824",
+    "nightlords": "#080d19",
+    "thousandsons": "#0b1522"
+  },
+  "thousandsons_status_palette": {
+    "panel": "#152b3c",
+    "peacock": "#176e88",
+    "gold": "#c4a45c",
+    "cyan": "#69d5e5"
+  }
+}

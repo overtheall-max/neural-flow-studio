@@ -1,0 +1,179 @@
+The following is a diff from the previous accessibility tree for Window: "神经网络工作台 · Neural Flow Studio" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 4, 51-90, 102-285
++				51 container
++					52 按钮 保存并返回项目首页
++					53 container
++						54 文本栏 (settable) Description: 项目名称, Value: 手写数字演示（已训练）
++						55 文本 已保存
++					56 按钮 训练
++					57 按钮 运行
++					58 文本 等待执行
++					59 按钮 保存
++					60 按钮 检查
++					61 按钮 设置
++					62 按钮 记录 / 结果
++					63 开合三角标记 项目 ▾
++						64 文本 项目 ▾
++					65 container
++						66 container
++							67 container Edge from input to normalize
++							68 container Edge from network to output
++							69 container Edge from normalize to network
++							70 container
++								71 container 选择本项目的数据，并将每个样本作为单值、多特征向量或图片张量输入。
++									72 文本 数据入口
++									73 按钮 Description: 数据入口设置, Help: 模块设置
++								74 container
++									75 文本 输出
++								76 container
++									77 text —  ms
++								78 container 后端实测：等待 / 处理中
++									79 文本 0 / 0
++								80 文本 0
++							81 container
++								82 container 除以常数，或只用训练集拟合标准化状态。
++									83 文本 数据归一化
++									84 按钮 Description: 数据归一化设置, Help: 模块设置
++								85 container
++									86 文本 输入
++									87 文本 输出
++								88 container
++									89 text —  ms
++								90 container 后端实测：等待 / 处理中
++									91 文本 0 / 0
++							92 container
++								93 container 可编辑层结构的真实 PyTorch 网络，支持分类与回归。
++									94 文本 数字识别器
++									95 按钮 Description: 数字识别器设置, Help: 模块设置
++								96 container
++									97 文本 输入
++									98 文本 输出
++								99 container
++									100 text —  ms
++								101 container 后端实测：等待 / 处理中
++									102 文本 0 / 0
++							103 container
++								104 container 显示类别或数值，并写到本项目的输出目录。
++									105 文本 分类结果
++									106 按钮 Description: 分类结果设置, Help: 模块设置
++								107 container
++									108 文本 输入
++								109 container
++									110 text —  ms
++								111 container 后端实测：等待 / 处理中
++									112 文本 0 / 0
++								113 text 0 等待分类结果
++								114 按钮 查看结果
++						115 图像
++						116 container Control Panel
++							117 按钮 Zoom In
++								118 图像
++							119 按钮 Zoom Out
++								120 图像
++							121 按钮 Fit View
++								122 图像
++						123 link Description: React Flow attribution, Value: reactflow.dev/?utm_source=attribution
++					124 container 模块库
++						125 按钮 ▶ 训练
++							126 文本 ▶ 
++							127 文本 训练
++						128 文本栏 (settable) 搜索模块
++						129 container
++							130 按钮 Description: 添加数据入口, Help: 选择本项目的数据，并将每个样本作为单值、多特征向量或图片张量输入。 · 拖到画布或点击添加
++								131 container
++									132 文本 数据入口
++									133 container
++										134 文本 输出
++									135 container
++										136 text —  ms
++									137 container 后端实测：等待 / 处理中
++										138 文本 0 / 0
++									139 文本 0
++							140 按钮 Description: 添加组合输入, Help: 按样本身份组合独立来源，保留每路字段及来源；拼接或逐元素计算。 · 拖到画布或点击添加
++								141 container
++									142 文本 组合输入
++									143 container
++										144 文本 left
++										145 文本 right
++										146 文本 输出
++									147 container
++										148 text —  ms
++									149 container 后端实测：等待 / 处理中
++										150 文本 0 / 0
++							151 按钮 Description: 添加数值归一化, Help: 除以常数，或只用训练集拟合标准化状态。 · 拖到画布或点击添加
++								152 container
++									153 文本 数值归一化
++									154 container
++										155 文本 输入
++										156 文本 输出
++									157 container
++										158 text —  ms
++									159 container 后端实测：等待 / 处理中
++										160 文本 0 / 0
++							161 按钮 Description: 添加展平样本, Help: 把单个样本的多维数组变为向量，样本数量不变。 · 拖到画布或点击添加
++								162 container
++									163 文本 展平样本
++									164 container
++										165 文本 输入
++										166 文本 输出
++									167 container
++										168 text —  ms
++									169 container 后端实测：等待 / 处理中
++										170 文本 0 / 0
++							171 按钮 Description: 添加神经网络, Help: 可编辑层结构的真实 PyTorch 网络，支持分类与回归。 · 拖到画布或点击添加
++								172 container
++									173 文本 神经网络
++									174 container
++										175 文本 输入
++										176 文本 输出
++									177 container
++										178 text —  ms
++									179 container 后端实测：等待 / 处理中
++										180 文本 0 / 0
++							181 按钮 Description: 添加类别分流, Help: 按真实预测类别分流，可选择二分或每类一个独立出口。 · 拖到画布或点击添加
++								182 container
++									183 文本 类别分流
++									184 container
++										185 文本 输入
++										186 文本 匹配
++										187 文本 其他
++									188 container
++										189 text —  ms
++									190 container 后端实测：等待 / 处理中
++										191 文本 0 / 0
++							192 按钮 Description: 添加输出适配, Help: 显式转换数值、概率、类别或阈值结果，保留样本关联。 · 拖到画布或点击添加
++								193 container
++									194 文本 输出适配
++									195 container
++										196 文本 输入
++										197 文本 输出
++									198 container
++										199 text —  ms
++									200 container 后端实测：等待 / 处理中
++										201 文本 0 / 0
++							202 按钮 Description: 添加结果出口, Help: 显示类别或数值，并写到本项目的输出目录。 · 拖到画布或点击添加
++								203 container
++									204 文本 结果出口
++									205 container
++										206 文本 输入
++									207 container
++										208 text —  ms
++									209 container 后端实测：等待 / 处理中
++										210 文本 0 / 0
++									211 text 0 等待分类结果 查看结果
++						212 按钮 新建代码模块
++						213 按钮 导入模块
++						214 按钮 基础模块
++						215 按钮 自定义模块
++					216 按钮 (disabled) 播放数据动画
++					217 弹出式按钮 (disabled) Description: 数据动画速度, Value: ×1
++					218 滑块 (disabled) Description: 数据流回放位置, Value: 0, Secondary Actions: Increment, Decrement
++					219 container 所有匹配真实数据包的传输均保留在播放队列中
++						220 text 0  次真实传输
++					221 container 开始训练前选择；关闭时不生成训练、验证、测试的逐样本回放，指标和结果照常保留
++						222 复选框 Description: 训练回放, Value: 0
++						223 文本 训练回放
++					224 复选框 保存记录, Value: 1
++					225 文本 选择输入数据与模块结构，然后开始训练。
++					226 文本 播放速度 ≠ 计算耗时
+The focused UI element is 3 HTML 内容 神经网络工作台 · Neural Flow Studio, URL: 127.0.0.1:55192/

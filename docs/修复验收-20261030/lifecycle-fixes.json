@@ -1,0 +1,100 @@
+{
+  "verified_at": "2026-10-30T05:49:49.148638+00:00",
+  "scope": "当前源代码、真实API和独立worker、临时隔离项目；正式App/冻结验收由主控另行执行",
+  "audit_items": [
+    "09",
+    "11",
+    "12",
+    "13",
+    "14"
+  ],
+  "result": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 9.826
+  },
+  "test_cases": [
+    {
+      "name": "test_cancelled_results_are_indexed_before_terminal_status_and_survive_restart",
+      "seconds": 1.564,
+      "passed": true
+    },
+    {
+      "name": "test_legacy_cancelled_result_is_recovered_without_promoting_model",
+      "seconds": 0.002,
+      "passed": true
+    },
+    {
+      "name": "test_batch_size_rejected_consistently_before_worker_start",
+      "seconds": 0.019,
+      "passed": true
+    },
+    {
+      "name": "test_crash_trace_recovery_pages_every_durable_event_and_preserves_unrecorded_gap[886-3144]",
+      "seconds": 0.015,
+      "passed": true
+    },
+    {
+      "name": "test_crash_trace_recovery_pages_every_durable_event_and_preserves_unrecorded_gap[4000-4000]",
+      "seconds": 0.014,
+      "passed": true
+    },
+    {
+      "name": "test_many_class_capsule_trains_exports_imports_and_runs_all_ports[17]",
+      "seconds": 1.636,
+      "passed": true
+    },
+    {
+      "name": "test_many_class_capsule_trains_exports_imports_and_runs_all_ports[64]",
+      "seconds": 1.857,
+      "passed": true
+    },
+    {
+      "name": "test_module_boundary_limit_reports_quantity_without_claiming_bad_names",
+      "seconds": 0.001,
+      "passed": true
+    },
+    {
+      "name": "test_external_output_backup_is_self_contained_and_source_is_unchanged[jsonl]",
+      "seconds": 1.301,
+      "passed": true
+    },
+    {
+      "name": "test_external_output_backup_is_self_contained_and_source_is_unchanged[csv]",
+      "seconds": 1.245,
+      "passed": true
+    },
+    {
+      "name": "test_legacy_backup_marks_absent_external_history_and_never_reads_source_path",
+      "seconds": 0.637,
+      "passed": true
+    },
+    {
+      "name": "test_export_never_copies_another_projects_external_results",
+      "seconds": 1.261,
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "backend/neural_studio/runs.py": "473eafcfe0bec31bf1ba619aaae44fa8a14ed762db9988e21892120c87e441e6",
+    "backend/neural_studio/projects.py": "e884e48b399e77d1623b9aec4b14b17f63fd591b0c52fd0838331fe726666d3a",
+    "backend/neural_studio/registry.py": "7ad87a70addb345f23366a568384dacad15ea50843aeb6863eda2888e190c007",
+    "backend/neural_studio/custom_modules.py": "17661ddaf21190b76f0dc73be075d182862058785e78b754321a30f2f649ec5c",
+    "tests/test_audit_lifecycle_fixes.py": "201ca320af8ee0e1dcef78ce82677333f025e5626745ca5f7be6160ba8b58f57"
+  },
+  "contracts": {
+    "batch_size": [
+      1,
+      1024
+    ],
+    "module_ports": [
+      1,
+      64
+    ],
+    "new_backup": "Copy registered existing external output files into archive and rewrite output paths without changing source files.",
+    "legacy_backup": "Missing outputs are removed from readable outputs and described in unavailable_outputs; cross-project/original absolute paths stay inaccessible.",
+    "cancel": "Index flushed partial result before advertising cancelled; recover older null-result records on restart and archive import.",
+    "crash_history": "Rebuild recorded_count and durable tail sequence for interrupted histories; preserve known unrecorded tail and partial flag."
+  }
+}

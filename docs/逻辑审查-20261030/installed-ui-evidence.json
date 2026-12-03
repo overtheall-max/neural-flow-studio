@@ -1,0 +1,42 @@
+{
+  "scope": "Installed 0.3.1 frontend/backend, separate temporary home /private/tmp/neural-audit-20261030, CUA browser actions; not native Electron dialogs",
+  "modal_backspace": {
+    "before_nodes": 3,
+    "after_nodes": 2,
+    "deleted": "selected network and its two edges",
+    "focus_before_key": "background gear BUTTON",
+    "key": "BackSpace",
+    "after_modal": "模块设置 / 选择一个模块",
+    "saved_home_count": 2,
+    "screenshot": "02-modal-keyboard.png"
+  },
+  "history_loses_draft": {
+    "saved_nodes": 14,
+    "edited_nodes": 15,
+    "dirty": true,
+    "action": "open completed history, close modal, 保存并返回项目首页, reopen",
+    "reopened_nodes": 14,
+    "screenshot": "05-history-lost-draft.png"
+  },
+  "class_typing": {
+    "typed_sequentially": "0,1,2",
+    "actual_value": "12",
+    "edges_before": 13,
+    "edges_after": 3,
+    "screenshot": "06-class-editor.png"
+  },
+  "show_all": {
+    "before_transfers": 4800,
+    "sample": "3b998ab196f34a4886d43ac248c85710:digits-00008",
+    "queried_events": 11,
+    "queried_transfers": 4,
+    "after_clear_filter_transfers": 4,
+    "screenshot": "07-show-all-trace.png"
+  },
+  "batch_size": {
+    "value": 2048,
+    "validate_message": "检查通过，当前数据绑定与模块结构可执行。",
+    "after_start": "批次大小需要 1 到 1024 的整数。",
+    "screenshot": "08-batch-validation.png"
+  }
+}

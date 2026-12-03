@@ -1,0 +1,908 @@
+{
+  "started_at": "2026-10-29T16:03:16.046029+00:00",
+  "mode": "owned_sidecar",
+  "requested_device": "cpu",
+  "checks": [
+    {
+      "name": "instance_handshake_and_clean_environment_start",
+      "status": "passed",
+      "evidence": {
+        "command": [
+          "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/offline-acceptance/installed-backend-offline.sh",
+          "--serve",
+          "--home",
+          "/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/正式 App 离线环境 kx1i0liy/tmp/Neural Flow 验收 2hfs70zv/中文 空格项目数据",
+          "--frontend",
+          "/Applications/Neural Flow Studio.app/Contents/Resources/frontend/dist",
+          "--instance",
+          "45a4b4e1-fa4c-463d-91cb-8a8a15b0e0be"
+        ],
+        "pid": 12900,
+        "ready": {
+          "type": "ready",
+          "host": "127.0.0.1",
+          "port": 59682,
+          "instance_id": "45a4b4e1-fa4c-463d-91cb-8a8a15b0e0be",
+          "version": "0.2.0"
+        },
+        "returncode": null,
+        "forced_cleanup": false,
+        "stdout": [
+          "{\"type\": \"ready\", \"host\": \"127.0.0.1\", \"port\": 59682, \"instance_id\": \"45a4b4e1-fa4c-463d-91cb-8a8a15b0e0be\", \"version\": \"0.2.0\"}"
+        ],
+        "stderr_tail": [
+          "INFO: Started server process [12900]",
+          "INFO: Waiting for application startup.",
+          "INFO: Application startup complete."
+        ]
+      },
+      "elapsed_seconds": 0.387
+    },
+    {
+      "name": "frontend_same_origin_available",
+      "status": "passed",
+      "evidence": {
+        "html_bytes": 435,
+        "health": {
+          "status": "ok",
+          "version": "0.2.0",
+          "capabilities": [
+            "projects",
+            "train",
+            "run",
+            "trace",
+            "record",
+            "capsule",
+            "pause",
+            "step",
+            "cancel"
+          ]
+        }
+      },
+      "elapsed_seconds": 0.003
+    },
+    {
+      "name": "blank_project_blocks_unbound_training",
+      "status": "passed",
+      "evidence": {
+        "project_id": "ccb1328970ca4be09dc8c970c696f112",
+        "status": 422,
+        "validation_errors": [
+          {
+            "node_id": "input",
+            "field": "train_dataset",
+            "message": "训练数据地址未选择。"
+          },
+          {
+            "node_id": "input",
+            "field": "validation_dataset",
+            "message": "验证数据地址未选择。"
+          }
+        ],
+        "rejection": {
+          "detail": {
+            "valid": false,
+            "errors": [
+              {
+                "node_id": "input",
+                "field": "train_dataset",
+                "message": "训练数据地址未选择。"
+              },
+              {
+                "node_id": "input",
+                "field": "validation_dataset",
+                "message": "验证数据地址未选择。"
+              }
+            ],
+            "warnings": [],
+            "order": [
+              "input",
+              "network",
+              "output"
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 0.006
+    },
+    {
+      "name": "real_digits_training_and_trace",
+      "status": "passed",
+      "evidence": {
+        "project_id": "162d47499c12430995a32a503741477b",
+        "run_id": "3bded36c92dc4347a83087235eefd860",
+        "actual_device": "cpu",
+        "metrics": {
+          "train": {
+            "phase": "train",
+            "epoch": 4,
+            "node_id": "network",
+            "samples": 800,
+            "labelled_samples": 800,
+            "loss": 0.25497044205665587,
+            "accuracy": 0.9325
+          },
+          "validation": {
+            "phase": "validation",
+            "epoch": 4,
+            "node_id": "network",
+            "samples": 200,
+            "labelled_samples": 200,
+            "loss": 0.26572309136390687,
+            "accuracy": 0.915
+          },
+          "test": {
+            "phase": "test",
+            "epoch": 4,
+            "node_id": "network",
+            "samples": 200,
+            "labelled_samples": 200,
+            "loss": 0.3035552030801773,
+            "accuracy": 0.9
+          },
+          "history": [
+            {
+              "phase": "train",
+              "epoch": 1,
+              "node_id": "network",
+              "samples": 800,
+              "labelled_samples": 800,
+              "loss": 1.8939949703216552,
+              "accuracy": 0.51125
+            },
+            {
+              "phase": "validation",
+              "epoch": 1,
+              "node_id": "network",
+              "samples": 200,
+              "labelled_samples": 200,
+              "loss": 1.2669005680084229,
+              "accuracy": 0.845
+            },
+            {
+              "phase": "train",
+              "epoch": 2,
+              "node_id": "network",
+              "samples": 800,
+              "labelled_samples": 800,
+              "loss": 0.8468726718425751,
+              "accuracy": 0.8625
+            },
+            {
+              "phase": "validation",
+              "epoch": 2,
+              "node_id": "network",
+              "samples": 200,
+              "labelled_samples": 200,
+              "loss": 0.5091035532951355,
+              "accuracy": 0.915
+            },
+            {
+              "phase": "train",
+              "epoch": 3,
+              "node_id": "network",
+              "samples": 800,
+              "labelled_samples": 800,
+              "loss": 0.38791640996932986,
+              "accuracy": 0.915
+            },
+            {
+              "phase": "validation",
+              "epoch": 3,
+              "node_id": "network",
+              "samples": 200,
+              "labelled_samples": 200,
+              "loss": 0.34699793338775636,
+              "accuracy": 0.91
+            },
+            {
+              "phase": "train",
+              "epoch": 4,
+              "node_id": "network",
+              "samples": 800,
+              "labelled_samples": 800,
+              "loss": 0.25497044205665587,
+              "accuracy": 0.9325
+            },
+            {
+              "phase": "validation",
+              "epoch": 4,
+              "node_id": "network",
+              "samples": 200,
+              "labelled_samples": 200,
+              "loss": 0.26572309136390687,
+              "accuracy": 0.915
+            },
+            {
+              "phase": "test",
+              "epoch": 4,
+              "node_id": "network",
+              "samples": 200,
+              "labelled_samples": 200,
+              "loss": 0.3035552030801773,
+              "accuracy": 0.9
+            }
+          ]
+        },
+        "held_out_accuracy": 0.9,
+        "held_out_rows": 200,
+        "elapsed_ms": 1738.203208995401,
+        "event_count": 35052,
+        "event_types": {
+          "run_started": 1,
+          "node_stats": 864,
+          "node_started": 288,
+          "sample_emitted": 12600,
+          "node_finished": 288,
+          "sample_entered": 12600,
+          "sample_decided": 8400,
+          "epoch_metrics": 9,
+          "model_saved": 1,
+          "run_finished": 1
+        },
+        "first_event": {
+          "schema_version": "0.2",
+          "run_id": "3bded36c92dc4347a83087235eefd860",
+          "seq": 1,
+          "timestamp": "2026-10-29T16:03:17.811941+00:00",
+          "type": "run_started",
+          "mode": "train",
+          "phase": "train",
+          "epoch": 0,
+          "step": 0,
+          "details": {
+            "node_count": 4,
+            "mode": "train",
+            "queue_semantics": "arrived_not_consumed",
+            "timing_scope": "batch"
+          },
+          "recorded": true
+        },
+        "last_event": {
+          "schema_version": "0.2",
+          "run_id": "3bded36c92dc4347a83087235eefd860",
+          "seq": 35052,
+          "timestamp": "2026-10-29T16:03:19.550255+00:00",
+          "type": "run_finished",
+          "mode": "train",
+          "phase": "test",
+          "epoch": 4,
+          "step": 4,
+          "details": {
+            "elapsed_ms": 1738.203208995401,
+            "model_saved": true,
+            "sample_count": 800
+          },
+          "recorded": true
+        },
+        "saved_model_run_id": "3bded36c92dc4347a83087235eefd860"
+      },
+      "elapsed_seconds": 7.761
+    },
+    {
+      "name": "saved_model_reload_matches_predictions",
+      "status": "passed",
+      "evidence": {
+        "project_id": "162d47499c12430995a32a503741477b",
+        "run_id": "861deffd574c47ad8f8cfa4f6ae857cb",
+        "matched_predictions": 200,
+        "max_probability_difference": 0.0,
+        "actual_device": "cpu"
+      },
+      "elapsed_seconds": 1.052
+    },
+    {
+      "name": "nfproject_export_import_and_isolation",
+      "status": "passed",
+      "evidence": {
+        "source_project_id": "162d47499c12430995a32a503741477b",
+        "imported_project_id": "64ee81553efb48538fadfd191430cd49",
+        "archive_bytes": 3909217,
+        "archive_entries": 28,
+        "imported_run_id": "51d3b406f49c4744acc51656f24e8b4a",
+        "matched_predictions": 200,
+        "source_unchanged": true
+      },
+      "elapsed_seconds": 1.578
+    },
+    {
+      "name": "nfmodule_export_import_and_reuse",
+      "status": "passed",
+      "evidence": {
+        "module_id": "7fdbfa0bbe4b46a6bfecf3d09077c78b",
+        "imported_module_id": "547fd3a251c041bd8b44652b5e1c584e",
+        "reuse_project_id": "81716585127d4357a0bce62ceb7b20aa",
+        "run_id": "a035eab14da64bc2b00fc3a04cd156ea",
+        "archive_bytes": 20040,
+        "matched_predictions": 200,
+        "independent_dataset_identity": true,
+        "max_probability_difference": 0.0
+      },
+      "elapsed_seconds": 1.101
+    },
+    {
+      "name": "real_numeric_regression",
+      "status": "passed",
+      "evidence": {
+        "project_id": "5c10a7f98b874a74ae8386fe2a079ed2",
+        "run_id": "99677b4bbf0f4c27b76379bf74440bb9",
+        "actual_device": "cpu",
+        "metrics": {
+          "train": {
+            "phase": "train",
+            "epoch": 12,
+            "node_id": "network",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 0.00808516077697277,
+            "mae": 0.06705760584937201,
+            "rmse": 0.08991752392114502
+          },
+          "validation": {
+            "phase": "validation",
+            "epoch": 12,
+            "node_id": "network",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 0.007999344281852245,
+            "mae": 0.0658316307067871,
+            "rmse": 0.08943905115815078
+          },
+          "test": {
+            "phase": "test",
+            "epoch": 12,
+            "node_id": "network",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 0.007480737388134003,
+            "mae": 0.06468327713012695,
+            "rmse": 0.08649125510316097
+          },
+          "history": [
+            {
+              "phase": "train",
+              "epoch": 1,
+              "node_id": "network",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 4.412413747575548,
+              "mae": 1.7107007042566935,
+              "rmse": 2.100574655471504
+            },
+            {
+              "phase": "validation",
+              "epoch": 1,
+              "node_id": "network",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 4.088595182418823,
+              "mae": 1.7218057250976562,
+              "rmse": 2.022027470825616
+            },
+            {
+              "phase": "train",
+              "epoch": 2,
+              "node_id": "network",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 2.5611670356326632,
+              "mae": 1.3196965599060058,
+              "rmse": 1.6003646411896362
+            },
+            {
+              "phase": "validation",
+              "epoch": 2,
+              "node_id": "network",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 1.9030801601409912,
+              "mae": 1.1825494384765625,
+              "rmse": 1.3795217066650876
+            },
+            {
+              "phase": "train",
+              "epoch": 3,
+              "node_id": "network",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.9952711539798312,
+              "mae": 0.8193931158383687,
+              "rmse": 0.9976327538700331
+            },
+            {
+              "phase": "validation",
+              "epoch": 3,
+              "node_id": "network",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.39654316544532775,
+              "mae": 0.5336432037353516,
+              "rmse": 0.6297167234999153
+            },
+            {
+              "phase": "train",
+              "epoch": 4,
+              "node_id": "network",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.15567936109171973,
+              "mae": 0.3111693481604258,
+              "rmse": 0.39456224250553423
+            },
+            {
+              "phase": "validation",
+              "epoch": 4,
+              "node_id": "network",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.09888703292608261,
+              "mae": 0.23220592498779297,
+              "rmse": 0.31446309063206934
+            },
+            {
+              "phase": "train",
+              "epoch": 5,
+              "node_id": "network",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.12662683323025703,
+              "mae": 0.2528984362549252,
+              "rmse": 0.3558466398759173
+            },
+            {
+              "phase": "validation",
+              "epoch": 5,
+              "node_id": "network",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.1623305585384369,
+              "mae": 0.30809439086914064,
+              "rmse": 0.4029026571610827
+            },
+            {
+              "phase": "train",
+              "epoch": 6,
+              "node_id": "network",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.10261973016791874,
+              "mae": 0.23145219266414643,
+              "rmse": 0.32034315102163685
+            },
+            {
+              "phase": "validation",
+              "epoch": 6,
+              "node_id": "network",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.05612517023086548,
+              "mae": 0.18310173034667968,
+              "rmse": 0.23690751308058663
+            },
+            {
+              "phase": "train",
+              "epoch": 7,
+              "node_id": "network",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.03505208423982064,
+              "mae": 0.1379841669400533,
+              "rmse": 0.18722201786892242
+            },
+            {
+              "phase": "validation",
+              "epoch": 7,
+              "node_id": "network",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.020312522888183592,
+              "mae": 0.1048051872253418,
+              "rmse": 0.1425219950515931
+            },
+            {
+              "phase": "train",
+              "epoch": 8,
+              "node_id": "network",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.022348287695656634,
+              "mae": 0.11946764773792691,
+              "rmse": 0.1494934360791373
+            },
+            {
+              "phase": "validation",
+              "epoch": 8,
+              "node_id": "network",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.01531375977396965,
+              "mae": 0.09930962753295898,
+              "rmse": 0.12374877505225987
+            },
+            {
+              "phase": "train",
+              "epoch": 9,
+              "node_id": "network",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.01565663393172953,
+              "mae": 0.10296358108520508,
+              "rmse": 0.12512647386364165
+            },
+            {
+              "phase": "validation",
+              "epoch": 9,
+              "node_id": "network",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.01079937095195055,
+              "mae": 0.08461768341064453,
+              "rmse": 0.10392002100503075
+            },
+            {
+              "phase": "train",
+              "epoch": 10,
+              "node_id": "network",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.010812093411158356,
+              "mae": 0.08283899287382762,
+              "rmse": 0.10398121821894217
+            },
+            {
+              "phase": "validation",
+              "epoch": 10,
+              "node_id": "network",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.009609474789351225,
+              "mae": 0.07239979553222656,
+              "rmse": 0.0980279303862079
+            },
+            {
+              "phase": "train",
+              "epoch": 11,
+              "node_id": "network",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.009301205865210957,
+              "mae": 0.07161811855104235,
+              "rmse": 0.09644275884044479
+            },
+            {
+              "phase": "validation",
+              "epoch": 11,
+              "node_id": "network",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.008565351512283086,
+              "mae": 0.0677058277130127,
+              "rmse": 0.09254918157049741
+            },
+            {
+              "phase": "train",
+              "epoch": 12,
+              "node_id": "network",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.00808516077697277,
+              "mae": 0.06705760584937201,
+              "rmse": 0.08991752392114502
+            },
+            {
+              "phase": "validation",
+              "epoch": 12,
+              "node_id": "network",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.007999344281852245,
+              "mae": 0.0658316307067871,
+              "rmse": 0.08943905115815078
+            },
+            {
+              "phase": "test",
+              "epoch": 12,
+              "node_id": "network",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.007480737388134003,
+              "mae": 0.06468327713012695,
+              "rmse": 0.08649125510316097
+            }
+          ]
+        },
+        "test_rows": 125,
+        "elapsed_ms": 1757.8682919993298
+      },
+      "elapsed_seconds": 2.745
+    },
+    {
+      "name": "pause_step_resume_cancel_and_recording",
+      "status": "passed",
+      "evidence": {
+        "project_id": "a09ff27f2e47438ba794cc0e3b8f63e1",
+        "run_id": "bfaccde027d14a039df12f0fcc1f08a6",
+        "single_batch_outputs": 16,
+        "pause_seq": 2,
+        "step_pause_seq": 152,
+        "recording_off": {
+          "recording": false,
+          "effective_after_seq": 1486
+        },
+        "recording_on": {
+          "recording": true,
+          "effective_after_seq": 1636
+        },
+        "recording_boundaries": [
+          {
+            "effective_after_seq": 0,
+            "enabled": true,
+            "changed_at": "2026-10-29T16:03:30.712047+00:00"
+          },
+          {
+            "effective_after_seq": 1486,
+            "enabled": false,
+            "changed_at": "2026-10-29T16:03:32.068630+00:00"
+          },
+          {
+            "effective_after_seq": 1636,
+            "enabled": true,
+            "changed_at": "2026-10-29T16:03:32.134496+00:00"
+          }
+        ],
+        "status": "cancelled",
+        "recorded_count": 1637,
+        "last_seq": 1787,
+        "control_event_types": [
+          "run_paused",
+          "run_resumed",
+          "run_paused",
+          "run_resumed",
+          "run_paused",
+          "run_resumed",
+          "run_paused",
+          "run_cancelled"
+        ]
+      },
+      "elapsed_seconds": 1.692
+    },
+    {
+      "name": "same_home_second_server_rejected",
+      "status": "passed",
+      "evidence": {
+        "second_service": {
+          "command": [
+            "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/offline-acceptance/installed-backend-offline.sh",
+            "--serve",
+            "--home",
+            "/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/正式 App 离线环境 kx1i0liy/tmp/Neural Flow 验收 2hfs70zv/中文 空格项目数据",
+            "--frontend",
+            "/Applications/Neural Flow Studio.app/Contents/Resources/frontend/dist",
+            "--instance",
+            "50a8665d-cf00-4660-b974-125dcec9f282"
+          ],
+          "pid": 12915,
+          "ready": null,
+          "returncode": 1,
+          "forced_cleanup": false,
+          "stdout": [],
+          "stderr_tail": [
+            "Traceback (most recent call last):",
+            "  File \"desktop_entry.py\", line 29, in home_lock",
+            "BlockingIOError: [Errno 35] Resource temporarily unavailable",
+            "",
+            "The above exception was the direct cause of the following exception:",
+            "",
+            "Traceback (most recent call last):",
+            "  File \"desktop_entry.py\", line 155, in <module>",
+            "  File \"desktop_entry.py\", line 147, in main",
+            "  File \"desktop_entry.py\", line 70, in serve",
+            "  File \"contextlib.py\", line 141, in __enter__",
+            "  File \"desktop_entry.py\", line 31, in home_lock",
+            "RuntimeError: 此项目数据目录已有服务在使用，请关闭已有应用后重试。",
+            "[PYI-12915:ERROR] Failed to execute script 'desktop_entry' due to unhandled exception!"
+          ]
+        },
+        "active_run_status": "paused",
+        "owned_worker_pids": [
+          12913
+        ]
+      },
+      "elapsed_seconds": 1.659
+    },
+    {
+      "name": "shutdown_reaps_active_worker_and_releases_port",
+      "status": "passed",
+      "evidence": {
+        "service": {
+          "command": [
+            "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/offline-acceptance/installed-backend-offline.sh",
+            "--serve",
+            "--home",
+            "/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/正式 App 离线环境 kx1i0liy/tmp/Neural Flow 验收 2hfs70zv/中文 空格项目数据",
+            "--frontend",
+            "/Applications/Neural Flow Studio.app/Contents/Resources/frontend/dist",
+            "--instance",
+            "45a4b4e1-fa4c-463d-91cb-8a8a15b0e0be"
+          ],
+          "pid": 12900,
+          "ready": {
+            "type": "ready",
+            "host": "127.0.0.1",
+            "port": 59682,
+            "instance_id": "45a4b4e1-fa4c-463d-91cb-8a8a15b0e0be",
+            "version": "0.2.0"
+          },
+          "returncode": 0,
+          "forced_cleanup": false,
+          "stdout": [
+            "{\"type\": \"ready\", \"host\": \"127.0.0.1\", \"port\": 59682, \"instance_id\": \"45a4b4e1-fa4c-463d-91cb-8a8a15b0e0be\", \"version\": \"0.2.0\"}"
+          ],
+          "stderr_tail": [
+            "INFO: Started server process [12900]",
+            "INFO: Waiting for application startup.",
+            "INFO: Application startup complete.",
+            "INFO: Shutting down",
+            "INFO: Waiting for application shutdown.",
+            "INFO: Application shutdown complete.",
+            "INFO: Finished server process [12900]"
+          ]
+        },
+        "worker_pids": [
+          12913
+        ],
+        "workers_gone": true,
+        "port_released": true,
+        "persisted_run_status": "cancelled"
+      },
+      "elapsed_seconds": 0.802
+    },
+    {
+      "name": "restart_preserves_saved_projects",
+      "status": "passed",
+      "evidence": {
+        "project_id": "162d47499c12430995a32a503741477b",
+        "active_model_run_id": "3bded36c92dc4347a83087235eefd860",
+        "stopped_run_status": "cancelled"
+      },
+      "elapsed_seconds": 0.653
+    },
+    {
+      "name": "parent_pipe_eof_reaps_active_worker",
+      "status": "passed",
+      "evidence": {
+        "service": {
+          "command": [
+            "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/offline-acceptance/installed-backend-offline.sh",
+            "--serve",
+            "--home",
+            "/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/正式 App 离线环境 kx1i0liy/tmp/Neural Flow 验收 2hfs70zv/父管道 EOF 数据",
+            "--frontend",
+            "/Applications/Neural Flow Studio.app/Contents/Resources/frontend/dist",
+            "--instance",
+            "16308cad-86e2-46ec-8b2f-f602d8d2866a"
+          ],
+          "pid": 12953,
+          "ready": {
+            "type": "ready",
+            "host": "127.0.0.1",
+            "port": 59946,
+            "instance_id": "16308cad-86e2-46ec-8b2f-f602d8d2866a",
+            "version": "0.2.0"
+          },
+          "returncode": 0,
+          "forced_cleanup": false,
+          "stdout": [
+            "{\"type\": \"ready\", \"host\": \"127.0.0.1\", \"port\": 59946, \"instance_id\": \"16308cad-86e2-46ec-8b2f-f602d8d2866a\", \"version\": \"0.2.0\"}"
+          ],
+          "stderr_tail": [
+            "INFO: Started server process [12953]",
+            "INFO: Waiting for application startup.",
+            "INFO: Application startup complete.",
+            "INFO: Shutting down",
+            "INFO: Waiting for application shutdown.",
+            "INFO: Application shutdown complete.",
+            "INFO: Finished server process [12953]"
+          ]
+        },
+        "worker_pids": [
+          12954
+        ],
+        "workers_gone": true,
+        "port_released": true,
+        "persisted_run_status": "cancelled",
+        "created_projects": [
+          {
+            "id": "a1113bea4ad949bcb893184744d66b9c",
+            "name": "桌面验收 cpu 7249445b 父管道关闭",
+            "template": "digits"
+          }
+        ],
+        "created_modules": []
+      },
+      "elapsed_seconds": 2.863
+    }
+  ],
+  "status": "passed",
+  "network_downloads": false,
+  "existing_app_service_will_be_stopped": false,
+  "temporary_home": "/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/正式 App 离线环境 kx1i0liy/tmp/Neural Flow 验收 2hfs70zv/中文 空格项目数据",
+  "created_projects": [
+    {
+      "id": "ccb1328970ca4be09dc8c970c696f112",
+      "name": "桌面验收 cpu cab13034 未绑定数据",
+      "template": "blank"
+    },
+    {
+      "id": "162d47499c12430995a32a503741477b",
+      "name": "桌面验收 cpu cab13034 数字分类",
+      "template": "digits"
+    },
+    {
+      "id": "64ee81553efb48538fadfd191430cd49",
+      "name": "桌面验收 cpu cab13034 数字分类 · 导入",
+      "template": "imported",
+      "source_project_id": "162d47499c12430995a32a503741477b"
+    },
+    {
+      "id": "81716585127d4357a0bce62ceb7b20aa",
+      "name": "桌面验收 cpu cab13034 模块复用",
+      "template": "digits"
+    },
+    {
+      "id": "5c10a7f98b874a74ae8386fe2a079ed2",
+      "name": "桌面验收 cpu cab13034 数值回归",
+      "template": "regression"
+    },
+    {
+      "id": "a09ff27f2e47438ba794cc0e3b8f63e1",
+      "name": "桌面验收 cpu cab13034 控制操作",
+      "template": "digits"
+    },
+    {
+      "id": "58fb12e6f8244e308a8b730c11506a1b",
+      "name": "桌面验收 cpu cab13034 退出时活动训练",
+      "template": "digits"
+    }
+  ],
+  "created_modules": [
+    "7fdbfa0bbe4b46a6bfecf3d09077c78b",
+    "547fd3a251c041bd8b44652b5e1c584e"
+  ],
+  "final_sidecar": {
+    "command": [
+      "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/offline-acceptance/installed-backend-offline.sh",
+      "--serve",
+      "--home",
+      "/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/正式 App 离线环境 kx1i0liy/tmp/Neural Flow 验收 2hfs70zv/中文 空格项目数据",
+      "--frontend",
+      "/Applications/Neural Flow Studio.app/Contents/Resources/frontend/dist",
+      "--instance",
+      "45a4b4e1-fa4c-463d-91cb-8a8a15b0e0be"
+    ],
+    "pid": 12900,
+    "ready": {
+      "type": "ready",
+      "host": "127.0.0.1",
+      "port": 59682,
+      "instance_id": "45a4b4e1-fa4c-463d-91cb-8a8a15b0e0be",
+      "version": "0.2.0"
+    },
+    "returncode": 0,
+    "forced_cleanup": false,
+    "stdout": [
+      "{\"type\": \"ready\", \"host\": \"127.0.0.1\", \"port\": 59682, \"instance_id\": \"45a4b4e1-fa4c-463d-91cb-8a8a15b0e0be\", \"version\": \"0.2.0\"}"
+    ],
+    "stderr_tail": [
+      "INFO: Started server process [12900]",
+      "INFO: Waiting for application startup.",
+      "INFO: Application startup complete.",
+      "INFO: Shutting down",
+      "INFO: Waiting for application shutdown.",
+      "INFO: Application shutdown complete.",
+      "INFO: Finished server process [12900]"
+    ]
+  },
+  "elapsed_seconds": 22.302,
+  "finished_at": "2026-10-29T16:03:38.348325+00:00"
+}

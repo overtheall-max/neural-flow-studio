@@ -1,0 +1,317 @@
+{
+  "timestamp": "2026-10-30T05:22:23Z",
+  "checks": {
+    "two_accepted_steps": {
+      "http_codes": [
+        200,
+        200
+      ],
+      "responses": [
+        {
+          "run_id": "e539a2624fd64a89945de69b7d5cf6d6",
+          "status": "paused",
+          "requested": "step",
+          "message": "指令已提交；执行状态以批次安全点事件为准。"
+        },
+        {
+          "run_id": "e539a2624fd64a89945de69b7d5cf6d6",
+          "status": "paused",
+          "requested": "step",
+          "message": "指令已提交；执行状态以批次安全点事件为准。"
+        }
+      ],
+      "control_file": {
+        "state": "paused",
+        "step_token": 2
+      },
+      "resumed_events": [
+        {
+          "schema_version": "0.2",
+          "run_id": "e539a2624fd64a89945de69b7d5cf6d6",
+          "seq": 3,
+          "timestamp": "2026-10-30T05:22:25.624094+00:00",
+          "type": "run_resumed",
+          "mode": "train",
+          "phase": "train",
+          "epoch": 1,
+          "step": 0,
+          "details": {
+            "single_batch": true,
+            "step_token": 2
+          },
+          "recorded": true
+        }
+      ],
+      "output_decision_count": 16,
+      "batch_size": 16,
+      "expected_batches": 2,
+      "actual_batches": 1,
+      "probe_note": "SIGSTOP/SIGCONT touched only the owned temporary worker; it amplifies the legitimate request-before-checkpoint interleaving."
+    },
+    "concurrency": {
+      "same_project": 409,
+      "second_project": 201,
+      "third_project": 409,
+      "desktop_status": {
+        "active_runs": 2,
+        "shutting_down": false
+      }
+    },
+    "cancelled_partial_results": {
+      "status": "cancelled",
+      "worker_returncode": 0,
+      "api_result": null,
+      "physical_result_cancelled": true,
+      "physical_output_records": [
+        {
+          "node_id": "output_0",
+          "task": "classification",
+          "class_label": 0,
+          "path": "outputs/e539a2624fd64a89945de69b7d5cf6d6/35d197f55971feae/train-epoch-1.jsonl",
+          "phase": "train",
+          "epoch": 1,
+          "count": 0,
+          "labelled_count": 0,
+          "correct_count": 0,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "accuracy": null
+        },
+        {
+          "node_id": "output_1",
+          "task": "classification",
+          "class_label": 1,
+          "path": "outputs/e539a2624fd64a89945de69b7d5cf6d6/d8c675a41ff88f6c/train-epoch-1.jsonl",
+          "phase": "train",
+          "epoch": 1,
+          "count": 6,
+          "labelled_count": 6,
+          "correct_count": 0,
+          "incorrect_count": 6,
+          "unlabelled_count": 0,
+          "accuracy": 0.0
+        },
+        {
+          "node_id": "output_2",
+          "task": "classification",
+          "class_label": 2,
+          "path": "outputs/e539a2624fd64a89945de69b7d5cf6d6/59270bc072d53e4b/train-epoch-1.jsonl",
+          "phase": "train",
+          "epoch": 1,
+          "count": 0,
+          "labelled_count": 0,
+          "correct_count": 0,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "accuracy": null
+        },
+        {
+          "node_id": "output_3",
+          "task": "classification",
+          "class_label": 3,
+          "path": "outputs/e539a2624fd64a89945de69b7d5cf6d6/128385b2fb901946/train-epoch-1.jsonl",
+          "phase": "train",
+          "epoch": 1,
+          "count": 0,
+          "labelled_count": 0,
+          "correct_count": 0,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "accuracy": null
+        },
+        {
+          "node_id": "output_4",
+          "task": "classification",
+          "class_label": 4,
+          "path": "outputs/e539a2624fd64a89945de69b7d5cf6d6/9d98f5e2a92ba39d/train-epoch-1.jsonl",
+          "phase": "train",
+          "epoch": 1,
+          "count": 0,
+          "labelled_count": 0,
+          "correct_count": 0,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "accuracy": null
+        },
+        {
+          "node_id": "output_5",
+          "task": "classification",
+          "class_label": 5,
+          "path": "outputs/e539a2624fd64a89945de69b7d5cf6d6/d5b0004d74100d1a/train-epoch-1.jsonl",
+          "phase": "train",
+          "epoch": 1,
+          "count": 0,
+          "labelled_count": 0,
+          "correct_count": 0,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "accuracy": null
+        },
+        {
+          "node_id": "output_6",
+          "task": "classification",
+          "class_label": 6,
+          "path": "outputs/e539a2624fd64a89945de69b7d5cf6d6/f1a7a08c20afec1a/train-epoch-1.jsonl",
+          "phase": "train",
+          "epoch": 1,
+          "count": 0,
+          "labelled_count": 0,
+          "correct_count": 0,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "accuracy": null
+        },
+        {
+          "node_id": "output_7",
+          "task": "classification",
+          "class_label": 7,
+          "path": "outputs/e539a2624fd64a89945de69b7d5cf6d6/83e2af8d2593b9e5/train-epoch-1.jsonl",
+          "phase": "train",
+          "epoch": 1,
+          "count": 24,
+          "labelled_count": 24,
+          "correct_count": 1,
+          "incorrect_count": 23,
+          "unlabelled_count": 0,
+          "accuracy": 0.041666666666666664
+        },
+        {
+          "node_id": "output_8",
+          "task": "classification",
+          "class_label": 8,
+          "path": "outputs/e539a2624fd64a89945de69b7d5cf6d6/b4e9eb5e98904bb3/train-epoch-1.jsonl",
+          "phase": "train",
+          "epoch": 1,
+          "count": 0,
+          "labelled_count": 0,
+          "correct_count": 0,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "accuracy": null
+        },
+        {
+          "node_id": "output_9",
+          "task": "classification",
+          "class_label": 9,
+          "path": "outputs/e539a2624fd64a89945de69b7d5cf6d6/e778f351d2f44b21/train-epoch-1.jsonl",
+          "phase": "train",
+          "epoch": 1,
+          "count": 2,
+          "labelled_count": 2,
+          "correct_count": 0,
+          "incorrect_count": 2,
+          "unlabelled_count": 0,
+          "accuracy": 0.0
+        }
+      ],
+      "physical_output_rows": 32,
+      "api_file_paths": [
+        "runs/e539a2624fd64a89945de69b7d5cf6d6/run.json",
+        "runs/e539a2624fd64a89945de69b7d5cf6d6/trace.jsonl",
+        "runs/e539a2624fd64a89945de69b7d5cf6d6/result.json",
+        "runs/e539a2624fd64a89945de69b7d5cf6d6/generated_plan.py"
+      ],
+      "classification_response": {
+        "summary": {
+          "phase": "train",
+          "epoch": 0,
+          "count": 0,
+          "labelled_count": 0,
+          "correct_count": 0,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "accuracy": null,
+          "node_id": null
+        },
+        "samples": [],
+        "matched_count": 0,
+        "next_offset": null,
+        "available_phases": [],
+        "available_epochs": [],
+        "status": "cancelled"
+      },
+      "metrics_history_count": 0
+    },
+    "recording_boundaries": {
+      "off": {
+        "recording": false,
+        "effective_after_seq": 250
+      },
+      "on": {
+        "recording": true,
+        "effective_after_seq": 498
+      },
+      "boundaries": [
+        {
+          "effective_after_seq": 0,
+          "enabled": false,
+          "changed_at": "2026-10-30T05:22:24.460889+00:00"
+        },
+        {
+          "effective_after_seq": 2,
+          "enabled": true,
+          "changed_at": "2026-10-30T05:22:25.584503+00:00"
+        },
+        {
+          "effective_after_seq": 250,
+          "enabled": false,
+          "changed_at": "2026-10-30T05:22:26.760283+00:00"
+        },
+        {
+          "effective_after_seq": 498,
+          "enabled": true,
+          "changed_at": "2026-10-30T05:22:26.808701+00:00"
+        }
+      ],
+      "trace_count": 249,
+      "recorded_count": 249,
+      "session_count": 499,
+      "trace_exactly_recorded_session_events": true,
+      "has_unrecorded_batch_sample_events": true
+    },
+    "batch_size_admission": {
+      "validation_http": 200,
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "order": [
+          "input",
+          "normalize",
+          "network",
+          "output"
+        ]
+      },
+      "start_http": 201,
+      "run_status": "failed",
+      "error": "批次大小需要 1 到 1024 的整数。"
+    },
+    "owned_workers_reaped": true,
+    "restart_history": {
+      "status": "cancelled",
+      "result": null,
+      "events_count": 249,
+      "partial": true,
+      "classification": {
+        "summary": {
+          "phase": "train",
+          "epoch": 0,
+          "count": 0,
+          "labelled_count": 0,
+          "correct_count": 0,
+          "incorrect_count": 0,
+          "unlabelled_count": 0,
+          "accuracy": null,
+          "node_id": null
+        },
+        "samples": [],
+        "matched_count": 0,
+        "next_offset": null,
+        "available_phases": [],
+        "available_epochs": [],
+        "status": "cancelled"
+      }
+    }
+  },
+  "scope": "source API and actual owned Python worker processes, temporary data only"
+}

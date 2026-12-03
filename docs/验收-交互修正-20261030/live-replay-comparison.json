@@ -1,0 +1,16 @@
+[
+  {
+    "run_id": "6dfd2b59da7048738b987a0d88dacfcc",
+    "training_replay": true,
+    "event_count": 18531,
+    "sample_events": 15600,
+    "all_pages_verified": true
+  },
+  {
+    "run_id": "b57254383fe64a6eaad81eb044f442c9",
+    "training_replay": false,
+    "event_count": 2931,
+    "sample_events": 0,
+    "all_pages_verified": true
+  }
+]

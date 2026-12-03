@@ -1,0 +1,35 @@
+{
+  "verified_at": "2026-10-30T04:35:30Z",
+  "scope": "当前源代码及其真实 Python 工作进程；不代表尚未重建的正式 App",
+  "setting": {"name": "training_replay", "type": "boolean", "default": false},
+  "contract": {
+    "train_replay_false": "train/validation/test 全阶段不构造 sample_entered/sample_decided/sample_emitted 轨迹；emit 对所有 sample_ 前缀兜底，且不消耗事件序号。",
+    "transport": "关闭训练回放时，接收端在 deepcopy、deque、观察 spool、trace.jsonl 之前拒收意外逐样本事件。",
+    "record_trace": "只决定已生成事件是否持久化；运行中开启记录也不能启用关闭的训练逐样本回放。",
+    "run_mode": "training_replay=false 不关闭运行模式的逐样本轨迹。",
+    "preserved": ["真实计算与优化器更新", "训练/验证/测试指标", "节点队列与处理统计", "控制事件", "必要输出记录", "分类结果缩略图", "保存模型与预测重载"],
+    "legacy": "旧项目读取时补 training_replay=false，不重写原项目文件。"
+  },
+  "verification": [
+    {
+      "command": "PYTHONPATH=backend .build-venv/bin/python -B -m pytest -q tests/test_training_replay.py",
+      "result": "8 passed in 7.51s",
+      "checks": [
+        "默认关闭及严格布尔校验，拒绝数字/字符串/null/数组/对象",
+        "旧项目返回默认 false 且磁盘原件内容不变",
+        "相同种子训练开关回放得到相同指标、逐元素完全一致的模型权重及除测量延迟外相同输出",
+        "关闭回放时未调用中间节点逐样本 emit，仅保留每份必要输出的源缩略图",
+        "真实 worker 的 replay=false/true × record=false/true 四组合",
+        "对四组合分别检查内存 deque、强制回退后的观察 spool、可选 trace.jsonl，关闭回放无逐样本轨迹",
+        "四组合均保存并重载模型，run 模式仍发进入/判断/离开轨迹，预测与训练后测试一致",
+        "运行中开启记录仍拒收关闭回放时的 sample_ 事件，序号/缓存/spool/文件均未记录该事件"
+      ]
+    },
+    {
+      "command": "PYTHONPATH=backend .build-venv/bin/python -B -m pytest -q tests/test_engine.py tests/test_projects.py tests/test_integration.py tests/test_trace_semantics.py tests/test_multi_input.py tests/test_custom_modules_api.py",
+      "result": "66 passed in 23.21s",
+      "note": "旧训练轨迹测试及 scripts/accept_backend.py 已显式设置 training_replay=true，保持其完整轨迹验收语义。"
+    }
+  ],
+  "total_passed": 74
+}

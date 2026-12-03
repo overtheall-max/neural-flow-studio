@@ -1,0 +1,838 @@
+{
+  "started_at": "2026-10-30T03:23:41.924157+00:00",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "frozen_handshake",
+      "status": "passed",
+      "evidence": {
+        "command": [
+          "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/backend/neural-studio-backend/neural-studio-backend",
+          "--serve",
+          "--home",
+          "/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/Neural Flow 验收 e8fqk25u/主验收 临时项目",
+          "--frontend",
+          "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/frontend/dist",
+          "--instance",
+          "b99c29cd-01fb-4004-9bc0-304df9a6d581"
+        ],
+        "pid": 73856,
+        "ready": {
+          "type": "ready",
+          "host": "127.0.0.1",
+          "port": 52185,
+          "instance_id": "b99c29cd-01fb-4004-9bc0-304df9a6d581",
+          "version": "0.3.0"
+        },
+        "returncode": null,
+        "forced_cleanup": false,
+        "stdout": [
+          "{\"type\": \"ready\", \"host\": \"127.0.0.1\", \"port\": 52185, \"instance_id\": \"b99c29cd-01fb-4004-9bc0-304df9a6d581\", \"version\": \"0.3.0\"}"
+        ],
+        "stderr_tail": [
+          "INFO: Started server process [73856]",
+          "INFO: Waiting for application startup.",
+          "INFO: Application startup complete."
+        ]
+      },
+      "elapsed_seconds": 15.783
+    },
+    {
+      "name": "custom_algorithm_multi_input_and_public_trace",
+      "status": "passed",
+      "evidence": {
+        "project_id": "78c4661da3c44700ae307e30a1ec8e87",
+        "module_id": "ad3cf94c46284e978a42438f3a6eacb7",
+        "run_id": "a82efb8a97ad46ac983b782bf65a6437",
+        "rows": [
+          {
+            "sample_id": "05b7b249427643fc999cf50669d32c33:a",
+            "phase": "run",
+            "epoch": 0,
+            "step": 1,
+            "prediction": 1.0,
+            "truth": null,
+            "correct": null,
+            "latency_ms": 1.1160829963046126,
+            "values": [
+              1.0
+            ],
+            "origins": {
+              "left": {
+                "input_node_id": "input",
+                "source_port": "left",
+                "sample_id": "05b7b249427643fc999cf50669d32c33:a",
+                "identity_semantics": "explicit"
+              },
+              "right": {
+                "input_node_id": "input",
+                "source_port": "right",
+                "sample_id": "6a3bc71655f44793a73188be7df976c7:a",
+                "identity_semantics": "explicit"
+              }
+            },
+            "output_node": "sum"
+          },
+          {
+            "sample_id": "05b7b249427643fc999cf50669d32c33:b",
+            "phase": "run",
+            "epoch": 0,
+            "step": 1,
+            "prediction": 0.0,
+            "truth": null,
+            "correct": null,
+            "latency_ms": 1.1367079932824709,
+            "values": [
+              0.0
+            ],
+            "origins": {
+              "left": {
+                "input_node_id": "input",
+                "source_port": "left",
+                "sample_id": "05b7b249427643fc999cf50669d32c33:b",
+                "identity_semantics": "explicit"
+              },
+              "right": {
+                "input_node_id": "input",
+                "source_port": "right",
+                "sample_id": "6a3bc71655f44793a73188be7df976c7:b",
+                "identity_semantics": "explicit"
+              }
+            },
+            "output_node": "sum"
+          },
+          {
+            "sample_id": "05b7b249427643fc999cf50669d32c33:a",
+            "phase": "run",
+            "epoch": 0,
+            "step": 1,
+            "prediction": null,
+            "truth": null,
+            "correct": null,
+            "latency_ms": 1.453666998713743,
+            "values": [
+              -4.0
+            ],
+            "origins": {
+              "left": {
+                "input_node_id": "input",
+                "source_port": "left",
+                "sample_id": "05b7b249427643fc999cf50669d32c33:a",
+                "identity_semantics": "explicit"
+              },
+              "right": {
+                "input_node_id": "input",
+                "source_port": "right",
+                "sample_id": "6a3bc71655f44793a73188be7df976c7:a",
+                "identity_semantics": "explicit"
+              }
+            },
+            "output_node": "difference"
+          },
+          {
+            "sample_id": "05b7b249427643fc999cf50669d32c33:b",
+            "phase": "run",
+            "epoch": 0,
+            "step": 1,
+            "prediction": null,
+            "truth": null,
+            "correct": null,
+            "latency_ms": 1.4693329940200783,
+            "values": [
+              1.0
+            ],
+            "origins": {
+              "left": {
+                "input_node_id": "input",
+                "source_port": "left",
+                "sample_id": "05b7b249427643fc999cf50669d32c33:b",
+                "identity_semantics": "explicit"
+              },
+              "right": {
+                "input_node_id": "input",
+                "source_port": "right",
+                "sample_id": "6a3bc71655f44793a73188be7df976c7:b",
+                "identity_semantics": "explicit"
+              }
+            },
+            "output_node": "difference"
+          }
+        ],
+        "preparation_calls": [
+          {
+            "node_id": "call::implementation",
+            "purpose": "shape_validation_and_training_transform_fit",
+            "data_phase": "run",
+            "samples": 2,
+            "counts_as_training": false,
+            "elapsed_ms": 0.03804199513979256
+          }
+        ],
+        "event_count": 49,
+        "matched_packet_transfers": 8,
+        "public_edges": [
+          [
+            "call",
+            "difference",
+            "difference",
+            "in"
+          ],
+          [
+            "call",
+            "sum",
+            "sum",
+            "in"
+          ],
+          [
+            "input",
+            "left",
+            "call",
+            "left"
+          ],
+          [
+            "input",
+            "right",
+            "call",
+            "right"
+          ]
+        ],
+        "sample_identity_preserved": true
+      },
+      "elapsed_seconds": 9.572
+    },
+    {
+      "name": "combined_input_dynamic_code",
+      "status": "passed",
+      "evidence": {
+        "run_id": "6e26c0152ab448afb7e325852cebb3c1",
+        "rows": [
+          {
+            "sample_id": "05b7b249427643fc999cf50669d32c33:a",
+            "phase": "run",
+            "epoch": 0,
+            "step": 1,
+            "prediction": null,
+            "truth": null,
+            "correct": null,
+            "latency_ms": 0.9167919997707941,
+            "values": [
+              6.0
+            ],
+            "origins": {
+              "left": {
+                "input_node_id": "input",
+                "source_port": "left",
+                "sample_id": "05b7b249427643fc999cf50669d32c33:a",
+                "identity_semantics": "explicit"
+              },
+              "right": {
+                "input_node_id": "input",
+                "source_port": "right",
+                "sample_id": "6a3bc71655f44793a73188be7df976c7:a",
+                "identity_semantics": "explicit"
+              }
+            },
+            "output_node": "sum"
+          },
+          {
+            "sample_id": "05b7b249427643fc999cf50669d32c33:b",
+            "phase": "run",
+            "epoch": 0,
+            "step": 1,
+            "prediction": null,
+            "truth": null,
+            "correct": null,
+            "latency_ms": 0.9394590015290305,
+            "values": [
+              5.0
+            ],
+            "origins": {
+              "left": {
+                "input_node_id": "input",
+                "source_port": "left",
+                "sample_id": "05b7b249427643fc999cf50669d32c33:b",
+                "identity_semantics": "explicit"
+              },
+              "right": {
+                "input_node_id": "input",
+                "source_port": "right",
+                "sample_id": "6a3bc71655f44793a73188be7df976c7:b",
+                "identity_semantics": "explicit"
+              }
+            },
+            "output_node": "sum"
+          }
+        ],
+        "event_count": 32,
+        "matched_packet_transfers": 4,
+        "public_edges": [
+          [
+            "call",
+            "out",
+            "sum",
+            "in"
+          ],
+          [
+            "input",
+            "out",
+            "call",
+            "in"
+          ]
+        ],
+        "sample_identity_preserved": true
+      },
+      "elapsed_seconds": 0.627
+    },
+    {
+      "name": "algorithm_capsule_import_trust_and_output_adapter",
+      "status": "passed",
+      "evidence": {
+        "module_id": "77de7551808a4eafa58f8a1f60dac3cc",
+        "project_id": "ea070534604d4bc090d237605c31a74f",
+        "run_id": "dcef3fe2f4bf4c5a89cff0b4d175f399",
+        "mini_graph": {
+          "nodes": [
+            {
+              "id": "node-0",
+              "name": "桌面验收 cpu 3eb821d8 用户和差算法",
+              "type": "custom_algorithm"
+            },
+            {
+              "id": "node-1",
+              "name": "sum适配",
+              "type": "adapt"
+            }
+          ],
+          "edges": [
+            {
+              "source": "node-0",
+              "source_port": "sum",
+              "target": "node-1",
+              "target_port": "in"
+            }
+          ],
+          "inputs": [
+            {
+              "external_port": "in_1",
+              "label": "input / left",
+              "node_id": "node-0",
+              "port": "left"
+            },
+            {
+              "external_port": "in_2",
+              "label": "input / right",
+              "node_id": "node-0",
+              "port": "right"
+            }
+          ],
+          "outputs": [
+            {
+              "external_port": "out_1",
+              "label": "sum",
+              "node_id": "node-1",
+              "port": "out"
+            },
+            {
+              "external_port": "out_2",
+              "label": "difference",
+              "node_id": "node-0",
+              "port": "difference"
+            }
+          ]
+        },
+        "trust_gate_http_status": 422,
+        "event_count": 60,
+        "matched_packet_transfers": 8,
+        "public_edges": [
+          [
+            "call",
+            "out_1",
+            "sum",
+            "in"
+          ],
+          [
+            "call",
+            "out_2",
+            "difference",
+            "in"
+          ],
+          [
+            "input",
+            "left",
+            "call",
+            "in_1"
+          ],
+          [
+            "input",
+            "right",
+            "call",
+            "in_2"
+          ]
+        ],
+        "sample_identity_preserved": true
+      },
+      "elapsed_seconds": 0.637
+    },
+    {
+      "name": "custom_pytorch_train_save_and_reload",
+      "status": "passed",
+      "evidence": {
+        "project_id": "609d86c8710d471889fc6118bf3b9e92",
+        "module_id": "7906864c3a1442c3bbc1b3b980a345fd",
+        "train_run_id": "ab39e701a9634a8982734ed99b34fc50",
+        "reload_run_id": "a8ae646317814844bae217e8b41ddc8f",
+        "actual_device": "cpu",
+        "metrics": {
+          "train": {
+            "phase": "train",
+            "epoch": 12,
+            "node_id": "network::implementation",
+            "samples": 450,
+            "labelled_samples": 450,
+            "loss": 0.03838652529650265,
+            "mae": 0.14983414623472427,
+            "rmse": 0.1959247929736664
+          },
+          "validation": {
+            "phase": "validation",
+            "epoch": 12,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 0.04125122818350792,
+            "mae": 0.1641229248046875,
+            "rmse": 0.20310398169126379
+          },
+          "test": {
+            "phase": "test",
+            "epoch": 12,
+            "node_id": "network::implementation",
+            "samples": 125,
+            "labelled_samples": 125,
+            "loss": 0.030503771275281907,
+            "mae": 0.1434091339111328,
+            "rmse": 0.17465328748193396
+          },
+          "history": [
+            {
+              "phase": "train",
+              "epoch": 1,
+              "node_id": "network::implementation",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 4.766346422831218,
+              "mae": 1.7594779343075222,
+              "rmse": 2.183196377523382
+            },
+            {
+              "phase": "validation",
+              "epoch": 1,
+              "node_id": "network::implementation",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 4.719608280181885,
+              "mae": 1.832631591796875,
+              "rmse": 2.172465915566197
+            },
+            {
+              "phase": "train",
+              "epoch": 2,
+              "node_id": "network::implementation",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 3.550827770233154,
+              "mae": 1.5207011413574218,
+              "rmse": 1.8843640047550032
+            },
+            {
+              "phase": "validation",
+              "epoch": 2,
+              "node_id": "network::implementation",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 3.410748804092407,
+              "mae": 1.5533971557617188,
+              "rmse": 1.8468212965436552
+            },
+            {
+              "phase": "train",
+              "epoch": 3,
+              "node_id": "network::implementation",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 2.5396278285980225,
+              "mae": 1.2780358091990154,
+              "rmse": 1.59362094298442
+            },
+            {
+              "phase": "validation",
+              "epoch": 3,
+              "node_id": "network::implementation",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 2.342698525428772,
+              "mae": 1.2826923828125,
+              "rmse": 1.5305876078464011
+            },
+            {
+              "phase": "train",
+              "epoch": 4,
+              "node_id": "network::implementation",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 1.6706776025560166,
+              "mae": 1.0302174393335979,
+              "rmse": 1.2925469374849823
+            },
+            {
+              "phase": "validation",
+              "epoch": 4,
+              "node_id": "network::implementation",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 1.4833746261596679,
+              "mae": 1.0082140197753906,
+              "rmse": 1.217938657221252
+            },
+            {
+              "phase": "train",
+              "epoch": 5,
+              "node_id": "network::implementation",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.9957354455524021,
+              "mae": 0.7874547126558092,
+              "rmse": 0.9978654488604699
+            },
+            {
+              "phase": "validation",
+              "epoch": 5,
+              "node_id": "network::implementation",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.8439986357688903,
+              "mae": 0.7398846740722657,
+              "rmse": 0.9186939622047193
+            },
+            {
+              "phase": "train",
+              "epoch": 6,
+              "node_id": "network::implementation",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.554708226857086,
+              "mae": 0.5685904966129197,
+              "rmse": 0.7447873702319918
+            },
+            {
+              "phase": "validation",
+              "epoch": 6,
+              "node_id": "network::implementation",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.4582041997909546,
+              "mae": 0.52435791015625,
+              "rmse": 0.676907839837014
+            },
+            {
+              "phase": "train",
+              "epoch": 7,
+              "node_id": "network::implementation",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.2934962169991599,
+              "mae": 0.39415245526366766,
+              "rmse": 0.5417529172574789
+            },
+            {
+              "phase": "validation",
+              "epoch": 7,
+              "node_id": "network::implementation",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.24820442438125612,
+              "mae": 0.3720885009765625,
+              "rmse": 0.4982011786092801
+            },
+            {
+              "phase": "train",
+              "epoch": 8,
+              "node_id": "network::implementation",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.15914939449479182,
+              "mae": 0.2730850022368961,
+              "rmse": 0.39893532222138145
+            },
+            {
+              "phase": "validation",
+              "epoch": 8,
+              "node_id": "network::implementation",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.13602480697631836,
+              "mae": 0.26312850952148437,
+              "rmse": 0.3688154052661319
+            },
+            {
+              "phase": "train",
+              "epoch": 9,
+              "node_id": "network::implementation",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.08840774493085013,
+              "mae": 0.19419052865770128,
+              "rmse": 0.29733440273558387
+            },
+            {
+              "phase": "validation",
+              "epoch": 9,
+              "node_id": "network::implementation",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.08086018201708793,
+              "mae": 0.19492306518554686,
+              "rmse": 0.2843592511521654
+            },
+            {
+              "phase": "train",
+              "epoch": 10,
+              "node_id": "network::implementation",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.05644050990955697,
+              "mae": 0.15600177572833168,
+              "rmse": 0.23757211015893928
+            },
+            {
+              "phase": "validation",
+              "epoch": 10,
+              "node_id": "network::implementation",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.055713877469301225,
+              "mae": 0.17512998962402343,
+              "rmse": 0.2360378713771228
+            },
+            {
+              "phase": "train",
+              "epoch": 11,
+              "node_id": "network::implementation",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.044294578358531,
+              "mae": 0.15105936699443392,
+              "rmse": 0.21046277379446368
+            },
+            {
+              "phase": "validation",
+              "epoch": 11,
+              "node_id": "network::implementation",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.045576845079660415,
+              "mae": 0.16830911254882813,
+              "rmse": 0.21348733524039415
+            },
+            {
+              "phase": "train",
+              "epoch": 12,
+              "node_id": "network::implementation",
+              "samples": 450,
+              "labelled_samples": 450,
+              "loss": 0.03838652529650265,
+              "mae": 0.14983414623472427,
+              "rmse": 0.1959247929736664
+            },
+            {
+              "phase": "validation",
+              "epoch": 12,
+              "node_id": "network::implementation",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.04125122818350792,
+              "mae": 0.1641229248046875,
+              "rmse": 0.20310398169126379
+            },
+            {
+              "phase": "test",
+              "epoch": 12,
+              "node_id": "network::implementation",
+              "samples": 125,
+              "labelled_samples": 125,
+              "loss": 0.030503771275281907,
+              "mae": 0.1434091339111328,
+              "rmse": 0.17465328748193396
+            }
+          ]
+        },
+        "model_saved": true,
+        "test_rows": 125,
+        "max_reload_prediction_difference": 0.0,
+        "event_count": 1095,
+        "matched_packet_transfers": 375,
+        "public_edges": [
+          [
+            "input",
+            "out",
+            "normalize",
+            "in"
+          ],
+          [
+            "network",
+            "out",
+            "output",
+            "in"
+          ],
+          [
+            "normalize",
+            "out",
+            "network",
+            "in"
+          ]
+        ],
+        "sample_identity_preserved": true
+      },
+      "elapsed_seconds": 8.799
+    },
+    {
+      "name": "custom_model_nfproject_fresh_home_restore",
+      "status": "passed",
+      "evidence": {
+        "new_project_id": "edf66f2e73ef4c7aa16256c7fd0daee4",
+        "imported_module_ids": {
+          "7906864c3a1442c3bbc1b3b980a345fd": "e163ef2b782144b39364547961ebe201"
+        },
+        "run_id": "fb46adf09c7c408189f55b669153e6fc",
+        "max_prediction_difference": 0.0,
+        "backup_bytes": 4230049,
+        "event_count": 1095,
+        "matched_packet_transfers": 375,
+        "public_edges": [
+          [
+            "input",
+            "out",
+            "normalize",
+            "in"
+          ],
+          [
+            "network",
+            "out",
+            "output",
+            "in"
+          ],
+          [
+            "normalize",
+            "out",
+            "network",
+            "in"
+          ]
+        ],
+        "sample_identity_preserved": true
+      },
+      "elapsed_seconds": 1.481
+    }
+  ],
+  "requested_device": "cpu",
+  "executable": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/backend/neural-studio-backend/neural-studio-backend",
+  "frontend": "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/frontend/dist",
+  "executable_sha256": "102d8e9fd6db4319d278a81e3adb4ce36b7e2c85eb0f8d0f65b9b7433ee26336",
+  "scope": "Frozen binary HTTP/API and actual worker execution; no GUI acceptance implied",
+  "system_network_or_power_changes": false,
+  "user_project_data_touched": false,
+  "temporary_root": "/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/Neural Flow 验收 e8fqk25u",
+  "created_projects": [
+    {
+      "id": "78c4661da3c44700ae307e30a1ec8e87",
+      "name": "桌面验收 cpu 3eb821d8 多输入算法",
+      "template": "blank"
+    },
+    {
+      "id": "ea070534604d4bc090d237605c31a74f",
+      "name": "桌面验收 cpu 3eb821d8 调用封装算法",
+      "template": "blank"
+    },
+    {
+      "id": "609d86c8710d471889fc6118bf3b9e92",
+      "name": "桌面验收 cpu 3eb821d8 自定义模型训练",
+      "template": "regression"
+    }
+  ],
+  "created_modules": [
+    "ad3cf94c46284e978a42438f3a6eacb7",
+    "174518a013b444498a8655959eb9b720",
+    "7906864c3a1442c3bbc1b3b980a345fd"
+  ],
+  "services": [
+    {
+      "command": [
+        "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/backend/neural-studio-backend/neural-studio-backend",
+        "--serve",
+        "--home",
+        "/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/Neural Flow 验收 e8fqk25u/全新应用 无资源库",
+        "--frontend",
+        "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/frontend/dist",
+        "--instance",
+        "58ca4a0e-1d94-4f44-93ff-6b7389edfb7d"
+      ],
+      "pid": 79671,
+      "ready": {
+        "type": "ready",
+        "host": "127.0.0.1",
+        "port": 52484,
+        "instance_id": "58ca4a0e-1d94-4f44-93ff-6b7389edfb7d",
+        "version": "0.3.0"
+      },
+      "returncode": 0,
+      "forced_cleanup": false,
+      "stdout": [
+        "{\"type\": \"ready\", \"host\": \"127.0.0.1\", \"port\": 52484, \"instance_id\": \"58ca4a0e-1d94-4f44-93ff-6b7389edfb7d\", \"version\": \"0.3.0\"}"
+      ],
+      "stderr_tail": [
+        "INFO: Started server process [79671]",
+        "INFO: Waiting for application startup.",
+        "INFO: Application startup complete.",
+        "INFO: Shutting down",
+        "INFO: Waiting for application shutdown.",
+        "INFO: Application shutdown complete.",
+        "INFO: Finished server process [79671]"
+      ]
+    },
+    {
+      "command": [
+        "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/build/backend/neural-studio-backend/neural-studio-backend",
+        "--serve",
+        "--home",
+        "/var/folders/2f/2t9n57356vs1h_jvlgm833s80000gn/T/Neural Flow 验收 e8fqk25u/主验收 临时项目",
+        "--frontend",
+        "/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio/frontend/dist",
+        "--instance",
+        "b99c29cd-01fb-4004-9bc0-304df9a6d581"
+      ],
+      "pid": 73856,
+      "ready": {
+        "type": "ready",
+        "host": "127.0.0.1",
+        "port": 52185,
+        "instance_id": "b99c29cd-01fb-4004-9bc0-304df9a6d581",
+        "version": "0.3.0"
+      },
+      "returncode": 0,
+      "forced_cleanup": false,
+      "stdout": [
+        "{\"type\": \"ready\", \"host\": \"127.0.0.1\", \"port\": 52185, \"instance_id\": \"b99c29cd-01fb-4004-9bc0-304df9a6d581\", \"version\": \"0.3.0\"}"
+      ],
+      "stderr_tail": [
+        "INFO: Started server process [73856]",
+        "INFO: Waiting for application startup.",
+        "INFO: Application startup complete.",
+        "INFO: Shutting down",
+        "INFO: Waiting for application shutdown.",
+        "INFO: Application shutdown complete.",
+        "INFO: Finished server process [73856]"
+      ]
+    }
+  ],
+  "elapsed_seconds": 37.485,
+  "finished_at": "2026-10-30T03:24:19.424844+00:00"
+}
