@@ -84,7 +84,7 @@ def test_disabled_replay_skips_trace_construction_without_changing_learning(tmp_
     attempted, previews = [], []
 
     def observe_emit(self, kind, **fields):
-        attempted.append(kind)
+        attempted.append((self.phase, kind))
         return real_emit(self, kind, **fields)
 
     def observe_preview(value):
@@ -101,20 +101,21 @@ def test_disabled_replay_skips_trace_construction_without_changing_learning(tmp_
         request = {"project_dir": str(tmp_path), "run_dir": str(tmp_path / "runs" / str(replay)),
                    "graph": workflow, "datasets": datasets, "run_id": str(replay), "mode": "train", "settings": settings(replay, True)}
         result = engine.execute(request, events.append)
-        assert any(kind == "epoch_metrics" for kind in attempted)
-        assert any(kind == "node_stats" for kind in attempted)
-        assert any(kind.startswith("sample_") for kind in attempted) is replay
+        assert any(kind == "epoch_metrics" for _, kind in attempted)
+        assert any(kind == "node_stats" for _, kind in attempted)
+        assert any(phase == "train" and kind.startswith("sample_") for phase, kind in attempted) is replay
+        assert {event["phase"] for event in events if event["type"].startswith("sample_")} == (
+            {"train", "validation", "test"} if replay else {"validation", "test"}
+        )
         assert [event["seq"] for event in events] == list(range(1, len(events) + 1))
         assert result["model_saved"] is True
         rows = read_rows(tmp_path, result)
         assert len(rows) == 28 and all(row["preview"] for row in rows)
         if replay:
-            assert {event["phase"] for event in events if event["type"].startswith("sample_")} == {"train", "validation", "test"}
             assert len(previews) > len(rows)
         else:
-            # One source thumbnail per actual output remains useful; no
-            # intermediate-node trajectory previews are calculated.
-            assert len(previews) == len(rows)
+            # Train-phase intermediate previews are skipped while validation and
+            # test phases still trace samples for U02 inspection.
             context = engine.ExecutionContext(request, events.append)
             context.emit("sample_emitted", sample_id="unexpected")
             assert context.seq == 0
@@ -122,7 +123,8 @@ def test_disabled_replay_skips_trace_construction_without_changing_learning(tmp_
         index = json.loads((model_root / "index.json").read_text())
         with np.load(model_root / index["states"]["net"]["weights"], allow_pickle=False) as saved:
             weights = {name: saved[name].copy() for name in saved.files}
-        outcomes[replay] = (result, rows, weights)
+        outcomes[replay] = (result, rows, weights, len(previews))
+    assert outcomes[False][3] < outcomes[True][3]
     assert outcomes[False][0]["metrics"] == outcomes[True][0]["metrics"]
     assert [{key: value for key, value in row.items() if key != "latency_ms"} for row in outcomes[False][1]] == [
         {key: value for key, value in row.items() if key != "latency_ms"} for row in outcomes[True][1]]
@@ -164,7 +166,9 @@ def test_real_worker_cache_spool_recording_matrix_and_run_mode(tmp_path, replay,
             return summary
         summary = assert_partition(result, 28)
         cached = list(state.events)
-        assert any(event["type"].startswith("sample_") for event in cached) is replay
+        expected_phases = {"train", "validation", "test"} if replay else {"validation", "test"}
+        assert any(event["type"].startswith("sample_") and event.get("phase") == "train" for event in cached) is replay
+        assert {event["phase"] for event in cached if event["type"].startswith("sample_")} == expected_phases
         # Force the API to read the complete observation spool rather than its
         # deque, so an apparently empty UI cannot mask retained sample traces.
         state.events.clear()
@@ -177,7 +181,8 @@ def test_real_worker_cache_spool_recording_matrix_and_run_mode(tmp_path, replay,
         if record:
             recorded = [json.loads(line) for line in trace.read_text().splitlines()]
             assert recorded == cached
-            assert any(event["type"].startswith("sample_") for event in recorded) is replay
+            assert any(event["type"].startswith("sample_") and event.get("phase") == "train" for event in recorded) is replay
+            assert {event["phase"] for event in recorded if event["type"].startswith("sample_")} == expected_phases
         # A saved model must still execute and emit sample trajectories in run
         # mode even when its training_replay setting is false.
         response = client.post(f"/api/projects/{pid}/runs", json={"mode": "run", "settings": settings(False, record)})
@@ -200,12 +205,15 @@ def test_recording_toggle_cannot_capture_unexpected_disabled_sample_event(tmp_pa
         state.recording(True)
         for kind in ("sample_entered", "sample_decided", "sample_emitted", "sample_future_detail"):
             with pytest.raises(ProjectError, match="训练过程回放已关闭"):
-                state.receive({"run_id": state.run_id, "seq": 2, "type": kind, "sample_id": "unexpected"})
+                state.receive({"run_id": state.run_id, "seq": 2, "type": kind, "phase": "train", "sample_id": "unexpected"})
         assert state.meta["last_seq"] == 1 and state.meta["recorded_count"] == 0
         assert not (state.directory / "trace.jsonl").exists()
         assert [event["type"] for event in state.events] == ["run_started"]
         state.observation_spool.seek(0)
         assert "sample_" not in state.observation_spool.read()
+        # Validation/test sample events remain allowed even when training_replay is false.
+        state.receive({"run_id": state.run_id, "seq": 2, "type": "sample_decided", "phase": "validation", "sample_id": "val-0"})
+        assert state.meta["last_seq"] == 2 and state.meta["recorded_count"] == 1
     finally:
         state.observation_spool.close()
         manager.close()

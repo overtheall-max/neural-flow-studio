@@ -51,7 +51,7 @@ def _atomic_json(path, value):
 
 
 def _initial_stats(timing_scope="batch"):
-    return {"queue_depth": 0, "active_samples": 0, "processed_samples": 0,
+    return {"queue_depth": 0, "active_samples": 0, "peak_queue_depth": 0, "peak_active_samples": 0, "processed_samples": 0,
             "mean_service_ms": 0., "p95_service_ms": 0., "last_service_ms": 0.,
             "timing_scope": timing_scope, "queue_semantics": "arrived_input_samples_not_consumed", "execution_model": "synchronous_topological_batches", "last_batch_size": 0,
             "amortized_ms_per_sample": 0., "p95_window_batches": 0}
@@ -131,7 +131,6 @@ class ExecutionContext:
         self.mode = request["mode"]
         if not isinstance(self.settings["training_replay"], bool):
             raise ValueError("training_replay 必须是布尔值。")
-        self.sample_tracing = self.mode != "train" or self.settings["training_replay"]
         self.run_id = request["run_id"]
         self.display_nodes = request.get("display_nodes", {})
         self.callback = emit
@@ -191,6 +190,10 @@ class ExecutionContext:
                 result[nid] = {"weights": str(project_path(directory, entry["weights"])), "metadata": str(project_path(directory, entry["metadata"]))}
         return result
 
+    @property
+    def sample_tracing(self) -> bool:
+        return self.mode != "train" or self.settings["training_replay"] or self.phase in {"validation", "test"}
+
     def emit(self, kind, **fields):
         # Omitted sample observations never consume sequence IDs or reach the
         # worker pipe, live cache, temporary spool, or optional recording file.
@@ -216,7 +219,9 @@ class ExecutionContext:
         self.emit("node_stats", node_id=nid, details=deepcopy(self.stats[nid]))
 
     def enqueue(self, nid, count):
-        self.stats[nid]["queue_depth"] += count
+        stat = self.stats[nid]
+        stat["queue_depth"] += count
+        stat["peak_queue_depth"] = max(stat["peak_queue_depth"], stat["queue_depth"])
         self.emit_stats(nid)
 
     def _capsule_batch(self, outer):
@@ -232,7 +237,9 @@ class ExecutionContext:
         # A capsule may broadcast its one external input to multiple internal
         # entries. Those copies are one boundary arrival, not multiple samples.
         if arrived:
-            self.stats[outer]["queue_depth"] += len(arrived)
+            stat = self.stats[outer]
+            stat["queue_depth"] += len(arrived)
+            stat["peak_queue_depth"] = max(stat["peak_queue_depth"], stat["queue_depth"])
             self.emit_stats(outer)
 
     def _capsule_begin(self, nid, packets):
@@ -243,8 +250,10 @@ class ExecutionContext:
         consumed = (set(packets) & state["arrived"]) - state["consumed"]
         if consumed:
             state["consumed"].update(consumed)
-            self.stats[outer]["queue_depth"] -= len(consumed)
-            self.stats[outer]["active_samples"] += len(consumed)
+            stat = self.stats[outer]
+            stat["queue_depth"] -= len(consumed)
+            stat["active_samples"] += len(consumed)
+            stat["peak_active_samples"] = max(stat["peak_active_samples"], stat["active_samples"])
             self.emit_stats(outer)
 
     def _record_service(self, nid, duration, batch_size):
@@ -573,8 +582,10 @@ class ExecutionContext:
         batch = next(iter(streams.values()))
         n = len(batch)
         input_count = sum(len(value) for value in streams.values())
-        self.stats[nid]["queue_depth"] = max(0, self.stats[nid]["queue_depth"] - input_count)
-        self.stats[nid]["active_samples"] = n
+        stat = self.stats[nid]
+        stat["queue_depth"] = max(0, stat["queue_depth"] - input_count)
+        stat["active_samples"] = n
+        stat["peak_active_samples"] = max(stat["peak_active_samples"], n)
         self._capsule_begin(nid, [packet for value in streams.values() for packet in value.packets])
         self.emit_stats(nid)
         self.emit("node_started", node_id=nid, details={"batch_size": n, "input_samples": input_count})

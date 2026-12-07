@@ -127,8 +127,9 @@ class RunState:
             if not isinstance(event, dict) or event.get("run_id") != self.run_id or event.get("seq") != self.meta["last_seq"] + 1:
                 raise ProjectError("工作进程返回的事件编号不连续或运行身份错误。")
             if (self.meta["mode"] == "train" and not self.meta["settings"].get("training_replay", False)
+                    and event.get("phase", "train") == "train"
                     and str(event.get("type", "")).startswith("sample_")):
-                raise ProjectError("训练过程回放已关闭，工作进程不得发送逐样本轨迹。")
+                raise ProjectError("训练过程回放已关闭，工作进程不得发送训练阶段逐样本轨迹。")
             event = deepcopy(event)
             event["recorded"] = self.meta["recording"]
             if self.meta["recording"]:

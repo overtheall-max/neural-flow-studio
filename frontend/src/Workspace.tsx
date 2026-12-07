@@ -215,7 +215,7 @@ export function Workspace({project,catalog,onCatalogRefresh,onMetadata,onHome}:{
    await save(snapshot);
    const result=await post<{run_id:string;status:RunInfo['status'];recording:boolean}>(projectPath(project.id)+'/runs',{graph:snapshot,mode,settings});
    if(version!==graphVersion.current)return;
-   setRecording(result.recording);setRun({run_id:result.run_id,status:result.status,recording:result.recording,mode});setRunId(result.run_id);setPlaying(mode==='run'||settings.training_replay);report(mode==='train'?(settings.training_replay?'训练已提交，已开启训练回放。':'训练已提交，训练回放已关闭；仍会保留指标和分类结果。'):'运行已提交，正在使用保存状态处理输入数据。');
+   setRecording(result.recording);setRun({run_id:result.run_id,status:result.status,recording:result.recording,mode});setRunId(result.run_id);setPlaying(true);report(mode==='train'?(settings.training_replay?'训练已提交，已开启训练阶段回放。':'训练已提交，已跳过训练阶段逐样本轨迹；验证与测试阶段轨迹、指标和分类结果照常保留。'):'运行已提交，正在使用保存状态处理输入数据。');
   }catch(e){if(version===graphVersion.current){report(errorText(e),true);setErrors(errorsFrom(e));}}finally{setBusy(false);}
  }
 
@@ -253,7 +253,7 @@ export function Workspace({project,catalog,onCatalogRefresh,onMetadata,onHome}:{
       if(!ACTIVE_STATUSES.includes(info.status)){
        setControlPending(null);
        if(info.error)report(errorText(info.error),true);
-       else report(info.status==='completed'?(info.mode==='train'&&info.settings?.training_replay===false?'训练完成，未生成训练回放；点击各输出的查看结果可检查分类对错。':'实际计算完成。可筛选样本、回放路径或查看结果文件。'):STATUS_NAMES[info.status]||info.status);
+       else report(info.status==='completed'?(info.mode==='train'&&info.settings?.training_replay===false?'训练完成，已保留验证/测试阶段轨迹、训练指标与分类结果；可回放验证/测试样本或查看各输出详情。':'实际计算完成。可筛选样本、回放路径或查看结果文件。'):STATUS_NAMES[info.status]||info.status);
       }
      }else setRun(old=>old?{...old,status:batch.status}:old);
      if(!ACTIVE_STATUSES.includes(batch.status)&&!batch.has_more&&(after>=batch.last_seq||!batch.events.length)){
@@ -277,7 +277,7 @@ export function Workspace({project,catalog,onCatalogRefresh,onMetadata,onHome}:{
   const timer=setInterval(()=>{const now=performance.now();const next=Math.min(duration,playheadRef.current+(now-last)*speed);last=now;playheadRef.current=next;setPlayhead(next);},32);
   return()=>clearInterval(timer);
  },[playing,speed,duration]);
- useEffect(()=>{if(playing&&!active&&duration>0&&playhead>=duration)setPlaying(false);},[playing,active,duration,playhead]);
+ useEffect(()=>{if(playing&&!active&&playhead>=duration)setPlaying(false);},[playing,active,duration,playhead]);
  const currentTransits=useMemo(()=>visibleTransits(sortedTransits,playhead).filter(t=>(!sample||t.sampleId===sample)&&(phase==='all'||t.event.phase===phase)),[sortedTransits,playhead,sample,phase]);
  const selectedEvent=focusedEvents.find(e=>e.seq===selectedSeq)||observedEvents.find(e=>e.seq===selectedSeq)||shownTransits.find(t=>t.arrival.seq===selectedSeq)?.arrival;
  const canvasNodes=useMemo(()=>historyGraph?(historyNodes||[]):nodes.map(n=>({...n,data:{...n.data,spec:definitionFor({type:n.data.spec.type,parameters:n.data.parameters},catalog)}})),[historyGraph,historyNodes,nodes,catalog]);
@@ -355,7 +355,7 @@ export function Workspace({project,catalog,onCatalogRefresh,onMetadata,onHome}:{
    <select disabled={!shownTransits.length} aria-label="数据动画速度" value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{[.5,1,2,4,8].map(v=><option key={v} value={v}>×{v}</option>)}</select>
    <input className="animation-progress" disabled={!shownTransits.length} aria-label="数据流回放位置" type="range" min="0" max={Math.max(1,duration)} value={playhead} onChange={e=>{setPlaying(false);playheadRef.current=Number(e.target.value);setPlayhead(playheadRef.current);}}/>
    <span className="animation-count" title="所有匹配真实数据包的传输均保留在播放队列中">{shownTransits.length} 次真实传输</span>
-   <label className="checkbox-row" title="开始训练前选择；关闭时不生成训练、验证、测试的逐样本回放，指标和结果照常保留"><input type="checkbox" checked={Boolean(shownSettings.training_replay)} disabled={locked} onChange={e=>{setSettings(old=>({...old,training_replay:e.target.checked}));setDirty(true);}}/>训练回放</label>
+   <label className="checkbox-row" title="开始训练前选择；关闭时跳过训练阶段逐样本回放，验证/测试阶段轨迹、指标和结果照常保留"><input type="checkbox" checked={Boolean(shownSettings.training_replay)} disabled={locked} onChange={e=>{setSettings(old=>({...old,training_replay:e.target.checked}));setDirty(true);}}/>训练回放</label>
    <label className="checkbox-row"><input type="checkbox" checked={active?recording:settings.record_trace} disabled={busy||recordPending||historical} onChange={e=>void changeRecord(e.target.checked)}/>保存记录</label>
    <span className="game-bottom-message" title={message.text}>{message.text}</span>
    <span className="time-note">播放速度 ≠ 计算耗时</span>

@@ -4,16 +4,21 @@ import { brief, formatMs } from './api';
 import {routePorts} from './classification';
 import { type FlowNode, type FlowEdge, type MiniGraph, type Definition, type Json, type NodeStats, type TraceEvent } from './types';
 
-export function ModuleIcon({type,mini}:{type:string;mini?:MiniGraph}){
- if(mini && mini.nodes?.length)return <MiniTopology graph={mini}/>;
+export function ModuleIcon({type,icon,mini}:{type:string;icon?:string;mini?:MiniGraph}){
+ if(mini&&(mini.nodes?.length>1||(mini.nodes?.length===1&&(!icon||icon==='capsule'))))return <MiniTopology graph={mini}/>;
+ const kind=type==='module'&&icon?icon:type;
  const common={fill:'none',stroke:'currentColor',strokeWidth:1.7,strokeLinecap:'round' as const,strokeLinejoin:'round' as const};
  return <svg viewBox="0 0 40 40" aria-hidden="true" {...common}>
-  {type==='input'?<><path d="M7 9h15v22H7z"/><path d="M14 20h21m-7-7 7 7-7 7"/><path d="M11 13h6M11 27h6"/></>:
-   type==='output'?<><path d="M19 9h14v22H19"/><path d="M5 20h21m-7-7 7 7-7 7"/></>:
-   type==='network'?<>{[9,20,31].flatMap((y,i)=>[12,28].map((x,j)=><circle key={i+'-'+j} cx={x} cy={y} r={3}/>))}<path d="M15 9l10 11M15 9h10M15 20l10-11M15 20h10M15 20l10 11M15 31l10-11M15 31h10" opacity=".55"/></>:
-   type==='normalize'?<><path d="M8 30h25M10 30V9"/><path d="M14 24l6-5 5 2 7-12"/><path d="M15 10h4M15 14h8" opacity=".5"/></>:
-   type==='flatten'?<><path d="M8 8h15v15H8zM13 8v15M18 8v15M8 13h15M8 18h15"/><path d="M10 30h24m-4-4 4 4-4 4"/></>:
-   type==='route'?<><path d="M7 20h11m0 0 10-11h7M18 20l10 11h7"/><circle cx="18" cy="20" r="3"/></>:
+  {kind==='input'?<><path d="M7 9h15v22H7z"/><path d="M14 20h21m-7-7 7 7-7 7"/><path d="M11 13h6M11 27h6"/></>:
+   kind==='output'?<><path d="M19 9h14v22H19"/><path d="M5 20h21m-7-7 7 7-7 7"/></>:
+   kind==='network'?<>{[9,20,31].flatMap((y,i)=>[12,28].map((x,j)=><circle key={i+'-'+j} cx={x} cy={y} r={3}/>))}<path d="M15 9l10 11M15 9h10M15 20l10-11M15 20h10M15 20l10 11M15 31l10-11M15 31h10" opacity=".55"/></>:
+   kind==='normalize'?<><path d="M8 30h25M10 30V9"/><path d="M14 24l6-5 5 2 7-12"/><path d="M15 10h4M15 14h8" opacity=".5"/></>:
+   kind==='flatten'?<><path d="M8 8h15v15H8zM13 8v15M18 8v15M8 13h15M8 18h15"/><path d="M10 30h24m-4-4 4 4-4 4"/></>:
+   kind==='route'?<><path d="M7 20h11m0 0 10-11h7M18 20l10 11h7"/><circle cx="18" cy="20" r="3"/></>:
+   kind==='combine'?<><path d="M7 12h7l8 8h11M7 28h7l8-8m6-5 5 5-5 5"/><circle cx="22" cy="20" r="2.6"/></>:
+   kind==='adapt'?<><path d="M7 13h10l6 14h10m-4-4 4 4-4 4"/><path d="M7 27h8m10-14h8" opacity=".5"/><circle cx="17" cy="13" r="2.2"/><circle cx="23" cy="27" r="2.2"/></>:
+   kind==='custom_algorithm'||kind==='code'||kind==='algorithm'?<><path d="M14 12 7 20l7 8M26 12l7 8-7 8M22 10l-4 20"/></>:
+   kind==='module'||kind==='capsule'?<><rect x="9" y="9" width="22" height="22" rx="4"/><rect x="15" y="15" width="10" height="10" rx="2"/><path d="M4 20h5M31 20h5"/></>:
    <><rect x="8" y="8" width="24" height="24" rx="5"/><path d="M13 20h14M20 13v14"/></>}
  </svg>;
 }
@@ -44,13 +49,24 @@ export function ModuleTile({spec,name,parameters,stats,event,handles=false,selec
   {handles?<Handle type={direction==='input'?'target':'source'} position={direction==='input'?Position.Left:Position.Right} id={p.name}/>:<i className="port-placeholder"/>}
   <span>{p.label??portNames[p.name]??p.name}</span>
  </div>;
+ const gaugeRatio=stats&&stats.mean_service_ms>0?Math.min(1,Math.log10(1+stats.mean_service_ms)/Math.log10(201)):0;
+ const gaugeAngle=Math.PI*(1-gaugeRatio);
+ const needleX=(18+Math.cos(gaugeAngle)*12).toFixed(1),needleY=(21-Math.sin(gaugeAngle)*12).toFixed(1);
+ const gaugeArcColor=gaugeRatio>0.75?'#ef7954':gaugeRatio>0.45?'#e4b74d':'#3ba97c';
+ const liveLoad=(stats?.queue_depth??0)+(stats?.active_samples??0);
+ const peakQueue=stats?.peak_queue_depth??stats?.queue_depth??0;
+ const peakActive=stats?.peak_active_samples??stats?.active_samples??0;
+ const showPeak=Boolean(stats&&liveLoad===0&&(peakQueue>0||peakActive>0));
+ const loadLabel=stats?(showPeak?'峰 '+peakQueue+'/'+peakActive:stats.queue_depth+' / '+stats.active_samples):'0 / 0';
+ const loadRatio=stats?(showPeak?peakQueue/Math.max(1,peakQueue+peakActive):liveLoad>0?stats.queue_depth/Math.max(1,liveLoad):0):0;
+ const loadTitle=stats?(showPeak?`后端实测峰值：最大等待 ${peakQueue} / 最大处理中 ${peakActive}（当前队列已清空）`:`后端实测：当前等待 ${stats.queue_depth} / 处理中 ${stats.active_samples}（峰值 ${peakQueue} / ${peakActive}）`):'后端实测：等待 / 处理中';
  return <div className={'module-tile node-'+spec.type+(selected?' selected':'')+(active?' active':'')+(error?' invalid':'')} data-module-type={spec.type}>
-  <div className="tile-title" title={spec.description}><span className="tile-icon"><ModuleIcon type={spec.type} mini={spec.mini_graph}/></span><strong>{name||spec.name}</strong>{handles?<button className="tile-settings nodrag nopan" aria-label={(name||spec.name)+"设置"} title="模块设置" onPointerDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();onSettings?.();}}>⚙</button>:<span className="tile-settings" aria-hidden="true">⚙</span>}</div>
+  <div className="tile-title" title={spec.description}><span className="tile-icon"><ModuleIcon type={spec.type} icon={spec.icon} mini={spec.mini_graph}/></span><strong>{name||spec.name}</strong>{handles?<button className="tile-settings nodrag nopan" aria-label={(name||spec.name)+"设置"} title="模块设置" onPointerDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();onSettings?.();}}>⚙</button>:<span className="tile-settings" aria-hidden="true">⚙</span>}</div>
   <div className="tile-core" style={{minHeight:Math.max(spec.mini_graph?.nodes.length?114:65,rows*25+40)}}>
    <div className="tile-ports">{inputs.map((p,i)=>port(p,i,'input'))}{outputs.map((p,i)=>port(p,i,'output'))}</div>
    {spec.mini_graph?.nodes.length? <div className="tile-topology"><MiniTopology graph={spec.mini_graph}/></div>:null}
-   <div className="tile-gauge"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M4 21a14 14 0 0 1 28 0" fill="none" stroke="#3ba97c" strokeWidth="5"/><path d="m18 21 11-12" stroke="#d6ded9" strokeWidth="4"/></svg><b>{stats?formatMs(stats.mean_service_ms):'—'}<small> ms</small></b></div>
-   <div className="tile-load" title="后端实测：等待 / 处理中"><span>{stats?stats.queue_depth+' / '+stats.active_samples:'0 / 0'}</span><i><em style={{width:stats?Math.min(100,stats.queue_depth/Math.max(1,stats.queue_depth+stats.active_samples)*100)+'%':'0%'}}/></i></div>
+   <div className="tile-gauge" title={stats?`后端实测平均批次耗时：${formatMs(stats.mean_service_ms)} ms（P95 ${formatMs(stats.p95_service_ms)} ms）`:'模块实测耗时'}><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M4 21a14 14 0 0 1 28 0" fill="none" stroke={gaugeArcColor} strokeWidth="5"/><path d={`M18 21L${needleX} ${needleY}`} stroke="#d6ded9" strokeWidth="3" strokeLinecap="round"/></svg><b>{stats?formatMs(stats.mean_service_ms):'—'}<small> ms</small></b></div>
+   <div className="tile-load" title={loadTitle}><span>{loadLabel}</span><i><em style={{width:Math.min(100,Math.round(loadRatio*100))+'%'}}/></i></div>
   </div>
   {(spec.type==='input'||spec.type==='output')&&<div className="tile-stream">{spec.type==='output'&&parameters.class_label!==undefined?<strong className="output-class-label">{String(parameters.class_label)}</strong>:<><span className="stream-shape circle"/><span className="stream-shape square"/><span className="stream-shape triangle"/></>}<b>{stats?.output_summary?.count??stats?.processed_samples??0}</b></div>}
   {spec.type==='output'&&parameters.task==='classification'&&<div className="tile-output-results">

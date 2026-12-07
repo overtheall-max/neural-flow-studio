@@ -21,6 +21,10 @@ def test_capsule_port_aliases_preserve_real_broadcast_packet_identity(tmp_path):
     assert any(e['details']['queue_depth']==2 for e in observed)
     assert any(e['details']['active_samples']==2 for e in observed)
     assert result['node_stats']['capsule']['queue_depth']==0
+    assert result['node_stats']['capsule']['peak_queue_depth']==2
+    assert result['node_stats']['capsule']['peak_active_samples']==2
+    assert result['node_stats']['capsule::math']['peak_queue_depth']==2
+    assert result['node_stats']['capsule::math']['peak_active_samples']==2
     durations=[e['details'] for e in events if e['type']=='sample_decided' and e['node_id'] in {'first','second'}]
     assert len(durations)==4
     assert all(d['end_to_end_ms']>=0 and 'batch' in d['latency_scope'] for d in durations)
