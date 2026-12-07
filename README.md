@@ -14,7 +14,7 @@
 
 ## 源码开发入口
 
-以下保留跨平台源码开发方式。旧 `CODEX_DEPLOY.md` 记录的是网页版部署流程；本次 Mac 桌面部署以 `DEPLOYMENT.md` 和 `docs/部署需求原文.txt` 为准。
+以下保留跨平台源码开发方式；Mac 桌面构建与部署以 `DEPLOYMENT.md` 为准。
 
 自己启动时，需要 **Python 3.12 或以上**，推荐已经验证的 Python 3.12：
 

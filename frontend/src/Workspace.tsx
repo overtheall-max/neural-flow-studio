@@ -164,11 +164,15 @@ export function Workspace({project,catalog,onCatalogRefresh,onMetadata,onHome}:{
   return()=>{cancelled=true;clearTimeout(timer);};
  },[nodes,edges,classificationMode,classificationReady,locked]);
 
- async function reloadAfterConflict(){setBusy(true);
-  try{const updated=await api<Project>(projectPath(project.id));const current=await findActiveRun();resetTrace();setName(updated.name);setNodes(toNodes(updated.graph,catalog));setEdges(toEdges(updated.graph));setSettings({...DEFAULT_SETTINGS,...updated.settings});setRevision(updated.revision);editBaseline.current=updated;setDatasets(updated.datasets||[]);setActiveModel(updated.active_model_run_id);onMetadata(updated);setDirty(false);setErrors([]);setSaveConflict(null);setDetailsOpen(false);setInspectorOpen(false);if(current)restoreActiveRun(current);else{setMode(classificationMode);}report('已按确认丢弃本地草稿，并载入最新保存版本。');}
-  catch(error){report('重新载入失败，草稿仍保留：'+errorText(error),true);}
+ async function runBusy(task:()=>Promise<void>,formatError?:(error:unknown)=>string){
+  setBusy(true);
+  try{await task();}
+  catch(error){report(formatError?formatError(error):errorText(error),true);}
   finally{setBusy(false);}
  }
+ async function reloadAfterConflict(){await runBusy(async()=>{
+  const updated=await api<Project>(projectPath(project.id));const current=await findActiveRun();resetTrace();setName(updated.name);setNodes(toNodes(updated.graph,catalog));setEdges(toEdges(updated.graph));setSettings({...DEFAULT_SETTINGS,...updated.settings});setRevision(updated.revision);editBaseline.current=updated;setDatasets(updated.datasets||[]);setActiveModel(updated.active_model_run_id);onMetadata(updated);setDirty(false);setErrors([]);setSaveConflict(null);setDetailsOpen(false);setInspectorOpen(false);if(current)restoreActiveRun(current);else{setMode(classificationMode);}report('已按确认丢弃本地草稿，并载入最新保存版本。');
+ },error=>'重新载入失败，草稿仍保留：'+errorText(error));}
  useEffect(()=>{const desktop=window.neuralDesktop;if(!desktop)return;
   const removeClose=desktop.onPrepareClose(async()=>{
    if(busy)return {ok:false,error:'当前操作尚未完成，请稍后再退出。'};
@@ -180,8 +184,8 @@ export function Workspace({project,catalog,onCatalogRefresh,onMetadata,onHome}:{
   return()=>{removeClose();removeCancel();};
  });
  useEffect(()=>{const onReconnect=()=>{setDisconnected(false);setMonitorKey(k=>k+1);report('本地服务已重启。当前画布已保留，请保存项目；上次未完成的运行会标记为中断。');};window.addEventListener('studio-backend-reconnected',onReconnect);return()=>window.removeEventListener('studio-backend-reconnected',onReconnect);},[report]);
- async function saveClick(){setBusy(true);try{await save();report('项目已保存。数据、设置与结果目录保持项目隔离。');}catch(e){report(errorText(e),true);}finally{setBusy(false);}}
- async function home(){setBusy(true);try{if(dirty)await save();await onHome();}catch(e){report(errorText(e),true);}finally{setBusy(false);}}
+ async function saveClick(){await runBusy(async()=>{await save();report('项目已保存。数据、设置与结果目录保持项目隔离。');});}
+ async function home(){await runBusy(async()=>{if(dirty)await save();await onHome();});}
  function changeMode(next:Mode){if(locked)return;resetTrace();setErrors([]);setMode(next);setClassificationMode(next);report(next==='train'?'训练模式：检查训练与验证数据，设置轮数和网络结构。':'运行模式：使用已保存的兼容模型，选择运行数据。');}
  function editParams(id:string,parameters:Json){if(locked)return;const node=nodes.find(n=>n.id===id);if(node?.data.spec.type==='route'){void editRoute(id,parameters);return;}markEdit();if(node){const inputs=portsFor(node.data.spec,parameters,'inputs').map(p=>p.name),outputs=portsFor(node.data.spec,parameters,'outputs').map(p=>p.name);setEdges(old=>old.filter(e=>(e.source!==id||outputs.includes(e.sourceHandle||'out'))&&(e.target!==id||inputs.includes(e.targetHandle||'in'))));}setNodes(old=>old.map(n=>n.id===id?{...n,data:{...n.data,parameters}}:n));setErrors(old=>old.filter(e=>e.node_id!==id));}
  function editNodeName(id:string,value:string){if(locked)return;markEdit();setNodes(old=>old.map(n=>n.id===id?{...n,data:{...n.data,name:value}}:n));}
@@ -192,14 +196,12 @@ export function Workspace({project,catalog,onCatalogRefresh,onMetadata,onHome}:{
  function connect(c:Connection){if(canvasLocked)return;if(edges.some(e=>e.target===c.target&&e.targetHandle===c.targetHandle)){report('这个输入口已经有连线，请先移除原连接。',true);return;}markEdit();setEdges(old=>[...old,{...c,id:'edge-'+crypto.randomUUID(),type:'trace',markerEnd:marker}]);setErrors([]);}
 
  async function editRoute(id:string,parameters:Json){
-  if(locked)return;setBusy(true);
-  try{const snapshot=graph();const edit=routeEdit(snapshot,id,parameters);const prepared=await requestClassification(edit.graph,classificationMode,[edit.update]);applyClassification(prepared,snapshot,classificationMode);setErrors(old=>old.filter(error=>error.node_id!==id));report('分类配置已应用；同类别的已有连线保持关联。');}
-  catch(error){report(errorText(error),true);}finally{setBusy(false);}
+  if(locked)return;
+  await runBusy(async()=>{const snapshot=graph();const edit=routeEdit(snapshot,id,parameters);const prepared=await requestClassification(edit.graph,classificationMode,[edit.update]);applyClassification(prepared,snapshot,classificationMode);setErrors(old=>old.filter(error=>error.node_id!==id));report('分类配置已应用；同类别的已有连线保持关联。');});
  }
  async function prepareOutput(classes?:ClassificationLabel[]){
-  if(locked||!selectedId)return;setBusy(true);
-  try{const snapshot=graph();const result=await post<ClassificationPreview>(projectPath(project.id)+'/classification-outputs/preview',{graph:snapshot,mode:classificationMode,synchronize:true,output_node_id:selectedId,...(classes?{classes}:{})});const prepared=applyClassification(result,snapshot,classificationMode);const route=outputRoute(prepared,selectedId);if(route){setSelectedId(route.id);report('分类出口已准备，可在当前模块设置调整类别。');}else report(result.warnings?.join('；')||'类别尚无法确定，请指定类别或检查数据、模型连接。',true);}
-  catch(error){report(errorText(error),true);}finally{setBusy(false);}
+  if(locked||!selectedId)return;
+  await runBusy(async()=>{const snapshot=graph();const result=await post<ClassificationPreview>(projectPath(project.id)+'/classification-outputs/preview',{graph:snapshot,mode:classificationMode,synchronize:true,output_node_id:selectedId,...(classes?{classes}:{})});const prepared=applyClassification(result,snapshot,classificationMode);const route=outputRoute(prepared,selectedId);if(route){setSelectedId(route.id);report('分类出口已准备，可在当前模块设置调整类别。');}else report(result.warnings?.join('；')||'类别尚无法确定，请指定类别或检查数据、模型连接。',true);});
  }
  async function validateCurrent(){setBusy(true);try{const snapshot=await prepareWorking(graph(),mode);setClassificationMode(mode);const v=await post<Validation>(projectPath(project.id)+'/validate',{graph:snapshot,mode,settings});setErrors(v.errors||[]);setWarnings(old=>[...new Set([...old,...(v.warnings||[]).map(errorText)])]);if(!v.valid){const target=v.errors?.find(e=>e.node_id)?.node_id;if(target)setSelectedId(target.split('::')[0]);setInspectorTab('module');setInspectorOpen(true);report(v.errors.map(e=>e.message).join('；'),true);}else report('检查通过，当前数据绑定与模块结构可执行。');return v.valid;}catch(e){report(errorText(e),true);setErrors(errorsFrom(e));return false;}finally{setBusy(false);}}
 
@@ -298,15 +300,15 @@ export function Workspace({project,catalog,onCatalogRefresh,onMetadata,onHome}:{
   try{const ack=await api<{recording:boolean;effective_after_seq:number}>(runPath(project.id,runId)+'/recording',{method:'PATCH',body:JSON.stringify({enabled})});setRecording(ack.recording);setSettings(old=>({...old,record_trace:ack.recording}));setDirty(true);report('记录设置已确认，从序号 '+(ack.effective_after_seq+1)+' 起'+(ack.recording?'保存':'停止保存')+'；此前记录保留。');}catch(e){report(errorText(e),true);}finally{recordingBusy.current=false;setRecordPending(false);}
  }
  async function importedDataset(dataset:Dataset){const binding=importBinding;await refreshMetadata();if(binding){markEdit();setNodes(old=>old.map(n=>n.id===binding.nodeId?{...n,data:{...n.data,parameters:binding.sourceIndex===undefined?{...n.data.parameters,[binding.binding]:dataset.id}:{...n.data.parameters,sources:(n.data.parameters.sources as Json[]).map((source,i)=>i===binding.sourceIndex?{...source,[binding.binding]:dataset.id}:source)}}}:n));setErrors(old=>old.filter(e=>e.node_id!==binding.nodeId));}report('数据已复制到当前项目，并绑定到选择的输入。');}
- async function importModule(file?:File){if(!file)return;setBusy(true);try{const data=new FormData();data.append('file',file);const result=await api<Json>('/api/modules/import',{method:'POST',body:data});await onCatalogRefresh();report('已导入模块：'+String(result.name||result.module_id||result.id));}catch(e){report(errorText(e),true);}finally{setBusy(false);if(moduleImport.current)moduleImport.current.value='';}}
- async function publish(){setBusy(true);try{await save();const result=await post<Json>(projectPath(project.id)+'/modules',{name:publishName.trim()||name,include_weights:includeWeights});setPublished(result);await onCatalogRefresh();report('模块已封装，可从模块库放入其他项目。项目数据与输出地址不会带入共享模块。');}catch(e){report(errorText(e),true);}finally{setBusy(false);}}
- async function exportProject(){setBusy(true);try{if(dirty)await save();downloadUrl(projectPath(project.id)+'/export');report('正在导出项目备份，导入时会生成新的独立项目。');}catch(e){report(errorText(e),true);}finally{setBusy(false);}}
- async function compile(){setBusy(true);try{const result=await post<{source:string}>(projectPath(project.id)+'/compile',{graph:graph()});setSource(result.source);}catch(e){report(errorText(e),true);}finally{setBusy(false);}}
+ async function importModule(file?:File){if(!file)return;await runBusy(async()=>{const data=new FormData();data.append('file',file);const result=await api<Json>('/api/modules/import',{method:'POST',body:data});await onCatalogRefresh();report('已导入模块：'+String(result.name||result.module_id||result.id));});if(moduleImport.current)moduleImport.current.value='';}
+ async function publish(){await runBusy(async()=>{await save();const result=await post<Json>(projectPath(project.id)+'/modules',{name:publishName.trim()||name,include_weights:includeWeights});setPublished(result);await onCatalogRefresh();report('模块已封装，可从模块库放入其他项目。项目数据与输出地址不会带入共享模块。');});}
+ async function exportProject(){await runBusy(async()=>{if(dirty)await save();downloadUrl(projectPath(project.id)+'/export');report('正在导出项目备份，导入时会生成新的独立项目。');});}
+ async function compile(){await runBusy(async()=>{const result=await post<{source:string}>(projectPath(project.id)+'/compile',{graph:graph()});setSource(result.source);});}
  async function refreshHistory(){try{setHistory((await api<{runs:RunInfo[]}>(projectPath(project.id)+'/runs')).runs);}catch(e){report(errorText(e),true);}}
- async function openHistory(info:RunInfo){if(busy)return;if(!historical)editModeBeforeHistory.current=mode;setBusy(true);try{const detail=await api<RunInfo>(runPath(project.id,info.run_id));resetTrace();setHistoryGraph(detail.graph||graph());setHistoryNodes(toNodes(detail.graph||graph(),catalog));setRun(detail);setRunId(detail.run_id);setMode(detail.mode);setRecording(detail.recording);setMetrics(normalizeMetrics(detail.metrics??detail.result?.metrics));setStats(detail.node_stats||{});setPartial(Boolean(detail.partial));setPlaying(false);report('正在查看这次运行的冻结画布。退出历史后继续编辑当前项目。');setTimeout(()=>instance.current?.fitView({padding:.2,maxZoom:1}),100);}catch(e){report(errorText(e),true);}finally{setBusy(false);}}
+ async function openHistory(info:RunInfo){if(busy)return;if(!historical)editModeBeforeHistory.current=mode;await runBusy(async()=>{const detail=await api<RunInfo>(runPath(project.id,info.run_id));resetTrace();setHistoryGraph(detail.graph||graph());setHistoryNodes(toNodes(detail.graph||graph(),catalog));setRun(detail);setRunId(detail.run_id);setMode(detail.mode);setRecording(detail.recording);setMetrics(normalizeMetrics(detail.metrics??detail.result?.metrics));setStats(detail.node_stats||{});setPartial(Boolean(detail.partial));setPlaying(false);report('正在查看这次运行的冻结画布。退出历史后继续编辑当前项目。');setTimeout(()=>instance.current?.fitView({padding:.2,maxZoom:1}),100);});}
  async function findActiveRun(){const result=await api<{runs:RunInfo[]}>(projectPath(project.id)+'/runs');setHistory(result.runs);const current=result.runs.find(item=>ACTIVE_STATUSES.includes(item.status));return current?await api<RunInfo>(runPath(project.id,current.run_id)):null;}
  function restoreActiveRun(info:RunInfo){setRun(info);setRunId(info.run_id);setMode(info.mode);setClassificationMode(info.mode);setRecording(info.recording);setMetrics(normalizeMetrics(info.metrics??info.result?.metrics));setStats(info.node_stats||{});setPartial(Boolean(info.partial));}
- async function exitHistory(){if(busy)return;setBusy(true);try{const current=await findActiveRun();resetTrace();if(current){restoreActiveRun(current);report('已返回当前活动任务，可以继续观察、暂停或停止。');}else{setMode(editModeBeforeHistory.current);report('已返回当前项目编辑画布。');}setTimeout(()=>instance.current?.fitView({padding:.2,maxZoom:1}),60);}catch(error){report('无法确认当前任务状态，仍保留历史视图：'+errorText(error),true);}finally{setBusy(false);}}
+ async function exitHistory(){if(busy)return;await runBusy(async()=>{const current=await findActiveRun();resetTrace();if(current){restoreActiveRun(current);report('已返回当前活动任务，可以继续观察、暂停或停止。');}else{setMode(editModeBeforeHistory.current);report('已返回当前项目编辑画布。');}setTimeout(()=>instance.current?.fitView({padding:.2,maxZoom:1}),60);},error=>'无法确认当前任务状态，仍保留历史视图：'+errorText(error));}
  function changeSample(value:string){setSample(value);setSampleTrace(null);setFocusedEvents([]);setSelectedSeq(null);setPlaying(false);playheadRef.current=0;setPlayhead(0);if(!value)report('已恢复该次运行的全部已取得轨迹。');}
  async function loadFiles(){if(!runId)return;try{setFiles((await api<{files:Array<{path:string;name:string;size?:number}>}>(runPath(project.id,runId)+'/files')).files);}catch(e){report(errorText(e),true);}}
  async function inspectIndividual(event:TraceEvent){

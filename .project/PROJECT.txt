@@ -1,0 +1,11 @@
+PROJECT_ID=neural-flow-studio
+NAME=neural-flow-studio
+STATUS=ACTIVE
+ROOT=/Users/burningwithmydream/Documents/项目/active-projects/neural-flow-studio
+TYPES=software-app
+SUMMARY=本地神经网络可视化训练、追踪与模块封装工作台（FastAPI + PyTorch + React + macOS App）
+GITHUB_URL=https://github.com/overtheall-max/neural-flow-studio
+VISIBILITY=PRIVATE
+WORKFLOW_VERSION=2.1.0
+DESIGN_PATH=docs/技术方案.md
+CREATED_AT=2026-10-29T23:30:00+08:00

@@ -1,6 +1,4 @@
-# project-workflow:graphify:begin
 graphify-out/
-# project-workflow:graphify:end
 
 .venv/
 .studio/
