@@ -1,0 +1,25 @@
+{
+  "id": "neural-flow-studio",
+  "name": "Neural Flow Studio",
+  "shortName": "neural-flow-studio",
+  "description": "神经网络结构与计算流可视化工作台 (Port 8765)",
+  "order": 30,
+  "cwd": ".",
+  "fixedPort": 8765,
+  "defaultUrl": "http://127.0.0.1:8765",
+  "healthUrl": "http://127.0.0.1:8765/api/health",
+  "keepAliveOnShutdown": false,
+  "readyParser": "none",
+  "pythonCandidates": [
+    ".venv/bin/python",
+    ".build-venv/bin/python",
+    "/opt/anaconda3/bin/python3"
+  ],
+  "command": [
+    "{python}",
+    "start.py",
+    "--port",
+    "8765"
+  ],
+  "desktopAppCandidates": []
+}
