@@ -13,7 +13,7 @@
   "pythonCandidates": [
     ".venv/bin/python",
     ".build-venv/bin/python",
-    "/opt/anaconda3/bin/python3"
+    "/opt/homebrew/bin/python3.14"
   ],
   "command": [
     "{python}",
